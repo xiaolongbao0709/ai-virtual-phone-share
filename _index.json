@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T15:00:50.094Z",
+  "generatedAt": "2026-11-29T03:46:31.366Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -89,7 +89,7 @@
     },
     {
       "name": "表情包",
-      "count": 15
+      "count": 16
     }
   ],
   "entries": [
@@ -10440,6 +10440,25 @@
       "avatar": "资源/表情包/[花]或许你会想吃文字小猫动漫杂表情包。[花]/.avatar.png",
       "ownerHash": "e13e2863cc19e91bd4861c92512c40561a96663e15593e3633dd0744552b1068",
       "updatedAt": "2026-11-22T01:35:21+09:00"
+    },
+    {
+      "folder": "表情包",
+      "name": "[蝴蝶结]",
+      "dirName": "[蝴蝶结]",
+      "type": "dir",
+      "path": "资源/表情包/[蝴蝶结]",
+      "files": [],
+      "images": [
+        "资源/表情包/[蝴蝶结]/1000048874.png",
+        "资源/表情包/[蝴蝶结]/1000048875.png",
+        "资源/表情包/[蝴蝶结]/1000048876.png",
+        "资源/表情包/[蝴蝶结]/1000048877.png"
+      ],
+      "description": "",
+      "author": "",
+      "avatar": "",
+      "ownerHash": "af2ef87f86a9ef158fe9033ab48e7746cdd924f229b9bbe2d1ad6f3438fd7758",
+      "updatedAt": "2026-11-29T12:43:16+09:00"
     },
     {
       "folder": "表情包",
