@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T13:48:41.956Z",
+  "generatedAt": "2026-11-29T16:53:06.998Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -25,7 +25,7 @@
     },
     {
       "name": "全局主题",
-      "count": 27
+      "count": 28
     },
     {
       "name": "剧情预设及正则",
@@ -2986,6 +2986,22 @@
       "avatar": "资源/世界书/📓死亡笔记🍎（附带几个角色卡）/.avatar.png",
       "ownerHash": "59dd22e9f7840ae23fd44214fab087dab099af2cfe648e7efe3f0867f8fbb527",
       "updatedAt": "2026-09-24T15:34:02+08:00"
+    },
+    {
+      "folder": "全局主题",
+      "name": "Black Beach-全局主题",
+      "dirName": "Black Beach-全局主题",
+      "type": "dir",
+      "path": "资源/全局主题/Black Beach-全局主题",
+      "files": [
+        "资源/全局主题/Black Beach-全局主题/Black Beach.zip"
+      ],
+      "images": [],
+      "description": "黑色系主题\n图片源于素材网站，侵删\n自用二改随意，二改后再次上传资源集市需标名原作者",
+      "author": "水生草",
+      "avatar": "资源/全局主题/Black Beach-全局主题/.avatar.png",
+      "ownerHash": "cc2f898c09ee47f422d3ac18dbf3425f78e624dbc0c0032dc008f4b068c0373d",
+      "updatedAt": "2026-11-30T01:51:02+09:00"
     },
     {
       "folder": "全局主题",
