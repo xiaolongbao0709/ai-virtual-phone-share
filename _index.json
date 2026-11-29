@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-11-29T16:53:06.998Z",
+  "generatedAt": "2026-11-29T17:04:50.388Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -2996,12 +2996,19 @@
       "files": [
         "资源/全局主题/Black Beach-全局主题/Black Beach.zip"
       ],
-      "images": [],
+      "images": [
+        "资源/全局主题/Black Beach-全局主题/Image_1795971642731_633.jpg",
+        "资源/全局主题/Black Beach-全局主题/Image_1795971644496_320.jpg",
+        "资源/全局主题/Black Beach-全局主题/Image_1795971646115_382.jpg",
+        "资源/全局主题/Black Beach-全局主题/Image_1795971647712_715.jpg",
+        "资源/全局主题/Black Beach-全局主题/Image_1795971649261_7.jpg",
+        "资源/全局主题/Black Beach-全局主题/Image_1795971650711_631.jpg"
+      ],
       "description": "黑色系主题\n图片源于素材网站，侵删\n自用二改随意，二改后再次上传资源集市需标名原作者",
       "author": "水生草",
       "avatar": "资源/全局主题/Black Beach-全局主题/.avatar.png",
       "ownerHash": "cc2f898c09ee47f422d3ac18dbf3425f78e624dbc0c0032dc008f4b068c0373d",
-      "updatedAt": "2026-11-30T01:51:02+09:00"
+      "updatedAt": "2026-11-30T02:02:17+09:00"
     },
     {
       "folder": "全局主题",
