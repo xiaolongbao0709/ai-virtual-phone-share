@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-11-30T14:00:44.274Z",
+  "generatedAt": "2026-12-01T04:59:24.671Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -21,7 +21,7 @@
     },
     {
       "name": "世界书",
-      "count": 14
+      "count": 15
     },
     {
       "name": "全局主题",
@@ -2899,6 +2899,22 @@
       "avatar": "资源/世界书/感情需慢来，心急则味散/.avatar.png",
       "ownerHash": "b1fb6e5837d789bce23afa8d55d136b02a8653a05245d2980a3c323e300b1042",
       "updatedAt": "2026-10-17T22:31:45+09:00"
+    },
+    {
+      "folder": "世界书",
+      "name": "细腻的喜欢by白咪饭",
+      "dirName": "细腻的喜欢by白咪饭",
+      "type": "dir",
+      "path": "资源/世界书/细腻的喜欢by白咪饭",
+      "files": [
+        "资源/世界书/细腻的喜欢by白咪饭/细腻的喜欢世界书by白咪饭.docx"
+      ],
+      "images": [],
+      "description": "白咪饭老师公开的世界书",
+      "author": "",
+      "avatar": "",
+      "ownerHash": "3e60b754cca030b4929bd0c66a5eaf3637991c6ddd60f9b2ff66627eac27e2e6",
+      "updatedAt": "2026-12-01T13:57:16+09:00"
     },
     {
       "folder": "世界书",
