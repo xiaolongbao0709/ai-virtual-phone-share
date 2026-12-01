@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T04:59:24.671Z",
+  "generatedAt": "2026-12-01T05:03:52.843Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -21,7 +21,7 @@
     },
     {
       "name": "世界书",
-      "count": 15
+      "count": 17
     },
     {
       "name": "全局主题",
@@ -2870,6 +2870,22 @@
     },
     {
       "folder": "世界书",
+      "name": "压缩饼干 by鱼皇蛋挞",
+      "dirName": "压缩饼干 by鱼皇蛋挞",
+      "type": "dir",
+      "path": "资源/世界书/压缩饼干 by鱼皇蛋挞",
+      "files": [
+        "资源/世界书/压缩饼干 by鱼皇蛋挞/压缩饼干也能随机 2.pdf"
+      ],
+      "images": [],
+      "description": "",
+      "author": "",
+      "avatar": "",
+      "ownerHash": "3e60b754cca030b4929bd0c66a5eaf3637991c6ddd60f9b2ff66627eac27e2e6",
+      "updatedAt": "2026-12-01T13:59:35+09:00"
+    },
+    {
+      "folder": "世界书",
       "name": "反催促与边界感——by琪琪",
       "dirName": "反催促与边界感——by琪琪",
       "type": "dir",
@@ -2931,6 +2947,22 @@
       "avatar": "",
       "ownerHash": "2effeb33526e4ee92b105dc5922b6dcd0fa7cbeacc7f873bc4e7a6494ffb809c",
       "updatedAt": "2026-10-21T21:26:26+09:00"
+    },
+    {
+      "folder": "世界书",
+      "name": "语绒记by鱼皇蛋挞",
+      "dirName": "语绒记by鱼皇蛋挞",
+      "type": "dir",
+      "path": "资源/世界书/语绒记by鱼皇蛋挞",
+      "files": [
+        "资源/世界书/语绒记by鱼皇蛋挞/语绒记-by鱼皇蛋挞.docx"
+      ],
+      "images": [],
+      "description": "",
+      "author": "",
+      "avatar": "",
+      "ownerHash": "3e60b754cca030b4929bd0c66a5eaf3637991c6ddd60f9b2ff66627eac27e2e6",
+      "updatedAt": "2026-12-01T14:00:26+09:00"
     },
     {
       "folder": "世界书",
