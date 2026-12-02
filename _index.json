@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T05:03:52.843Z",
+  "generatedAt": "2026-12-02T09:14:43.174Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -81,7 +81,7 @@
     },
     {
       "name": "线上美化",
-      "count": 66
+      "count": 67
     },
     {
       "name": "线上聊天状态栏",
@@ -8973,6 +8973,25 @@
       "avatar": "资源/线上美化/一起听四色/.avatar.png",
       "ownerHash": "c76d001b2c70156ba8e7cd67192a641e1dc8a44e4c1472151374999d68b5c934",
       "updatedAt": "2026-10-03T14:38:39+08:00"
+    },
+    {
+      "folder": "线上美化",
+      "name": "主播女孩重度依赖美化",
+      "dirName": "主播女孩重度依赖美化",
+      "type": "dir",
+      "path": "资源/线上美化/主播女孩重度依赖美化",
+      "files": [
+        "资源/线上美化/主播女孩重度依赖美化/主播女孩重度依赖 CSS.css",
+        "资源/线上美化/主播女孩重度依赖美化/主播女孩重度依赖美化插件.js"
+      ],
+      "images": [
+        "资源/线上美化/主播女孩重度依赖美化/MEITU_20261202_165041569.jpg"
+      ],
+      "description": "灵感来自《主播女孩重度依赖》\n游戏及角色相关权利归原版权方所有",
+      "author": "山羊3",
+      "avatar": "资源/线上美化/主播女孩重度依赖美化/.avatar.png",
+      "ownerHash": "708aa4ae037219a3f66eed4f69d392dfb2bf309fe0c953d2059bb9adbc4f5012",
+      "updatedAt": "2026-12-02T18:12:00+09:00"
     },
     {
       "folder": "线上美化",
