@@ -1,0 +1,33 @@
+{
+  "format": "ai-phone-toolbox",
+  "version": 1,
+  "exportedAt": "2026-12-02T13:37:05.329Z",
+  "restPackages": [],
+  "restTools": [
+    {
+      "id": "tool_doubao_search_cn_new_products",
+      "name": "国内新品搜索",
+      "description": "用豆包搜索查近一周公开网页里的国内新品、饮品甜品或近期热点。只发送简短关键词，不发送私聊原文或隐私；优先引用返回的来源链接和可核实的发布日期。没有近期结果就说明没查到；不要把品牌宣传、几条帖子或网页排序当成抖音/小红书热榜。",
+      "endpoint": "https://open.feedcoopapi.com/search_api/web_search",
+      "method": "POST",
+      "directFetch": true,
+      "fixedParams": {
+        "api_key": ""
+      },
+      "headers": {
+        "Authorization": "Bearer {{api_key}}",
+        "Content-Type": "application/json"
+      },
+      "bodyTemplate": "{\"Query\":\"{{query}}\",\"SearchType\":\"web\",\"TimeRange\":\"OneWeek\",\"Count\":5,\"Filter\":{\"NeedUrl\":true}}",
+      "parameterSchema": "{\"type\":\"object\",\"properties\":{\"query\":{\"type\":\"string\",\"description\":\"一个简短的中文搜索词，例如茶百道固体草莓奶冻；可附简短平台名。\",\"minLength\":1,\"maxLength\":100}},\"required\":[\"query\"],\"additionalProperties\":false}",
+      "enabled": false,
+      "builtIn": false,
+      "createdBy": "user",
+      "createdAt": 1796218625329,
+      "updatedAt": 1796218625329
+    }
+  ],
+  "compositePackages": [],
+  "compositeTools": [],
+  "mcpServers": []
+}
