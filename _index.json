@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-03T10:55:29.905Z",
+  "generatedAt": "2026-12-04T19:00:08.598Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -9,7 +9,7 @@
     },
     {
       "name": "Js插件",
-      "count": 97
+      "count": 98
     },
     {
       "name": "MCP",
@@ -1897,6 +1897,22 @@
       "avatar": "资源/Js插件/面板按钮分页/.avatar.png",
       "ownerHash": "9255ec1277ace06ef7aebf6566a04ad2844f9b543a7b06e6b1b0b7fe619d781c",
       "updatedAt": "2026-08-24T09:39:40+08:00"
+    },
+    {
+      "folder": "Js插件",
+      "name": "？",
+      "dirName": "？",
+      "type": "dir",
+      "path": "资源/Js插件/？",
+      "files": [
+        "资源/Js插件/？/```javascript.js.md"
+      ],
+      "images": [],
+      "description": "",
+      "author": "七",
+      "avatar": "",
+      "ownerHash": "3b3453653a01bb2aef9a0a1a21afa0fdc14358cf82dda3b228e5d9c3dd6049e0",
+      "updatedAt": "2026-12-05T03:56:56+09:00"
     },
     {
       "folder": "MCP",
