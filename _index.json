@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T06:56:01.058Z",
+  "generatedAt": "2026-12-06T08:14:11.255Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -81,7 +81,7 @@
     },
     {
       "name": "线上美化",
-      "count": 68
+      "count": 69
     },
     {
       "name": "线上聊天状态栏",
@@ -8658,6 +8658,24 @@
       "avatar": "",
       "ownerHash": "5240203ceacd53bdd6ac551226038a9f60383e01c213daccc1cf872625ca204a",
       "updatedAt": "2026-09-09T13:04:20+08:00"
+    },
+    {
+      "folder": "线上美化",
+      "name": "[幽灵]简单点by竹叶草",
+      "dirName": "[幽灵]简单点by竹叶草",
+      "type": "dir",
+      "path": "资源/线上美化/[幽灵]简单点by竹叶草",
+      "files": [
+        "资源/线上美化/[幽灵]简单点by竹叶草/简单点by竹叶草.txt"
+      ],
+      "images": [
+        "资源/线上美化/[幽灵]简单点by竹叶草/1000027752.jpg"
+      ],
+      "description": "大概就是简单点！\n有 bug自行找小卷修复\n有空再修修[花]",
+      "author": "竹叶草（重生版）",
+      "avatar": "资源/线上美化/[幽灵]简单点by竹叶草/.avatar.png",
+      "ownerHash": "32009c05fc4c078f5c307c68c7b87e5feac26704ef82493fe7262a0965e41eec",
+      "updatedAt": "2026-12-06T17:11:32+09:00"
     },
     {
       "folder": "线上美化",
