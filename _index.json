@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T09:13:52.420Z",
+  "generatedAt": "2026-12-06T12:46:35.003Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -81,7 +81,7 @@
     },
     {
       "name": "线上美化",
-      "count": 69
+      "count": 70
     },
     {
       "name": "线上聊天状态栏",
@@ -8676,6 +8676,27 @@
       "avatar": "资源/线上美化/[幽灵]简单点by竹叶草/.avatar.png",
       "ownerHash": "32009c05fc4c078f5c307c68c7b87e5feac26704ef82493fe7262a0965e41eec",
       "updatedAt": "2026-12-06T18:10:33+09:00"
+    },
+    {
+      "folder": "线上美化",
+      "name": "[花]Gemini聊天主题简约美化",
+      "dirName": "[花]Gemini聊天主题简约美化",
+      "type": "dir",
+      "path": "资源/线上美化/[花]Gemini聊天主题简约美化",
+      "files": [
+        "资源/线上美化/[花]Gemini聊天主题简约美化/Gemini Js插件必装 (2).js",
+        "资源/线上美化/[花]Gemini聊天主题简约美化/Gemini双色切换主题 (2).css"
+      ],
+      "images": [
+        "资源/线上美化/[花]Gemini聊天主题简约美化/IMG_4647.jpeg",
+        "资源/线上美化/[花]Gemini聊天主题简约美化/IMG_4650.jpeg",
+        "资源/线上美化/[花]Gemini聊天主题简约美化/IMG_4652.jpeg"
+      ],
+      "description": "打鸡血搓了一个float适配的Gemini风格的线上聊天美化，简约为主，可以组合很多风格，强制装载js插件后使用，全部装载成功后可以在聊天框角色名字旁边的四芒星快捷切换黑夜白天主题。\n自带的状态栏也顺带美化了同色系。\n\n\n下面的对话输入框也可以选择款式\n用法：先把js文件导入插件，再把css文件导入聊天室，应该只能导入单人聊天室。都装载完后要退出聊天室一下再进，就会有四芒星啦！🤩\n\n\n专门做了已读已送达的区分，更有真实感。\n角色未回复的时候，user端发出的消息会显示已送达。\n角色开始回复，则user端显示发出的消息已读。\n可以二改二传，署名就行啦～\n有bug可以问一下ai或者戳我小红书 同名！",
+      "author": "momo酱",
+      "avatar": "",
+      "ownerHash": "1342936edd05d267719dff1f010ec48b20dc301c97bfbb1153da08ffa4f50978",
+      "updatedAt": "2026-12-06T21:43:53+09:00"
     },
     {
       "folder": "线上美化",
