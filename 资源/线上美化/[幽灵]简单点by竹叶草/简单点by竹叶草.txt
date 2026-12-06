@@ -1,0 +1,479 @@
+/* ═══ 简单点by竹叶草 禁止二传═══ */
+
+/* 变量只挂在聊天室上，不污染主页 */
+.chat-room-wrapper {
+  --c-header-bg: #F5F5F5;
+  --c-page-body-bg: #ECECEC;
+  --c-bubble-self: #F7F7F7;
+  --c-bubble-other: #FFFFFF;
+  --c-card: rgba(255, 255, 255, 0.92);
+  --c-card-border: rgba(170, 170, 170, 0.42);
+  --c-input: rgba(255, 255, 255, 0.96);
+  --c-input-border: rgba(170, 170, 170, 0.42);
+  --c-text-title: #3A3A3A;
+  --c-text: #7A7A7A;
+  --c-icon: #9A9A9A;
+  --c-icon-active: #4A4A4A;
+}
+
+/* ══════════════════════════
+   聊天室标题栏 —— 悬浮果冻胶囊
+   ══════════════════════════ */
+.chat-room-wrapper .page-header {
+  background: linear-gradient(
+    to bottom,
+    rgba(236, 236, 236, 1) 0%,
+    rgba(236, 236, 236, 0.8) 50%,
+    rgba(236, 236, 236, 0) 100%
+  ) !important;
+  backdrop-filter: blur(10px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(10px) saturate(1.2) !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  padding-top: 0px !important; 
+  padding-bottom: 0px !important; 
+}
+
+.chat-room-wrapper .page-header-content {
+  background: rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: blur(12px) saturate(1.3) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.3) !important;
+  
+  border-radius: 24px !important; 
+  border: 0.5px solid rgba(255, 255, 255, 0.85) !important; 
+  
+  margin: -24px 6px 0 6px !important; 
+  
+  box-shadow: 
+    0 6px 16px rgba(0, 0, 0, 0.05),
+    inset 0 1px 2px rgba(255, 255, 255, 1) !important; 
+  padding: 14px 18px !important; 
+}
+
+.chat-room-wrapper .page-back-btn {
+  color: #4A4A4A !important;
+}
+
+.chat-room-wrapper .page-title {
+  color: #3A3A3A !important;
+  font-weight: 600 !important; 
+}
+
+.chat-room-wrapper .page-body,
+.chat-room-wrapper .chat-room-wrapper .page-body {
+  background: transparent !important;
+}
+
+/* ══════════════════════════
+   聊天室气泡与头像对齐、拉近
+   ══════════════════════════ */
+.chat-msg-wrapper {
+  display: flex !important;
+  align-items: center !important; 
+  padding-top: 0px !important; 
+  padding-bottom: 0px !important;
+}
+
+.chat-msg-wrapper + .chat-msg-wrapper {
+  margin-top: -6px !important; 
+}
+
+.chat-msg-wrapper [class*="left"] [class*="bubble-role"] {
+  margin-left: -4px !important; 
+}
+
+.chat-msg-wrapper [class*="right"] [class*="bubble-role"] {
+  margin-right: -4px !important; 
+}
+
+.chat-bubble-role-user:not(.chat-bubble-media):not(:has(img)):not(:has(video)):not(:has(canvas)):not(:has(svg)),
+.chat-bubble-role-assistant:not(.chat-bubble-media):not(:has(img)):not(:has(video)):not(:has(canvas)):not(:has(svg)) {
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #3A3A3A !important;
+  border: 1px solid rgba(165, 165, 165, 0.58) !important;
+  border-radius: 18px !important;
+  padding: 7px 13px !important;
+  font-size: calc(14px * var(--app-text-scale, 1)) !important;
+  font-weight: 500 !important;
+  line-height: 1.5 !important;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(195, 195, 195, 0.22) !important;
+  backdrop-filter: blur(6px) saturate(1.3);
+  -webkit-backdrop-filter: blur(6px) saturate(1.3);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chat-bubble-media,
+.chat-bubble-role-user.chat-bubble-media,
+.chat-bubble-role-assistant.chat-bubble-media {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  overflow: visible;
+}
+
+.chat-bubble-media img,
+.chat-bubble-media video,
+.chat-bubble-role-user img,
+.chat-bubble-role-assistant img {
+  border-radius: 4px;
+}
+
+.chat-system-instruction-card {
+  background: var(--c-card);
+  border: 1px solid var(--c-card-border);
+  border-radius: 10px;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(6px) saturate(1.2);
+  -webkit-backdrop-filter: blur(6px) saturate(1.2);
+}
+
+.chat-system-instruction-title {
+  color: var(--c-text-title);
+  font-weight: 600;
+}
+
+.chat-system-instruction-body {
+  color: var(--c-text);
+  text-indent: 2em;
+}
+
+/* ══════════════════════════
+   聊天室输入栏与底栏 —— 悬浮圆角胶囊
+   ══════════════════════════ */
+.chat-input-bar {
+  background: transparent !important; 
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-top: none !important; 
+  padding: 0 12px 14px 12px !important; 
+}
+
+.chat-input-bar > div {
+  background: rgba(245, 245, 245, 0.75) !important;
+  backdrop-filter: blur(16px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.4) !important;
+  border-radius: 24px !important; 
+  border: 0.5px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.04),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8) !important;
+  padding: 6px 12px !important;
+  margin-top: 4px !important;
+}
+
+.chat-input-bar [class*="toolbar"],
+.chat-input-bar [class*="actions"] {
+  background: rgba(245, 245, 245, 0.75) !important;
+  backdrop-filter: blur(16px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.4) !important;
+  border-radius: 20px !important;
+  border: 0.5px solid rgba(255, 255, 255, 0.6) !important;
+  margin-top: 8px !important;
+  padding: 8px 14px !important;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.04),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8) !important;
+}
+
+.chat-offline-toggle.chat-offline-active {
+  color: var(--c-text-title);
+}
+
+.chat-offline-body {
+  padding: 16px 8px 24px;
+  gap: 12px;
+}
+
+.chat-offline-turn {
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(170, 170, 170, 0.24);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+.chat-offline-time,
+.chat-offline-empty,
+.chat-offline-summary-content,
+.chat-offline-generating {
+  color: var(--c-icon);
+}
+
+.chat-offline-label {
+  border-radius: 6px;
+  font-size: calc(11px*var(--app-text-scale,1));
+}
+
+.chat-offline-text {
+  color: var(--c-text);
+  font-size: calc(14.5px*var(--app-text-scale,1));
+  line-height: 1.85;
+}
+
+.chat-offline-entry[data-role="assistant"] .chat-offline-text {
+  color: var(--c-text-title);
+}
+
+.chat-offline-summary-fold {
+  background: rgba(236, 236, 236, 0.6);
+  border-radius: 8px;
+}
+
+.chat-html-inline,
+.chat-music-share-card {
+  background: var(--c-card);
+  border: 1px solid var(--c-card-border);
+  border-radius: 12px;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(6px) saturate(1.2);
+  -webkit-backdrop-filter: blur(6px) saturate(1.2);
+}
+
+.chat-html-inline-frame {
+  max-height: min(36vh, 340px);
+}
+
+.chat-thought-card .chat-html-inline-frame,
+.chat-status-bare .chat-html-inline-frame {
+  max-height: min(52vh, 420px);
+}
+
+/* ══════════════════════════
+   底部标签栏
+   ══════════════════════════ */
+.chat-tab {
+  color: #9A9A9A;
+}
+
+.chat-tab-active,
+.chat-tab.chat-tab-active {
+  color: #4A4A4A;
+}
+
+.chat-tab svg {
+  stroke-width: 1.7;
+}
+
+.chat-tab-active svg,
+.chat-tab.chat-tab-active svg {
+  color: #4A4A4A;
+  stroke: #4A4A4A;
+  stroke-width: 1.8;
+}
+
+/* ───── 头像统一正方形（其他页面保持） ───── */
+.minimal-avatar-wrapper,
+.chat-msg-avatar,
+.feed-profile-avatar,
+.feed-comment-avatar-root,
+.feed-comment-avatar-child,
+.feed-post-avatar,
+.feed-post-avatar-root,
+.feed-post-author-avatar,
+.feed-post-author-avatar img,
+.feed-post [class*="avatar"],
+.feed-post [class*="avatar"] > *,
+.feed-post [class*="avatar"] img {
+  border-radius: 4px !important;
+  overflow: hidden !important;
+}
+
+.minimal-avatar-wrapper,
+.chat-msg-avatar,
+.feed-profile-avatar,
+.feed-comment-avatar-root,
+.feed-comment-avatar-child,
+.feed-post-avatar,
+.feed-post-avatar-root,
+.feed-post-author-avatar,
+.feed-post [class*="avatar"] {
+  aspect-ratio: 1 / 1 !important;
+}
+
+.minimal-avatar-wrapper img,
+.chat-msg-avatar img,
+.feed-profile-avatar img,
+.feed-comment-avatar-root img,
+.feed-comment-avatar-child img,
+.feed-post-avatar img,
+.feed-post-avatar-root img,
+.feed-post-author-avatar img,
+.feed-post [class*="avatar"] img,
+.chat-msg-wrapper [class*="avatar"] img {
+  border-radius: 4px !important;
+  object-fit: cover !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+.chat-msg-wrapper [class*="avatar"],
+.chat-msg-wrapper [class*="avatar"] > *,
+.minimal-avatar-wrapper,
+.feed-profile-avatar,
+.feed-comment-avatar-root,
+.feed-comment-avatar-child {
+  border-radius: 4px !important;
+  overflow: hidden !important;
+  aspect-ratio: 1 / 1 !important;
+}
+
+[class*="bubble-role"] {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.chat-msg-wrapper [class*="left"] [class*="avatar"] {
+  border-radius: 4px !important;
+}
+
+/* ══════════════════════════
+   修复其他卡片遮挡头像的问题
+   ══════════════════════════ */
+.chat-msg-wrapper [class*="left"] > div:not([class*="avatar"]),
+.chat-msg-wrapper [class*="right"] > div:not([class*="avatar"]) {
+  max-width: calc(100% - 48px) !important;
+  box-sizing: border-box !important;
+}
+
+.chat-msg-wrapper [class*="card"],
+.chat-msg-wrapper [class*="bubble"] {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  word-break: break-word !important;
+}
+
+.chat-msg-wrapper [class*="left"] {
+  padding-left: 4px !important;
+}
+
+/* ══════════════════════════
+   红包 / 转账卡片 —— 无边框弥散阴影 + 浅灰字
+   ══════════════════════════ */
+.chat-msg-wrapper [class*="red-packet"],
+.chat-msg-wrapper [class*="transfer"],
+.chat-msg-wrapper [class*="pay-card"] {
+  max-width: min(75%, 280px) !important;
+  min-width: 220px !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  border: none !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.08),
+    inset 0 1px 2px rgba(255, 255, 255, 1) !important;
+  backdrop-filter: blur(6px) saturate(1.3);
+  -webkit-backdrop-filter: blur(6px) saturate(1.3);
+}
+
+.chat-msg-wrapper [class*="red-packet"] > div:nth-child(1),
+.chat-msg-wrapper [class*="transfer"] > div:nth-child(1),
+.chat-msg-wrapper [class*="pay-card"] > div:nth-child(1) {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+}
+
+.chat-msg-wrapper [class*="red-packet"] > div:nth-child(1) > div,
+.chat-msg-wrapper [class*="transfer"] > div:nth-child(1) > div {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* 上半部分文字：保留浅灰色 */
+.chat-msg-wrapper [class*="red-packet"] > div:nth-child(1) :is(h1,h2,h3,h4,h5,h6,p,span,strong,b,em,div:not(:has(*))),
+.chat-msg-wrapper [class*="transfer"] > div:nth-child(1) :is(h1,h2,h3,h4,h5,h6,p,span,strong,b,em,div:not(:has(*))) {
+  color: #888888 !important;
+}
+
+.chat-msg-wrapper [class*="red-packet"] > div:last-child,
+.chat-msg-wrapper [class*="transfer"] > div:last-child,
+.chat-msg-wrapper [class*="pay-card"] > div:last-child {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+  border-top: 0.5px solid rgba(165, 165, 165, 0.2) !important;
+}
+
+/* 下半部分文字：保留浅灰色 */
+.chat-msg-wrapper [class*="red-packet"] > div:last-child *,
+.chat-msg-wrapper [class*="transfer"] > div:last-child *,
+.chat-msg-wrapper [class*="pay-card"] > div:last-child * {
+  color: #999999 !important;
+}
+
+.chat-msg-wrapper [class*="left"] [class*="red-packet"],
+.chat-msg-wrapper [class*="left"] [class*="transfer"],
+.chat-msg-wrapper [class*="left"] [class*="pay-card"] {
+  border-top-left-radius: 6px !important;
+  position: relative;
+}
+
+.chat-msg-wrapper [class*="left"] [class*="red-packet"]::before,
+.chat-msg-wrapper [class*="left"] [class*="transfer"]::before,
+.chat-msg-wrapper [class*="left"] [class*="pay-card"]::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 14px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 6px solid rgba(255, 255, 255, 0.96);
+}
+
+.chat-msg-wrapper [class*="right"] [class*="red-packet"],
+.chat-msg-wrapper [class*="right"] [class*="transfer"],
+.chat-msg-wrapper [class*="right"] [class*="pay-card"] {
+  border-top-right-radius: 6px !important;
+  position: relative;
+}
+
+.chat-msg-wrapper [class*="right"] [class*="red-packet"]::before,
+.chat-msg-wrapper [class*="right"] [class*="transfer"]::before,
+.chat-msg-wrapper [class*="right"] [class*="pay-card"]::before {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 14px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid rgba(255, 255, 255, 0.96);
+}
+
+/* ══════════════════════════
+   聊天室头像 —— 圆形 + 果冻透明边框
+   ══════════════════════════ */
+.chat-msg-wrapper .chat-msg-avatar,
+.chat-msg-wrapper .minimal-avatar-wrapper,
+.chat-msg-wrapper [class*="avatar"] {
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  aspect-ratio: 1 / 1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.75) !important;
+  box-shadow:
+    0 0 0 1px rgba(190, 190, 190, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.06),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 2px rgba(180, 180, 180, 0.2) !important;
+  background: rgba(255, 255, 255, 0.3) !important;
+  backdrop-filter: blur(4px) saturate(1.2);
+  -webkit-backdrop-filter: blur(4px) saturate(1.2);
+}
+
+.chat-msg-wrapper .chat-msg-avatar img,
+.chat-msg-wrapper .minimal-avatar-wrapper img,
+.chat-msg-wrapper [class*="avatar"] img {
+  border-radius: 50% !important;
+  border: none !important;
+  object-fit: cover !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
