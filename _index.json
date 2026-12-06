@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-06T04:58:15.809Z",
+  "generatedAt": "2026-12-06T06:44:03.990Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -9160,21 +9160,21 @@
     },
     {
       "folder": "线上美化",
-      "name": "仿微信主题by竹叶草",
+      "name": "（12.6更新）仿微信主题by竹叶草",
       "dirName": "仿微信主题by竹叶草[笑脸]",
       "type": "dir",
       "path": "资源/线上美化/仿微信主题by竹叶草[笑脸]",
       "files": [
-        "资源/线上美化/仿微信主题by竹叶草[笑脸]/仿微信主题by竹叶草.txt"
+        "资源/线上美化/仿微信主题by竹叶草[笑脸]/仿微信主题 by竹叶草.txt"
       ],
       "images": [
         "资源/线上美化/仿微信主题by竹叶草[笑脸]/1000025032.jpg"
       ],
-      "description": "不要二传 \n比较简陋\n有bug的话丢给小卷改改吧",
+      "description": "修复了一些 BUG后续还会更新\n不要二传 \n比较简陋\n有bug的话丢给小卷改改吧",
       "author": "竹叶草（重生版）",
       "avatar": "资源/线上美化/仿微信主题by竹叶草[笑脸]/.avatar.png",
       "ownerHash": "32009c05fc4c078f5c307c68c7b87e5feac26704ef82493fe7262a0965e41eec",
-      "updatedAt": "2026-10-31T19:51:31+09:00"
+      "updatedAt": "2026-12-06T15:40:42+09:00"
     },
     {
       "folder": "线上美化",
