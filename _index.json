@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-05T21:14:27.687Z",
+  "generatedAt": "2026-12-06T03:38:08.568Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -81,7 +81,7 @@
     },
     {
       "name": "线上美化",
-      "count": 67
+      "count": 68
     },
     {
       "name": "线上聊天状态栏",
@@ -8541,6 +8541,26 @@
       "avatar": "资源/线上美化/Aether美化/.avatar.png",
       "ownerHash": "c0a4698d957b057e64c0309aef8426ac9f6cd4fab2577c4655c82d548ccdbabf",
       "updatedAt": "2026-11-24T19:23:01+09:00"
+    },
+    {
+      "folder": "线上美化",
+      "name": "Jasmine byGlück",
+      "dirName": "Jasmine byGlück",
+      "type": "dir",
+      "path": "资源/线上美化/Jasmine byGlück",
+      "files": [
+        "资源/线上美化/Jasmine byGlück/Jasmine-Float.css",
+        "资源/线上美化/Jasmine byGlück/Jasmine-Float.js"
+      ],
+      "images": [
+        "资源/线上美化/Jasmine byGlück/IMG_20261206_104131.jpg",
+        "资源/线上美化/Jasmine byGlück/retouch_2026120610405045.jpg"
+      ],
+      "description": "[星星][粗][红]禁止二传 自用二改随意[/红][/粗]\n\n\n测试手机为安卓 苹果实机效果无法保证\n灵感来源于林俊杰的《茉莉雨》\n顶栏底图来自🍠@无来现\n引用消息样式和菜单栏样式感谢我的朋友许小澈许中澈许大澈\n\n\n可以在CSS里更换顶部图床链接，角色回复时的状态用顶部线条流光代替，可能有点不明显（？）不习惯的话可以自己肘一下对。\n表情包在原位被隐藏了，线下和卡片只做了简单的适配。\n\n\n食用方法：需搭配[红]JS插件[/红]食用，[红]CSS导入聊天室美化[/红]。有bug🍠搜同名反馈",
+      "author": "Glück",
+      "avatar": "资源/线上美化/Jasmine byGlück/.avatar.png",
+      "ownerHash": "2d219a36b42d6b520c9a72ca38913c044848e875ff08144a9eae53f5db8925b1",
+      "updatedAt": "2026-12-06T12:34:59+09:00"
     },
     {
       "folder": "线上美化",
