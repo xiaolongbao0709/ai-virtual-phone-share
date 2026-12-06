@@ -707,42 +707,132 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 */
 
 /* 图床版：生成中仍使用糯叽机的五段波形；点击动作沿用 Float 停止生成。 */
-.jasmine-float .chat-input-actions > button[aria-label="停止本轮生成"] {position:relative;color:#999da0;}
+.jasmine-float .chat-input-actions > button[data-jf-action="reply"]::after {flex:none;width:19px;height:18px;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2019%2018%22%3E%3Cpath%20d%3D%22M2%207v4M5.7%204v10M9.5%201v16M13.3%204v10M17%207v4%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2019%2018%22%3E%3Cpath%20d%3D%22M2%207v4M5.7%204v10M9.5%201v16M13.3%204v10M17%207v4%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");}
+.jasmine-float .chat-input-actions > button[aria-label="停止本轮生成"] {position:relative;color:#b8b8bd;}
 .jasmine-float .chat-input-actions > button[aria-label="停止本轮生成"] svg {display:none;}
 .jasmine-float .chat-input-actions > button[aria-label="停止本轮生成"]::after {
- content:"";display:block;position:absolute;left:50%;top:50%;width:27px;height:26px;
- transform:translate(-50%,-50%) scale(.7);transform-origin:center;background:currentColor;pointer-events:none;
+ content:"";display:block;position:absolute;left:50%;top:50%;width:19px;height:18px;
+ transform:translate(-50%,-50%);transform-origin:center;background:currentColor;pointer-events:none;
  --jf-reply-bar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 24' preserveAspectRatio='none'%3E%3Crect width='3' height='24' rx='1.5' ry='1.5' fill='black'/%3E%3C/svg%3E");
  -webkit-mask-image:var(--jf-reply-bar),var(--jf-reply-bar),var(--jf-reply-bar),var(--jf-reply-bar),var(--jf-reply-bar);
  mask-image:var(--jf-reply-bar),var(--jf-reply-bar),var(--jf-reply-bar),var(--jf-reply-bar),var(--jf-reply-bar);
- -webkit-mask-position:0 center,6px center,12px center,18px center,24px center;
- mask-position:0 center,6px center,12px center,18px center,24px center;
- -webkit-mask-size:3px 6px,3px 14px,3px 24px,3px 14px,3px 6px;
- mask-size:3px 6px,3px 14px,3px 24px,3px 14px,3px 6px;
+ -webkit-mask-position:1.05px center,4.75px center,8.55px center,12.35px center,16.05px center;
+ mask-position:1.05px center,4.75px center,8.55px center,12.35px center,16.05px center;
+ -webkit-mask-size:1.9px 5.9px,1.9px 11.9px,1.9px 17.9px,1.9px 11.9px,1.9px 5.9px;
+ mask-size:1.9px 5.9px,1.9px 11.9px,1.9px 17.9px,1.9px 11.9px,1.9px 5.9px;
  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
  animation:jf-hosted-reply-wave 1.6s ease-in-out infinite;
 }
 @keyframes jf-hosted-reply-wave {
  0%,
  100% {
-  -webkit-mask-size: 3px 6px,3px 14px,3px 24px,3px 14px,3px 6px;
-  mask-size: 3px 6px,3px 14px,3px 24px,3px 14px,3px 6px;
-  opacity: .8;
+  -webkit-mask-size: 1.9px 5.9px,1.9px 11.9px,1.9px 17.9px,1.9px 11.9px,1.9px 5.9px;
+  mask-size: 1.9px 5.9px,1.9px 11.9px,1.9px 17.9px,1.9px 11.9px,1.9px 5.9px;
  }
  25% {
-  -webkit-mask-size: 3px 12px,3px 22px,3px 12px,3px 18px,3px 8px;
-  mask-size: 3px 12px,3px 22px,3px 12px,3px 18px,3px 8px;
-  opacity: 1;
+  -webkit-mask-size: 1.9px 10.4px,1.9px 16.7px,1.9px 10.4px,1.9px 14.3px,1.9px 7.4px;
+  mask-size: 1.9px 10.4px,1.9px 16.7px,1.9px 10.4px,1.9px 14.3px,1.9px 7.4px;
  }
  50% {
-  -webkit-mask-size: 3px 8px,3px 12px,3px 18px,3px 24px,3px 12px;
-  mask-size: 3px 8px,3px 12px,3px 18px,3px 24px,3px 12px;
-  opacity: .9;
+  -webkit-mask-size: 1.9px 7.4px,1.9px 10.4px,1.9px 14.3px,1.9px 17.9px,1.9px 10.4px;
+  mask-size: 1.9px 7.4px,1.9px 10.4px,1.9px 14.3px,1.9px 17.9px,1.9px 10.4px;
  }
  75% {
-  -webkit-mask-size: 3px 11px,3px 19px,3px 24px,3px 10px,3px 6px;
-  mask-size: 3px 11px,3px 19px,3px 24px,3px 10px,3px 6px;
-  opacity: 1;
+  -webkit-mask-size: 1.9px 9.65px,1.9px 14.9px,1.9px 17.9px,1.9px 8.9px,1.9px 5.9px;
+  mask-size: 1.9px 9.65px,1.9px 14.9px,1.9px 17.9px,1.9px 8.9px,1.9px 5.9px;
  }
 }
 @media(prefers-reduced-motion:reduce){.jasmine-float .chat-input-actions > button[aria-label="停止本轮生成"]::after{animation:none;}}
+
+/* 仅图床版：奶白磨砂引用胶囊与聊天室内菜单弹窗。 */
+.jasmine-float .chat-input-bar > .chat-quote-bar {
+ position:relative;grid-column:1/-1;grid-row:1;gap:10px;margin:0 0 2px;padding:7px 10px 7px 16px;
+ min-width:0;min-height:38px;border:1px solid rgba(255,255,255,.88)!important;border-radius:999px;
+ background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(247,247,250,.44));
+ box-shadow:inset 0 1px 1px #fff, inset 0 -1px 1px rgba(168,168,180,.09),0 3px 12px rgba(60,60,74,.045);
+ backdrop-filter:blur(3px) saturate(105%);-webkit-backdrop-filter:blur(3px) saturate(105%);
+}
+.jasmine-float .chat-quote-bar::before,.jasmine-float .chat-quote-bar::after {content:none;}
+.jasmine-float .chat-quote-bar > div {min-width:0;font-size:12px;line-height:18px;color:#777780;}
+.jasmine-float .chat-quote-bar > div::before {content:none;}
+.jasmine-float .chat-quote-bar > button {flex:none;width:26px;height:28px;padding:4px;color:#9696a0;font-size:12px;border-radius:50%;}
+.jasmine-float .chat-quote-bar > button:active {background:#e9e9ef;}
+.jasmine-float > .modal-overlay {
+ --c-success:#9999a7;--c-primary:#9999a7;--c-icon-active:#858592;
+ --c-text:#55555f;--c-text-title:#484852;--c-icon:#9696a0;--c-input:#f0f0f4;--c-panel:#fafafc;
+ background:rgba(41,41,52,.17);backdrop-filter:none;-webkit-backdrop-filter:none;animation:none;
+}
+.jasmine-float > .modal-overlay > :is(.modal-dialog,div:first-child) {
+ max-width:calc(100% - 32px);border:1px solid rgba(255,255,255,.96);border-radius:22px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(247,247,251,.96))!important;
+ box-shadow:inset 0 1px 0 #fff,0 14px 40px rgba(44,44,60,.13),0 3px 10px rgba(44,44,60,.04)!important;
+ backdrop-filter:blur(7px) saturate(105%);-webkit-backdrop-filter:blur(7px) saturate(105%);
+ color:#55555f;font-family:var(--app-font-family,inherit);
+}
+.jasmine-float > .modal-overlay .modal-dialog {width:324px;padding:23px 22px 20px;gap:18px;overflow-y:auto;overscroll-behavior:contain;}
+.jasmine-float > .modal-overlay .modal-dialog > .text-center {font-size:14px;font-weight:500;line-height:1.5;color:#62626e;letter-spacing:.04em;}
+.jasmine-float > .modal-overlay :is(textarea,input:not([type=file]):not([type=checkbox]):not([type=radio]),select) {
+ min-width:0;max-width:100%;border:1px solid rgba(212,212,222,.45);border-radius:12px;
+ background:rgba(233,233,240,.56);box-shadow:inset 0 1px 3px rgba(80,80,100,.035),0 1px 0 #fff;
+ color:#55555f;font-family:inherit;font-size:13px;line-height:1.6;padding:11px 12px;
+}
+.jasmine-float > .modal-overlay :is(textarea,input)::placeholder {color:#a3a3ae;opacity:1;}
+.jasmine-float > .modal-overlay :is(textarea,input,select):focus {outline:1px solid #bcbcc9;outline-offset:1px;}
+.jasmine-float > .modal-overlay :is(.ui-btn,.pb-4 > button) {
+ min-height:40px;border-radius:22px;border:1px solid #dcdce5;background:transparent;color:#858590;
+ padding:9px 16px;font-size:12px;font-weight:500;line-height:20px;box-shadow:inset 0 1px 0 #fff9;
+}
+.jasmine-float > .modal-overlay :is(.ui-btn-success,.ui-btn-primary,.pb-4 > button:last-child) {background:linear-gradient(#adadba,#9696a5)!important;border-color:transparent;color:#fff;}
+.jasmine-float > .modal-overlay :is(.ui-btn,.pb-4 > button):disabled {background:#ebebf0!important;border-color:transparent;color:#aaaab5;opacity:1;box-shadow:none;}
+.jasmine-float > .modal-overlay .voice-input-mode-toggle {border:1px solid #e0e0e8;border-radius:14px;background:#f1f1f5;color:#8c8c99;box-shadow:inset 0 1px 0 #fff;}
+
+/* 引用名字单独加深加粗；保留原生文本节点，摘要保持原来的灰度。 */
+.jasmine-float .chat-quote-bar > div[data-jf-quote-prefix] {font-size:0;}
+.jasmine-float .chat-quote-bar > div[data-jf-quote-prefix]::before {content:attr(data-jf-quote-prefix);display:inline;font-size:12px;line-height:18px;font-weight:600;letter-spacing:normal;color:#565660;}
+.jasmine-float .chat-quote-bar > div[data-jf-quote-prefix]::after {content:attr(data-jf-quote-excerpt);display:inline;font-size:12px;line-height:18px;font-weight:400;color:#777780;}
+/* 图床版：靠下悬浮的面板，背景与聊天分层，保留所有原生表单操作。 */
+.jasmine-float > .modal-overlay {align-items:flex-end;padding:16px 14px max(18px,env(safe-area-inset-bottom,0px));box-sizing:border-box;background:rgba(41,41,52,.10);}
+.jasmine-float > .modal-overlay > :is(.modal-dialog,div:first-child) {
+ width:100%!important;max-width:420px;max-height:min(78dvh,640px);margin:0;
+ border-radius:24px!important;box-shadow:inset 0 1px 0 #fff,0 12px 35px rgba(44,44,60,.14)!important;
+ background:linear-gradient(135deg,rgba(255,255,255,.50),rgba(244,244,250,.28))!important;
+ border-color:rgba(255,255,255,.75);backdrop-filter:blur(10px) saturate(105%);-webkit-backdrop-filter:blur(10px) saturate(105%);
+}
+.jasmine-float > .modal-overlay .modal-dialog {padding:22px 16px 13px;gap:15px;align-items:stretch;}
+.jasmine-float > .modal-overlay .modal-dialog > .text-center {
+ display:flex;align-items:center;gap:14px;text-align:left;padding:0 38px 6px 7px;
+ font-size:16px;font-weight:600;line-height:24px;letter-spacing:.04em;color:#50505e;
+}
+.jasmine-float > .modal-overlay .modal-dialog > .text-center::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,#d4d4df,transparent);}
+.jasmine-float > .modal-overlay .modal-dialog textarea {
+ min-height:126px;border-radius:15px 15px 9px 9px;padding:15px 16px;
+ background:linear-gradient(150deg,rgba(255,255,255,.79),rgba(251,251,254,.60));border:1px solid rgba(255,255,255,.94);
+ box-shadow:inset 0 1px 0 #fff,0 5px 12px rgba(65,65,85,.075);line-height:1.8;
+}
+.jasmine-float > .modal-overlay .modal-dialog > div:has(> .voice-text-mode-input) {align-items:stretch;padding:0;gap:8px;}
+.jasmine-float > .modal-overlay .modal-dialog > div:has(> .voice-text-mode-input)::before {content:"语音内容";font-size:10px;letter-spacing:.08em;line-height:16px;padding-left:9px;color:#858592;}
+.jasmine-float > .modal-overlay .modal-dialog > label {padding:0 2px;gap:8px;}
+.jasmine-float > .modal-overlay .modal-dialog .menu-label {font-size:10px;color:#858592;letter-spacing:.08em;padding-left:7px;}
+.jasmine-float > .modal-overlay :is(input:not([type=file]):not([type=checkbox]):not([type=radio]),select) {
+ background:linear-gradient(150deg,rgba(255,255,255,.79),rgba(251,251,254,.60));border-color:rgba(255,255,255,.94);
+ box-shadow:inset 0 1px 0 #fff,0 3px 9px rgba(65,65,85,.055);
+}
+.jasmine-float > .modal-overlay .modal-dialog > div:has(> button.ui-btn) {
+ display:grid;grid-template-columns:.75fr 1.25fr;gap:12px;width:100%;padding:10px;margin-top:5px;
+ border:1px solid rgba(255,255,255,.60);border-radius:23px;
+ background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+}
+.jasmine-float > .modal-overlay .modal-dialog > div > .ui-btn {min-width:0;min-height:38px;font-size:13px;border-radius:22px;padding:8px 14px;}
+.jasmine-float > .modal-overlay .modal-dialog > div > .ui-btn-ghost {border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.35);box-shadow:inset 0 1px 0 #ffffff7f;color:#707080;}
+.jasmine-float > .modal-overlay .modal-dialog > div > :is(.ui-btn-primary,.ui-btn-success) {box-shadow:inset 0 1px 0 #ffffff80,0 2px 5px #78788d15;}
+.jasmine-float > .modal-overlay .voice-input-mode-toggle {top:18px;right:18px;}
+.jasmine-float > .modal-overlay > div:not(.modal-dialog) > .pb-4 {
+ margin:8px 10px 10px;padding:8px;border:1px solid rgba(255,255,255,.6);border-radius:23px;
+ background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+}
+@media(prefers-reduced-motion:reduce){.jasmine-float > .modal-overlay > :is(.modal-dialog,div:first-child){animation:none;}}
+
+/* 右上角句子：内容由插件设置读取，字距按实际字体宽度计算。 */
+.jasmine-float > .page-header .page-header-right button {min-width:0;max-width:var(--jf-sentence-width);font-size:var(--jf-sentence-size,10.5px);}
+.jasmine-float > .page-header .page-header-right button::before {content:var(--jf-sentence-box,"缘分");flex:0 0 auto;min-width:0;width:var(--jf-sentence-box-width,28px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.jasmine-float > .page-header .page-header-right button::after {content:var(--jf-sentence-outside,"竟然默许你离去");font:inherit;font-size:inherit;letter-spacing:var(--jf-sentence-spacing,1.5px);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
