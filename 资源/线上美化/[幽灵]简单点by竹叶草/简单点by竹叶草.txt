@@ -65,33 +65,32 @@
 }
 
 /* ══════════════════════════
-   聊天室气泡与头像对齐、拉近
+   聊天室气泡与头像对齐（修正版）
    ══════════════════════════ */
 .chat-msg-wrapper {
   display: flex !important;
-  align-items: center !important; 
+  align-items: flex-start !important; /* 顶部对齐，防止长气泡偏离头像 */
   padding-top: 0px !important; 
   padding-bottom: 0px !important;
 }
 
+/* 连续消息靠紧 */
 .chat-msg-wrapper + .chat-msg-wrapper {
-  margin-top: -6px !important; 
+  margin-top: -4px !important; 
 }
 
-.chat-msg-wrapper [class*="left"] [class*="bubble-role"] {
-  margin-left: -4px !important; 
+/* 让气泡稍微往下走一点点，和头像内部的视觉中心/顶部平齐 */
+.chat-msg-wrapper [class*="bubble-role"] {
+  margin-top: 4px !important; 
 }
 
-.chat-msg-wrapper [class*="right"] [class*="bubble-role"] {
-  margin-right: -4px !important; 
-}
-
+/* 气泡统一圆角，取消左侧直角的突兀感 */
 .chat-bubble-role-user:not(.chat-bubble-media):not(:has(img)):not(:has(video)):not(:has(canvas)):not(:has(svg)),
 .chat-bubble-role-assistant:not(.chat-bubble-media):not(:has(img)):not(:has(video)):not(:has(canvas)):not(:has(svg)) {
   background: rgba(255, 255, 255, 0.94) !important;
   color: #3A3A3A !important;
   border: 1px solid rgba(165, 165, 165, 0.58) !important;
-  border-radius: 18px !important;
+  border-radius: 18px !important; /* 全方位18px圆角 */
   padding: 7px 13px !important;
   font-size: calc(14px * var(--app-text-scale, 1)) !important;
   font-weight: 500 !important;
@@ -387,7 +386,7 @@
   background-image: none !important;
 }
 
-/* 上半部分文字：保留浅灰色 */
+/* 上半部分文字：浅灰 */
 .chat-msg-wrapper [class*="red-packet"] > div:nth-child(1) :is(h1,h2,h3,h4,h5,h6,p,span,strong,b,em,div:not(:has(*))),
 .chat-msg-wrapper [class*="transfer"] > div:nth-child(1) :is(h1,h2,h3,h4,h5,h6,p,span,strong,b,em,div:not(:has(*))) {
   color: #888888 !important;
@@ -402,49 +401,31 @@
   border-top: 0.5px solid rgba(165, 165, 165, 0.2) !important;
 }
 
-/* 下半部分文字：保留浅灰色 */
+/* 下半部分文字：浅灰 */
 .chat-msg-wrapper [class*="red-packet"] > div:last-child *,
 .chat-msg-wrapper [class*="transfer"] > div:last-child *,
 .chat-msg-wrapper [class*="pay-card"] > div:last-child * {
   color: #999999 !important;
 }
 
+/* 取消红包/转账卡片的左侧直角和小三角，统一圆角 */
 .chat-msg-wrapper [class*="left"] [class*="red-packet"],
 .chat-msg-wrapper [class*="left"] [class*="transfer"],
-.chat-msg-wrapper [class*="left"] [class*="pay-card"] {
-  border-top-left-radius: 6px !important;
+.chat-msg-wrapper [class*="left"] [class*="pay-card"],
+.chat-msg-wrapper [class*="right"] [class*="red-packet"],
+.chat-msg-wrapper [class*="right"] [class*="transfer"],
+.chat-msg-wrapper [class*="right"] [class*="pay-card"] {
+  border-radius: 16px !important;
   position: relative;
 }
 
 .chat-msg-wrapper [class*="left"] [class*="red-packet"]::before,
 .chat-msg-wrapper [class*="left"] [class*="transfer"]::before,
-.chat-msg-wrapper [class*="left"] [class*="pay-card"]::before {
-  content: "";
-  position: absolute;
-  left: -6px;
-  top: 14px;
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-  border-right: 6px solid rgba(255, 255, 255, 0.96);
-}
-
-.chat-msg-wrapper [class*="right"] [class*="red-packet"],
-.chat-msg-wrapper [class*="right"] [class*="transfer"],
-.chat-msg-wrapper [class*="right"] [class*="pay-card"] {
-  border-top-right-radius: 6px !important;
-  position: relative;
-}
-
+.chat-msg-wrapper [class*="left"] [class*="pay-card"]::before,
 .chat-msg-wrapper [class*="right"] [class*="red-packet"]::before,
 .chat-msg-wrapper [class*="right"] [class*="transfer"]::before,
 .chat-msg-wrapper [class*="right"] [class*="pay-card"]::before {
-  content: "";
-  position: absolute;
-  right: -6px;
-  top: 14px;
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-  border-left: 6px solid rgba(255, 255, 255, 0.96);
+  display: none !important; 
 }
 
 /* ══════════════════════════
