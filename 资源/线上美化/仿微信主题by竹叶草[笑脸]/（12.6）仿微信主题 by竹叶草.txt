@@ -1,0 +1,343 @@
+/* ═══ 仿微信主题 by竹叶草 禁止二传═══ */
+
+/* 变量只挂在聊天室上，不污染主页 */
+.chat-room-wrapper {
+  --c-header-bg: #EDEDED;
+  --c-page-body-bg: #EDEDED;
+  --c-bubble-self: #95EC69;
+  --c-bubble-other: #FFFFFF;
+  --c-card: #FFFFFF;
+  --c-card-border: #E0E0E0;
+  --c-input: #FFFFFF;
+  --c-input-border: #DADBDF;
+  --c-text-title: #191919;
+  --c-text: #888888;
+  --c-icon: #888888;
+  --c-icon-active: #07C160;
+}
+
+/* ══════════════════════════
+   聊天室标题栏
+   ══════════════════════════ */
+.chat-room-wrapper .page-header {
+  background: var(--c-header-bg);
+  backdrop-filter: none;
+  border-bottom: 0.5px solid #D6D6D6;
+}
+
+.chat-room-wrapper .page-title,
+.chat-room-wrapper .page-back-btn {
+  color: var(--c-text-title);
+}
+
+.chat-room-wrapper .page-body,
+.chat-room-wrapper .chat-room-wrapper .page-body {
+  background: transparent !important;
+}
+
+/* ══════════════════════════
+   聊天室气泡
+   ══════════════════════════ */
+.chat-bubble-role-user {
+  background: var(--c-bubble-self);
+  color: #191919;
+  border-radius: 4px !important;
+  padding: 6px 10px !important;
+  font-size: calc(15px * var(--app-text-scale, 1)) !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+}
+
+.chat-bubble-role-assistant {
+  background: var(--c-bubble-other);
+  color: #191919;
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  border-radius: 4px !important;
+  padding: 6px 10px !important;
+  font-size: calc(15px * var(--app-text-scale, 1)) !important;
+  font-weight: 500 !important;
+  line-height: 1.45 !important;
+}
+
+.chat-bubble-media {
+  overflow: visible;
+}
+
+.chat-system-instruction-card {
+  background: var(--c-card);
+  border: 1px solid var(--c-card-border);
+  border-radius: 6px;
+  box-shadow: var(--chat-bubble-shadow);
+}
+
+.chat-system-instruction-title {
+  color: var(--c-text-title);
+  font-weight: 600;
+}
+
+.chat-system-instruction-body {
+  color: var(--c-text);
+  text-indent: 2em;
+}
+
+/* ══════════════════════════
+   聊天室输入栏
+   ══════════════════════════ */
+.chat-input-bar {
+  background: #F7F7F7;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-top: 0.5px solid #D6D6D6;
+}
+
+.chat-offline-toggle.chat-offline-active {
+  color: var(--c-text-title);
+}
+
+.chat-offline-body {
+  padding: 16px 8px 24px;
+  gap: 12px;
+}
+
+.chat-offline-turn {
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--c-card) 56%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c-card-border) 30%, transparent);
+}
+
+.chat-offline-time,
+.chat-offline-empty,
+.chat-offline-summary-content,
+.chat-offline-generating {
+  color: var(--c-icon);
+}
+
+.chat-offline-label {
+  border-radius: 4px;
+  font-size: calc(11px*var(--app-text-scale,1));
+}
+
+.chat-offline-text {
+  color: var(--c-text);
+  font-size: calc(14.5px*var(--app-text-scale,1));
+  line-height: 1.85;
+}
+
+.chat-offline-entry[data-role="assistant"] .chat-offline-text {
+  color: var(--c-text-title);
+}
+
+.chat-offline-summary-fold {
+  background: color-mix(in srgb, var(--c-page-body-bg) 50%, transparent);
+  border-radius: 6px;
+}
+
+.chat-html-inline,
+.chat-music-share-card {
+  background: var(--c-card);
+  border: 1px solid var(--c-card-border);
+  border-radius: 8px;
+}
+
+.chat-html-inline-frame {
+  max-height: min(36vh, 340px);
+}
+
+.chat-thought-card .chat-html-inline-frame,
+.chat-status-bare .chat-html-inline-frame {
+  max-height: min(52vh, 420px);
+}
+
+/* ══════════════════════════
+   底部标签栏
+   ══════════════════════════ */
+.chat-tab {
+  color: #888888;
+}
+
+.chat-tab-active,
+.chat-tab.chat-tab-active {
+  color: #07C160;
+}
+
+.chat-tab svg {
+  stroke-width: 1.7;
+}
+
+.chat-tab-active svg,
+.chat-tab.chat-tab-active svg {
+  color: #07C160;
+  stroke: #07C160;
+  stroke-width: 1.8;
+}
+
+/* ───── 头像统一正方形 ───── */
+.minimal-avatar-wrapper,
+.chat-msg-avatar,
+.feed-profile-avatar,
+.feed-comment-avatar-root,
+.feed-comment-avatar-child,
+.feed-post-avatar,
+.feed-post-avatar-root,
+.feed-post-author-avatar,
+.feed-post-author-avatar img,
+.feed-post [class*="avatar"],
+.feed-post [class*="avatar"] > *,
+.feed-post [class*="avatar"] img {
+  border-radius: 4px !important;
+  overflow: hidden !important;
+}
+
+.minimal-avatar-wrapper,
+.chat-msg-avatar,
+.feed-profile-avatar,
+.feed-comment-avatar-root,
+.feed-comment-avatar-child,
+.feed-post-avatar,
+.feed-post-avatar-root,
+.feed-post-author-avatar,
+.feed-post [class*="avatar"] {
+  aspect-ratio: 1 / 1 !important;
+}
+
+.minimal-avatar-wrapper img,
+.chat-msg-avatar img,
+.feed-profile-avatar img,
+.feed-comment-avatar-root img,
+.feed-comment-avatar-child img,
+.feed-post-avatar img,
+.feed-post-avatar-root img,
+.feed-post-author-avatar img,
+.feed-post [class*="avatar"] img,
+.chat-msg-wrapper [class*="avatar"] img {
+  border-radius: 4px !important;
+  object-fit: cover !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+.chat-msg-wrapper [class*="avatar"],
+.chat-msg-wrapper [class*="avatar"] > *,
+.minimal-avatar-wrapper,
+.feed-profile-avatar,
+.feed-comment-avatar-root,
+.feed-comment-avatar-child {
+  border-radius: 4px !important;
+  overflow: hidden !important;
+  aspect-ratio: 1 / 1 !important;
+}
+
+[class*="bubble-role"] {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.chat-msg-wrapper [class*="left"] [class*="avatar"] {
+  border-radius: 4px !important;
+}
+
+/* ══════════════════════════
+   修复其他卡片遮挡头像的问题
+   ══════════════════════════ */
+.chat-msg-wrapper [class*="left"] > div:not([class*="avatar"]),
+.chat-msg-wrapper [class*="right"] > div:not([class*="avatar"]) {
+  max-width: calc(100% - 48px) !important;
+  box-sizing: border-box !important;
+}
+
+.chat-msg-wrapper [class*="card"],
+.chat-msg-wrapper [class*="bubble"] {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  word-break: break-word !important;
+}
+
+.chat-msg-wrapper [class*="left"] {
+  padding-left: 4px !important;
+}
+
+/* ══════════════════════════
+   仿微信红包/转账卡片还原 (扁长浅橙)
+   ══════════════════════════ */
+.chat-msg-wrapper [class*="red-packet"],
+.chat-msg-wrapper [class*="transfer"],
+.chat-msg-wrapper [class*="pay-card"] {
+  max-width: min(75%, 280px) !important;
+  min-width: 220px !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  border: none !important;
+}
+
+.chat-msg-wrapper [class*="red-packet"] > div:nth-child(1),
+.chat-msg-wrapper [class*="transfer"] > div:nth-child(1),
+.chat-msg-wrapper [class*="pay-card"] > div:nth-child(1) {
+  background-color: #FFB86B !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+}
+
+.chat-msg-wrapper [class*="red-packet"] > div:nth-child(1) > div,
+.chat-msg-wrapper [class*="transfer"] > div:nth-child(1) > div {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.chat-msg-wrapper [class*="red-packet"] > div:nth-child(1) :is(h1,h2,h3,h4,h5,h6,p,span,strong,b,em,div:not(:has(*))),
+.chat-msg-wrapper [class*="transfer"] > div:nth-child(1) :is(h1,h2,h3,h4,h5,h6,p,span,strong,b,em,div:not(:has(*))) {
+  color: #FFFFFF !important;
+}
+
+.chat-msg-wrapper [class*="red-packet"] > div:last-child,
+.chat-msg-wrapper [class*="transfer"] > div:last-child,
+.chat-msg-wrapper [class*="pay-card"] > div:last-child {
+  background-color: #FAF7ED !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+  border-top: 0.5px solid rgba(0,0,0,0.05) !important;
+}
+
+.chat-msg-wrapper [class*="red-packet"] > div:last-child *,
+.chat-msg-wrapper [class*="transfer"] > div:last-child *,
+.chat-msg-wrapper [class*="pay-card"] > div:last-child * {
+  color: #999999 !important;
+}
+
+.chat-msg-wrapper [class*="left"] [class*="red-packet"],
+.chat-msg-wrapper [class*="left"] [class*="transfer"],
+.chat-msg-wrapper [class*="left"] [class*="pay-card"] {
+  border-top-left-radius: 4px !important;
+  position: relative;
+}
+
+.chat-msg-wrapper [class*="left"] [class*="red-packet"]::before,
+.chat-msg-wrapper [class*="left"] [class*="transfer"]::before,
+.chat-msg-wrapper [class*="left"] [class*="pay-card"]::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 14px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 6px solid #FFB86B;
+}
+
+.chat-msg-wrapper [class*="right"] [class*="red-packet"],
+.chat-msg-wrapper [class*="right"] [class*="transfer"],
+.chat-msg-wrapper [class*="right"] [class*="pay-card"] {
+  border-top-right-radius: 4px !important;
+  position: relative;
+}
+
+.chat-msg-wrapper [class*="right"] [class*="red-packet"]::before,
+.chat-msg-wrapper [class*="right"] [class*="transfer"]::before,
+.chat-msg-wrapper [class*="right"] [class*="pay-card"]::before {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 14px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid #FFB86B;
+}
