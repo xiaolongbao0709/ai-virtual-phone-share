@@ -1,0 +1,263 @@
+/*
+ * ==========================================
+ * 作者：momo酱
+ * 作品：Gemini 双色切换主题
+ *
+ * 转载与修改说明：
+ * 允许二次转载、二次修改、禁止商业用途
+ * 二次转载及修改时必须保留原作者署名：momo酱
+ * 请勿删除或篡改原作者信息
+ *
+ * Author: momo酱
+ * ==========================================
+ */
+
+/* ═══ 单独聊天室 CSS · Gemini 极简流光主题（稳妥顶栏版） ═══ */
+
+& {
+  --gm-css-mounted: 1;
+  --c-header-bg: #ffffff;
+  --c-page-body-bg: #f8fafd;
+  --c-bubble-self: #e8f0fe;
+  --c-bubble-other: #ffffff;
+  --c-text-title: #1f1f1f;
+  --c-text: #5f6368;
+  --c-icon: #80868b;
+  --c-icon-active: #7b5ea7;
+  --c-input: #f0f4f9;
+  --c-input-border: rgba(155, 114, 203, 0.28);
+  --c-card: #ffffff;
+  --c-card-border: rgba(66, 133, 244, 0.16);
+
+  --gm-bg: #f8fafd;
+  --gm-surface: #f0f4f9;
+  --gm-think-bg: #f4f7fc;
+  --gm-user-bg: linear-gradient(135deg, #e8f0fe 0%, #f3e8fd 100%);
+  --gm-user-text: #1f1f1f;
+  --gm-assistant-bg: #ffffff;
+  --gm-input-fill: #f0f4f9;
+  --gm-glow-alpha: 0.32;
+  --gm-read-color: #8e8e93;
+
+  background: #f8fafd !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Google Sans", "Segoe UI", Roboto, sans-serif !important;
+}
+
+.chat-scroll-anchored,
+.page-body {
+  background: #f8fafd !important;
+}
+
+.chat-scroll-anchored {
+  padding: 14px 14px 22px !important;
+}
+
+.page-header {
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  border-bottom: 1px solid rgba(66, 133, 244, 0.16) !important;
+}
+
+.page-header .page-title,
+.page-header .page-back-btn {
+  color: #1f1f1f !important;
+  font-size: 15px !important;
+}
+
+.page-header .page-back-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.chat-msg-wrapper {
+  gap: 8px !important;
+}
+
+.chat-msg-avatar,
+.chat-msg-avatar img {
+  border-radius: 50% !important;
+  object-fit: cover !important;
+}
+
+.chat-msg-wrapper:has(.chat-bubble-role-user) .chat-msg-avatar {
+  border-radius: 50% !important;
+  border: 1.5px solid rgba(66, 133, 244, 0.18) !important;
+  overflow: hidden !important;
+}
+
+.chat-msg-wrapper:has(.chat-bubble-role-assistant) .chat-msg-avatar {
+  border-radius: 50% !important;
+  padding: 2px !important;
+  background-image:
+    linear-gradient(#f8fafd, #f8fafd),
+    linear-gradient(135deg, #4285f4, #9b72cb, #d96570, #4285f4) !important;
+  background-size: 100% 100%, 220% 220% !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
+  border: 1.5px solid transparent !important;
+  box-shadow: 0 2px 10px rgba(155, 114, 203, 0.28) !important;
+  overflow: hidden !important;
+}
+
+.chat-bubble-role-user {
+  position: relative !important;
+  overflow: visible !important;
+  pointer-events: auto !important;
+  background: linear-gradient(135deg, #e8f0fe 0%, #f3e8fd 100%) !important;
+  color: #1f1f1f !important;
+  border-radius: 18px 18px 5px 18px !important;
+  padding: 9px 14px !important;
+  border: 1px solid rgba(66, 133, 244, 0.18) !important;
+  box-shadow: 0 2px 8px rgba(66, 133, 244, 0.07) !important;
+}
+
+.chat-bubble-role-user .chat-markdown {
+  color: #1f1f1f !important;
+}
+
+.chat-bubble-role-assistant {
+  pointer-events: auto !important;
+  background-color: #ffffff !important;
+  color: #1f1f1f !important;
+  border-radius: 18px 18px 18px 5px !important;
+  padding: 10px 14px !important;
+  border: 1px solid transparent !important;
+  background-image:
+    linear-gradient(#ffffff, #ffffff),
+    linear-gradient(135deg, rgba(66, 133, 244, 0.34), rgba(155, 114, 203, 0.34), rgba(217, 101, 112, 0.34)) !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
+  box-shadow: 0 2px 12px rgba(155, 114, 203, 0.08) !important;
+}
+
+.chat-markdown {
+  color: #1f1f1f !important;
+  font-size: calc(14px * var(--app-text-scale, 1)) !important;
+  line-height: 1.58 !important;
+}
+
+.chat-markdown p + p,
+.chat-markdown-paragraph + .chat-markdown-paragraph {
+  margin-top: 5px;
+}
+
+.chat-msg-content-wrap {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+.gm-user-read-status {
+  position: absolute !important;
+  right: 2px !important;
+  bottom: -15px !important;
+  width: auto !important;
+  white-space: nowrap !important;
+  font-size: 10px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  color: #8e8e93 !important;
+  text-align: right !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  letter-spacing: 0.02em;
+  user-select: none;
+  pointer-events: none;
+}
+
+.chat-input-bar {
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border-top: 1px solid rgba(66, 133, 244, 0.16) !important;
+}
+
+.chat-input-textarea {
+  color: #1f1f1f !important;
+  font-size: calc(14px * var(--app-text-scale, 1)) !important;
+  border-radius: 22px !important;
+  padding: 9px 14px !important;
+  border: 1.5px solid transparent !important;
+  background-image:
+    linear-gradient(#f0f4f9, #f0f4f9),
+    linear-gradient(120deg, #4285f4, #9b72cb, #d96570, #4285f4) !important;
+  background-size: 100% 100%, 240% 240% !important;
+  background-position: 0 0, 0% 50% !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
+  box-shadow:
+    0 2px 10px -2px rgba(66, 133, 244, 0.15),
+    0 2px 12px -2px rgba(217, 101, 112, 0.12) !important;
+  transition: box-shadow 0.3s ease !important;
+}
+
+.chat-input-textarea:focus {
+  outline: none !important;
+  animation:
+    gemini-gradient-shift 3.5s ease infinite,
+    gemini-breath-glow 2.8s ease-in-out infinite !important;
+}
+
+@keyframes gemini-gradient-shift {
+  0% { background-position: 0 0, 0% 50%; }
+  50% { background-position: 0 0, 100% 50%; }
+  100% { background-position: 0 0, 0% 50%; }
+}
+
+@keyframes gemini-breath-glow {
+  0%, 100% {
+    box-shadow:
+      -4px 0 14px -2px rgba(66, 133, 244, 0.32),
+      0 0 16px -2px rgba(155, 114, 203, 0.27),
+      4px 0 14px -2px rgba(217, 101, 112, 0.32);
+  }
+  50% {
+    box-shadow:
+      -6px 0 22px 0px rgba(66, 133, 244, 0.44),
+      0 0 26px 1px rgba(155, 114, 203, 0.4),
+      6px 0 22px 0px rgba(217, 101, 112, 0.44);
+  }
+}
+
+.chat-system-instruction-card,
+.chat-media-file-card,
+.chat-red-packet-card,
+.chat-transfer-card,
+.chat-html-inline,
+.chat-music-share-card,
+.scan-pay-card,
+.state-panel {
+  background: #ffffff !important;
+  border: 1px solid rgba(66, 133, 244, 0.16) !important;
+  border-radius: 14px !important;
+}
+
+.chat-thought-card {
+  background: #f4f7fc !important;
+  border: 1px solid rgba(155, 114, 203, 0.28) !important;
+  border-radius: 14px !important;
+}
+
+.chat-thought-title,
+.chat-thought-sig {
+  color: #9b72cb !important;
+  font-size: 11.5px;
+}
+
+.chat-thought-body {
+  color: #5f6368 !important;
+  font-size: 12.5px;
+}
+
+.chat-quote-bar,
+.chat-inline-edit-textarea {
+  background: #f0f4f9 !important;
+  border: 1px solid rgba(155, 114, 203, 0.28) !important;
+  border-radius: 12px !important;
+  font-size: 12.5px;
+}
+/* === GEMINI_ROOM_CSS_END === */
