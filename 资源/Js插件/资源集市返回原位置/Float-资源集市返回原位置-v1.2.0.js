@@ -24,15 +24,59 @@ export default {
   manifest: {
     id: "float-resource-hub-return-position",
     name: "资源集市 · 返回原位置",
-    version: "1.0.0",
+    version: "1.2.0",
     apiVersion: 1,
     permissions: ["ui"],
-    description: "从资源详情返回时恢复分类或搜索列表的阅读位置。不影响其他页面。",
+    description: "从资源详情返回时恢复列表阅读位置，并在工具栏提供回顶按钮。",
   },
   setup() {
     let pending = null;
     let frame = null;
     let active = true;
+
+    const toolbars = new Map();
+
+    function clearToolbar(root) {
+      const state = toolbars.get(root);
+      if (!state) return;
+      const { back, node, original, arrow, addedLabel, up } = state;
+      up.remove();
+      if (node.parentNode === back && node.data === arrow) node.data = original;
+      if (addedLabel && back.getAttribute("aria-label") === "返回") back.removeAttribute("aria-label");
+      toolbars.delete(root);
+    }
+
+    function syncToolbars() {
+      for (const root of toolbars.keys()) if (!root.isConnected) clearToolbar(root);
+      for (const root of document.querySelectorAll(ROOT)) {
+        const toolbar = root.querySelector(".rh-toolbar");
+        const back = toolbar?.querySelector("button.rh-btn");
+        const state = toolbars.get(root);
+        if (state && state.back === back && state.node.parentNode === back && state.up.parentElement === toolbar) continue;
+        if (state) clearToolbar(root);
+        if (!back || !root.querySelector(BODY)) continue;
+        const node = [...back.childNodes].find(node => node.nodeType === 3 && /^\s*(←|‹|❮|〈)\s*返回\s*$/.test(node.data));
+        if (!node) continue;
+        const original = node.data;
+        const arrow = original.trim()[0];
+        const addedLabel = !back.hasAttribute("aria-label");
+        const up = document.createElement("button");
+        up.type = "button";
+        up.className = "rh-btn float-market-return-top";
+        up.style.flexShrink = "0";
+        up.textContent = "↑";
+        up.title = "回到顶部";
+        up.setAttribute("aria-label", "回到顶部");
+        up.onclick = () => {
+          const body = root.querySelector(BODY);
+          if (body) body.scrollTop = 0;
+        };
+        toolbars.set(root, { back, node, original, arrow, addedLabel, up });
+        node.data = arrow;
+        if (addedLabel) back.setAttribute("aria-label", "返回");
+        back.after(up);
+      }
+    }
 
     function schedule() {
       if (active && pending && frame === null) frame = requestAnimationFrame(restore);
@@ -90,7 +134,9 @@ export default {
     }
 
     const observer = new MutationObserver(() => {
-      if (!pending || !active) return;
+      if (!active) return;
+      syncToolbars();
+      if (!pending) return;
       // 详情可能在下一帧前已关闭；先记下真正打开过，再尝试恢复。
       if (pending.root.querySelector(BODY)?.classList.contains("rh-body-detail")) pending.sawDetail = true;
       schedule();
@@ -99,11 +145,13 @@ export default {
       childList: true, subtree: true, attributes: true, attributeFilter: ["class"],
     });
     document.addEventListener("click", capture, true);
+    syncToolbars();
 
     return () => {
       active = false;
       pending = null;
       observer.disconnect();
+      for (const root of toolbars.keys()) clearToolbar(root);
       document.removeEventListener("click", capture, true);
       if (frame !== null) cancelAnimationFrame(frame);
     };
