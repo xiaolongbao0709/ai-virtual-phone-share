@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T08:48:11.959Z",
+  "generatedAt": "2026-12-08T08:51:26.844Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -9,7 +9,7 @@
     },
     {
       "name": "Js插件",
-      "count": 101
+      "count": 102
     },
     {
       "name": "MCP",
@@ -1769,6 +1769,20 @@
       "avatar": "",
       "ownerHash": "4540a02f6a504b49a3c9c81da7cbed5ae22d8f83688534316c4d30121f2238d9",
       "updatedAt": "2026-08-25T00:31:47+08:00"
+    },
+    {
+      "folder": "Js插件",
+      "name": "资源集市更新统计",
+      "dirName": "资源集市更新统计",
+      "type": "dir",
+      "path": "资源/Js插件/资源集市更新统计",
+      "files": [],
+      "images": [],
+      "description": "不用翻遍集市找更新。每次打开，就能看到上次来逛之后新上架了多少资源、哪些旧资源更新了。进分类后，条目会标上「新上架」或「已更新」。点「定位更新」直接跳到那条，有多条还能接着看下一条。\n\n\n首次打开只记录当前目录，下次开始统计。不消耗 AI 额度。",
+      "author": "",
+      "avatar": "",
+      "ownerHash": "9f97fa9bfe4b8b21137640da21e7ae955239f39a409981e4892bc4f8b6e28691",
+      "updatedAt": "2026-12-08T17:48:26+09:00"
     },
     {
       "folder": "Js插件",
