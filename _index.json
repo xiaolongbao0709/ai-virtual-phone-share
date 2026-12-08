@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-08T04:34:36.089Z",
+  "generatedAt": "2026-12-08T04:54:34.595Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -9,7 +9,7 @@
     },
     {
       "name": "Js插件",
-      "count": 99
+      "count": 100
     },
     {
       "name": "MCP",
@@ -456,6 +456,20 @@
       "avatar": "",
       "ownerHash": "d40dd2d1a0db78ed724b567b7fd27eea57c25be147e36719a280ea4663809eff",
       "updatedAt": "2026-11-26T04:50:36+09:00"
+    },
+    {
+      "folder": "Js插件",
+      "name": "关闭全屏提示",
+      "dirName": "关闭全屏提示",
+      "type": "dir",
+      "path": "资源/Js插件/关闭全屏提示",
+      "files": [],
+      "images": [],
+      "description": "因为总是弹出全屏提示还要手动关有点烦，增加了一个全屏开关，在外观—System Settings下面增加一个「网页全屏」按钮，关闭网页全屏后，桌面安装的小手机依旧是全屏，但是就没有那个提示了。(网页版没试，iOS没试)",
+      "author": "闲人某",
+      "avatar": "",
+      "ownerHash": "9f97fa9bfe4b8b21137640da21e7ae955239f39a409981e4892bc4f8b6e28691",
+      "updatedAt": "2026-12-08T13:51:05+09:00"
     },
     {
       "folder": "Js插件",
