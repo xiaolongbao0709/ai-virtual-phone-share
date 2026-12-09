@@ -822,9 +822,9 @@ ctx.hooks.transform("prompt.system", function (p) {
     // ═════════ 小提醒邀约胶囊 ═════════
     function pillLabel(e) {
       var state = stateOf(e);
-      if (state === "user_refused") return "💛 · 好像还在想你……";
+      if (state === "user_refused") return "💛·好像还在想你……";
       if (state === "refused") return "💔被婉拒了 · 还去吗";
-      return "💛 在等你 · 抬头看看";
+      return "💛在等你 · 抬头看看";
     }
     // 把主题写在 .opl-foot-wrap::before 上的粒子样式，复制给 5 个粒子元素，再各自错开位置/节奏/大小
     var PART_LEFT = [11.6, 31, 46, 69, 88];
@@ -1866,9 +1866,9 @@ ${sceneOrnamentVars}
         ctx.ui.toast("情境 CSS 已应用");
       });
       previewSceneCSS();
-      addSettingsFold("情境 CSS · 线下旁白", [scenePanel]);
-      addSettingsFold("📁 CSS 存档", [arcNav, al]);
-      addSettingsFold("🎨 线下图标颜色（拖动即改，胶囊在时生效）", [acWrap]);
+      addSettingsFold(" 情境CSS · 线下旁白", [scenePanel]);
+      addSettingsFold("📁 CSS存档", [arcNav, al]);
+      addSettingsFold("🎨 线下图标颜色 · 拖动即改", [acWrap]);
       el.appendChild(wrap);
       refreshArc(); syncArmPanel();
       return function () {
