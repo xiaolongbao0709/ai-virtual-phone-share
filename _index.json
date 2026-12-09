@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T05:50:44.110Z",
+  "generatedAt": "2026-12-09T09:24:06.537Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -1516,7 +1516,7 @@
       "author": "G",
       "avatar": "",
       "ownerHash": "85b94dde3046f0bb789afce70959e309b5e83cbf12c2417685b16c4d9c3387c5",
-      "updatedAt": "2026-11-27T21:58:22+09:00"
+      "updatedAt": "2026-12-09T18:21:21+09:00"
     },
     {
       "folder": "Js插件",
