@@ -1,0 +1,1350 @@
+/*
+Amosio美化 v1.0 -- Author: 山羊
+
+════════════════════════════════════════════════════════════════════════════════
+I. THIRD-PARTY ICON ATTRIBUTION
+════════════════════════════════════════════════════════════════════════════════
+Source chain: Yesicon (https://yesicon.app) -> Iconify -> @iconify/json 2.2.541
+
+[1] ic:baseline-history  Google Material Icons
+  Yesicon page: https://yesicon.app/zh-Hans/ic/baseline-history
+  Official info.json, verbatim (@iconify-json/ic/info.json):
+  {
+  	"prefix": "ic",
+  	"name": "Google Material Icons",
+  	"total": 10955,
+  	"version": "1.0.32",
+  	"author": {
+  		"name": "Material Design Authors",
+  		"url": "https://github.com/material-icons/material-icons"
+  	},
+  	"license": {
+  		"title": "Apache 2.0",
+  		"spdx": "Apache-2.0",
+  		"url": "https://github.com/material-icons/material-icons/blob/master/LICENSE"
+  	},
+  	"samples": [
+  		"baseline-notifications-active",
+  		"outline-person-outline",
+  		"twotone-videocam-off",
+  		"sharp-flash-on",
+  		"baseline-volume-mute",
+  		"twotone-battery-20"
+  	],
+  	"height": 24,
+  	"category": "Material",
+  	"palette": false
+  }
+  SPDX: Apache-2.0    LICENSE: https://github.com/material-icons/material-icons/blob/master/LICENSE
+
+[2] material-symbols:bookmarks-outline  Material Symbols
+  Yesicon page: https://yesicon.app/zh-Hans/material-symbols/bookmarks-outline
+  Official info.json, verbatim (@iconify-json/material-symbols/info.json):
+  {
+  	"prefix": "material-symbols",
+  	"name": "Material Symbols",
+  	"total": 15816,
+  	"author": {
+  		"name": "Google",
+  		"url": "https://github.com/google/material-design-icons"
+  	},
+  	"license": {
+  		"title": "Apache 2.0",
+  		"spdx": "Apache-2.0",
+  		"url": "https://github.com/google/material-design-icons/blob/master/LICENSE"
+  	},
+  	"samples": [
+  		"downloading",
+  		"privacy-tip",
+  		"filter-drama-outline",
+  		"assignment-ind",
+  		"monitoring",
+  		"desktop-access-disabled-outline-sharp"
+  	],
+  	"height": 24,
+  	"category": "Material",
+  	"tags": [
+  		"Has Padding"
+  	],
+  	"palette": false
+  }
+  SPDX: Apache-2.0    LICENSE: https://github.com/google/material-design-icons/blob/master/LICENSE
+
+[3] mdi:phone-outgoing  Material Design Icons
+  Yesicon page: https://yesicon.app/zh-Hans/mdi/phone-outgoing
+  Official info.json, verbatim (@iconify-json/mdi/info.json):
+  {
+  	"prefix": "mdi",
+  	"name": "Material Design Icons",
+  	"total": 7447,
+  	"author": {
+  		"name": "Pictogrammers",
+  		"url": "https://github.com/Templarian/MaterialDesign"
+  	},
+  	"license": {
+  		"title": "Apache 2.0",
+  		"spdx": "Apache-2.0",
+  		"url": "https://github.com/Templarian/MaterialDesign/blob/master/LICENSE"
+  	},
+  	"samples": [
+  		"account-check",
+  		"bell-alert-outline",
+  		"calendar-edit",
+  		"skip-previous",
+  		"home-variant",
+  		"lock-open-outline"
+  	],
+  	"height": 24,
+  	"category": "Material",
+  	"tags": [
+  		"Precise Shapes",
+  		"Has Padding"
+  	],
+  	"palette": false
+  }
+  SPDX: Apache-2.0    LICENSE: https://github.com/Templarian/MaterialDesign/blob/master/LICENSE
+
+════════════════════════════════════════════════════════════════════════════════
+II. APACHE LICENSE 2.0 SECTION 4 CONDITIONS
+════════════════════════════════════════════════════════════════════════════════
+Section 4(a) -- Provide a copy of the License to recipients:
+  Each of the two distributed files embeds one complete English original of
+  Apache License 2.0 (Section IV). Per the ASF apply-license guidance:
+  "You only need to add one full copy of the license per distribution."
+  -- https://www.apache.org/dev/apply-license.html
+
+Section 4(b) -- MODIFICATIONS NOTICE (prominent notice of changed files):
+  The SVGs of the three icons listed in Section II have been modified. Notice is
+  hereby given prominently:
+  - Converted from standalone .svg files into CSS data:image/svg+xml URIs,
+    URL-encoded;
+  - Rendered through CSS mask-image / background instead of inline <svg>;
+  - fill was set to black / #000; the visible color now comes from currentColor
+    and CSS variables such as var(--inp-icon);
+  - The original width / height attributes were removed; display size is now
+    controlled by variables such as --yb-ts-icon and --inp-icon-size;
+  - The path d values were re-expressed in equivalent notation (absolute vs
+    relative, commas vs spaces). Geometry is unchanged: no path segment was
+    added or removed and the icon semantics are unchanged;
+  - None of the icons is used in a Brand / Logos category.
+  This notice does not change the license status of the upstream icons; each
+  remains subject to Apache License 2.0.
+
+Section 4(c) -- Retain copyright, patent, trademark and attribution notices:
+  The upstream SVG files of the three icons contain no embedded copyright
+  headers. All official attribution is retained verbatim in Sections I and III
+  (official README / LICENSE / info.json, unmodified). The Material Symbols
+  metadata states: AUTHOR: Google LLC / Copyright Google LLC. Google Material
+  Icons: Material Design Authors. Material Design Icons: Pictogrammers.
+
+Section 4(d) -- NOTICE file:
+  The repository roots of google/material-design-icons,
+  material-icons/material-icons and Templarian/MaterialDesign were checked and
+  contain no NOTICE text file, so this condition is not triggered. Per ASF
+  guidance, where the upstream ships no NOTICE there is nothing to propagate;
+  the License copy must still be included.
+  -- https://issues.apache.org/jira/browse/LEGAL-357
+
+════════════════════════════════════════════════════════════════════════════════
+III. VERBATIM OFFICIAL TEXTS
+════════════════════════════════════════════════════════════════════════════════
+[3.1] Iconify official License paragraph (https://iconify.design/getting-started/):
+"Iconify is an open source project. Almost all parts of the project use MIT license. Some older packages use Apache 2.0 and/or GPL 2.0 licenses. This license does not apply to icons. Icon sets use various open source licenses, see each icon set for details."
+
+[3.2] Verbatim icon-set listing text from Yesicon (site UI, Chinese; https://yesicon.app):
+"Material Symbols 100 15118 个图标 作者:Google 开源协议:Apache 2.0"
+"Google Material Icons 102 10955 个图标 作者:Material Design Authors 开源协议:Apache 2.0"
+"Material Design Icons 103 7447 个图标 作者:Pictogrammers 开源协议:Apache 2.0"
+
+[3.3] Google official repository README, "License" section, verbatim:
+  https://github.com/google/material-design-icons
+## License
+
+We have made these icons available for you to incorporate into your products under the [Apache License Version 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt). Feel free to remix and re-share these icons and documentation in your products.
+We'd love attribution in your app's *about* screen, but it's not required.
+
+[3.4] Google Developers, verbatim:
+  "许可 我们为您提供了这些图标，以便您将它们整合到 Apache License 2.0 许可的产品。
+  我们希望您在应用的简介屏幕中注明出处，但这并非强制性要求。"
+  https://developers.google.cn/fonts/docs/material_symbols
+
+[3.5] Pictogrammers official license page, current text, verbatim:
+  https://pictogrammers.com/docs/general/license/
+Pictogrammers Free License
+Last Updated: February 1st, 2023
+This package is released as free, open-source, and GPL friendly by the
+[Pictogrammers](https://pictogrammers.com/). You may use it for commercial
+projects, open-source projects, or anything really.
+# Icons: Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+Some of the icons are redistributed under the Apache 2.0 license. All other
+icons are either redistributed under their respective licenses or are
+distributed under the Apache 2.0 license.
+# Fonts: Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+All web and desktop fonts are distributed under the Apache 2.0 license. Web
+and desktop fonts contain some icons that are redistributed under the Apache
+2.0 license. All other icons are either redistributed under their respective
+licenses or are distributed under the Apache 2.0 license.
+# Code: MIT (https://opensource.org/licenses/MIT)
+The MIT license applies to all non-font and non-icon files.
+Footnote: Icons in the "Brand / Logos" category are not covered by this license.
+Brand and Logo icons are deprecated and being removed for legal reasons.
+
+[3.6] Templarian/MaterialDesign repository LICENSE, verbatim:
+Pictogrammers Free License
+--------------------------
+
+This icon collection is released as free, open source, and GPL friendly by
+the [Pictogrammers](http://pictogrammers.com/) icon group. You may use it
+for commercial projects, open source projects, or anything really.
+
+# Icons: Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+Some of the icons are redistributed under the Apache 2.0 license. All other
+icons are either redistributed under their respective licenses or are
+distributed under the Apache 2.0 license.
+
+# Fonts: Apache 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+All web and desktop fonts are distributed under the Apache 2.0 license. Web
+and desktop fonts contain some icons that are redistributed under the Apache
+2.0 license. All other icons are either redistributed under their respective
+licenses or are distributed under the Apache 2.0 license.
+
+# Code: MIT (https://opensource.org/licenses/MIT)
+The MIT license applies to all non-font and non-icon files.
+
+════════════════════════════════════════════════════════════════════════════════
+IV. APACHE LICENSE 2.0 -- COMPLETE ENGLISH ORIGINAL, VERBATIM
+════════════════════════════════════════════════════════════════════════════════
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+════════════════════════ END OF THIRD-PARTY ICON NOTICES ════════════════════════
+*/
+
+:root {
+  
+
+  --chat-bottom-reserve: var(--inp-reserve) !important;
+
+  
+  --yb-inp-hs-K7wR2tNq-p1: w0kRBWrWaJl2dFD3UMu4jWa;
+  --yb-inp-hs-K7wR2tNq-p2: QIVzJlfR7lrFaE2ew5VhWGV;
+  --yb-inp-hs-K7wR2tNq-p3: ixzSeHTUNmtmCDsaMJxkMvX;
+  --yb-inp-ck-8mDx5bZv: 8a78461eb0a6ec63;
+
+  
+
+  --hook-rot: 1.8deg;
+
+  
+
+  --yb-hdr-whole-lift: 8px;               
+  --yb-hdr-cut-shift: 0px;                 
+  --yb-hdr-divider-lift: 55px;              
+  --yb-hdr-btns-lift: 45px;                
+  --yb-hdr-av-shift-y: -3px;                
+  --yb-hdr-word-guard: 10px;                
+  --yb-hdr-cut: calc(var(--yb-hdr-h) + var(--yb-hdr-word-guard) - var(--yb-hdr-divider-lift) + var(--yb-hdr-cut-shift) - var(--yb-hdr-whole-lift));  
+
+  --yb-hdr-h: 214px;                        
+  --yb-hdr-av: 45px;                       
+  --yb-hdr-btn-h: 35.2px;                  
+  --yb-hdr-pad-x: 18px;                     
+  --yb-hdr-name: 17px;                      
+  --yb-hdr-bio: 12.5px;                     
+  --yb-hdr-bio-text: A thousand thoughts behind one silence.;  
+  --yb-hdr-btn1: reverie;                   
+  --yb-hdr-btn2: susurrus;                  
+  --yb-hdr-ecg-w: 66px;                    
+  --yb-hdr-ink: color-mix(in srgb, var(--c-text-title) 62%, transparent);  
+  --yb-hdr-line: color-mix(in srgb, var(--c-text-title) 30%, transparent);  
+  --yb-hdr-beat: 1s;                       
+  --yb-hdr-ecg-len: 132px;                 
+
+  
+  --inp-cut: 56px;                            
+  --inp-cut-open: 350px;                       
+  --inp-cut-emoji: 286px;                      
+  --inp-cut-quote: 94px;                        
+  --inp-cut-quote-extra: 38px;                 
+  --inp-reserve: 12px;                         
+  --inp-avatar-size: 36px;                     
+  --inp-placeholder: #9AA1AC;                  
+  --inp-placeholder-text: "Typing...";           
+  --inp-line: #D9DCE1;                         
+  --inp-line-w: 1px;                           
+  --inp-bg: transparent;                       
+  --inp-fade: 14px;                            
+
+  
+  --inp-text: #2C3440;                         
+  --inp-icon: #5A626E;                         
+  --inp-capsule-bg: #FFFFFF;                   
+  --inp-capsule-ink: #4A515C;                  
+  --inp-capsule-border: rgba(24,32,44,0.07);   
+  --inp-capsule-shadow: 0 8px 24px rgba(20,28,42,0.13), 0 2px 6px rgba(20,28,42,0.07); 
+  --inp-capsule-hover: #F2F4F7;                
+  --inp-avatar-ring: rgba(24,32,44,0.10);      
+
+  
+  --inp-pad-x: 16px;                           
+  --inp-pad-y: 10px;                           
+  --inp-gap: 10px;                             
+  --inp-btn-size: 34px;                        
+  --inp-icon-size: 21px;                       
+  --inp-btn-gap: 6px;                          
+  --inp-line-gap: 7px;                         
+  --inp-font: 15px;                            
+  --inp-capsule-radius: 999px;                 
+  --inp-capsule-pad: 5px;                      
+  --inp-capsule-gap: 2px;                      
+  --inp-capsule-font: 12px;                    
+  --inp-capsule-item-pad: 9px;                 
+  --inp-capsule-lift: 8px;                     
+  --inp-capsule-dur: 220ms;                    
+
+  
+  --inp-one-line-h: calc(var(--inp-font) * 1.45 + var(--inp-line-gap) + var(--inp-line-w));
+
+  
+  --yb-ts-size: 13px;                      
+  --yb-ts-weight: 400;                     
+  --yb-ts-ink: var(--c-text);              
+  --yb-ts-alpha: 0.62;                    
+  --yb-ts-icon: 13px;                      
+  --yb-ts-icon-lift: 0.05px;               
+  --yb-ts-gap: 6px;                        
+  --yb-ts-letter: 0.4px;                   
+  --yb-ts-icon-svg: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22black%22%20d%3D%22M13%203a9%209%200%200%200-9%209H1l3.89%203.89l.07.14L9%2012H6c0-3.87%203.13-7%207-7s7%203.13%207%207s-3.13%207-7%207c-1.93%200-3.68-.79-4.94-2.06l-1.42%201.42A8.95%208.95%200%200%200%2013%2021a9%209%200%200%200%200-18m-1%205v5l4.28%202.54l.72-1.21l-3.5-2.08V8z%22%2F%3E%3C%2Fsvg%3E");  
+
+  --yb-trans-drop: 6px;                    
+  --yb-trans-below: 6px;                   
+  --yb-trans-layout: 23px;                 
+  --yb-trans-gap: 8px;                     
+  --yb-trans-tight: 16px;                  
+  --yb-trans-h-max: 600px;                 
+  --yb-trans-idle: 62px;                   
+  --yb-trans-size: 12px;                   
+  --yb-trans-stroke: 1.3px;                
+  --yb-trans-ink: #FFFFFF;                 
+  --yb-trans-outline: #101216;             
+  --yb-trans-max-w: 88%;                   
+  --yb-trans-shadow: 0 2px 1px rgba(0,0,0,.28); 
+
+  
+
+  
+
+  --hook-px: 33.27px;                             
+  --hook-py: 45.8px;                              
+  
+  --hook-up: 1px;                              
+  --hook-size: 48.5px;                           
+  --hook-shift-x: 0px;                         
+  --hook-shift-y: 0px;                         
+  --hook-inset: -0.314;                         
+  --hook-drop: 1.5px;                          
+  --hook-clip-top: 16px;                       
+  --hook-x: calc(var(--hook-size) * var(--hook-inset) + var(--hook-shift-x)); 
+  --hook-y: calc(var(--hook-size) * -0.0273 - var(--hook-drop) + var(--hook-up) + var(--hook-shift-y)); 
+
+  
+  --self-bg: #FFFFFF;                          
+  --self-text: #2C3440;                         
+  --avatar-lane: 52px;                         
+  --bar-gap: 2.5px;                            
+  --bar-subpixel: 0px;                       
+  --bubble-pad-y: 6px;                         
+  --quote-max-w: 222.6px;                      
+  --quote-bar-w: 3.5px;                        
+
+  
+  --quote-bar-inset: 5px;                      
+  --self-stroke: #D0D0D0;                      
+  --bot-bg: #F1F1F1;                          
+  --bot-text: #2C3440;                         
+  --quote-pad-y: 2px;                          
+  --quote-gap: 6px;                            
+  --quote-safe: 20px;                          
+
+  
+  --quote-stroke: #D0D0D0;                     
+  --quote-text: #2C3440;                       
+  --quote-bar-ink: #D0D0D0;                    
+  --quote-paper: #FFFFFF;                      
+
+  
+  --quote-radius: 6px;                         
+  --quote-pad-x: 10px;                         
+  --quote-inset-x: 6px;                       
+  --quote-font: 12px;                          
+  --quote-line: 1.35;                          
+  --quote-h: calc(var(--quote-pad-y) * 2 + var(--quote-font) * var(--quote-line) + 2px); 
+
+  --bubble-radius: 20px;                       
+
+  
+  --hook-shape: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20960%201068%27%3E%3Cpath%20d%3D%27M794.53,1002.26c-0.69,1.39,-4.1,1.91,-5.6,2.33c-14.52,4.03,-29.31,5.03,-44.32,5.02c-7.6,-0.01,-15.17,-0.04,-22.75,-0.46c-52.54,-2.91,-104.36,-16.13,-152.31,-37.67c-11.72,-5.26,-23.09,-11.1,-34.4,-17.19c-26.29,-14.17,-51.53,-30.33,-74.42,-49.57c-13.49,-11.34,-25.94,-23.8,-38.08,-36.55c-9.2,-9.67,-18.25,-19.44,-27.04,-29.48c-3.76,-4.3,-7.36,-8.71,-11.07,-13.05c-17.36,-20.29,-33.75,-41.18,-48.29,-63.61c-1.37,-2.11,-6.16,-9.02,-6.78,-10.87c-0.74,-2.16,-0.28,-12.29,-0.27,-15.25c0.09,-24.85,1,-49.7,1.61,-74.53c0.26,-10.46,0.46,-20.92,0.63,-31.38c0.1,-5.79,-0.03,-11.68,0.36,-17.45c0.04,-0.55,0.04,-1.63,0.44,-2.06c0.2,-0.22,0.55,-0.23,0.82,-0.23c17.58,0.09,35.17,0.58,52.74,1.1c20.04,0.58,40.07,1.38,60.11,1.97c19.47,0.57,38.94,0.94,58.42,1.26c49.94,0.83,99.92,0.73,149.87,0.9c0.05,16.44,-0.46,32.85,-0.83,49.28c-0.4,18.19,-0.59,36.36,-0.63,54.56c-0.04,22.55,0.29,45.11,2.47,67.57c1.11,11.42,2.82,22.75,4.88,34.04c3.79,20.79,9.05,41.23,16.65,60.98c9.9,25.72,24.21,50,43.47,69.86c1.28,1.32,4.19,3.72,5.05,5.09c0.15,0.24,0.13,0.53,0.13,0.81c2.4,0.94,4.89,4.28,6.88,6.05c3.11,2.75,6.26,5.48,9.56,8.01c11.78,9.01,23.98,16.56,37.19,23.31c5.12,2.61,10.1,5.25,15.5,7.23Z%27%2F%3E%3C%2Fsvg%3E") !important;
+  --hook-outline: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20960%201068%27%3E%3Cpath%20stroke%3D%27black%27%20stroke-width%3D%2744%27%20stroke-linejoin%3D%27round%27%20stroke-linecap%3D%27round%27%20d%3D%27M794.53,1002.26c-0.69,1.39,-4.1,1.91,-5.6,2.33c-14.52,4.03,-29.31,5.03,-44.32,5.02c-7.6,-0.01,-15.17,-0.04,-22.75,-0.46c-52.54,-2.91,-104.36,-16.13,-152.31,-37.67c-11.72,-5.26,-23.09,-11.1,-34.4,-17.19c-26.29,-14.17,-51.53,-30.33,-74.42,-49.57c-13.49,-11.34,-25.94,-23.8,-38.08,-36.55c-9.2,-9.67,-18.25,-19.44,-27.04,-29.48c-3.76,-4.3,-7.36,-8.71,-11.07,-13.05c-17.36,-20.29,-33.75,-41.18,-48.29,-63.61c-1.37,-2.11,-6.16,-9.02,-6.78,-10.87c-0.74,-2.16,-0.28,-12.29,-0.27,-15.25c0.09,-24.85,1,-49.7,1.61,-74.53c0.26,-10.46,0.46,-20.92,0.63,-31.38c0.1,-5.79,-0.03,-11.68,0.36,-17.45c0.04,-0.55,0.04,-1.63,0.44,-2.06c0.2,-0.22,0.55,-0.23,0.82,-0.23c17.58,0.09,35.17,0.58,52.74,1.1c20.04,0.58,40.07,1.38,60.11,1.97c19.47,0.57,38.94,0.94,58.42,1.26c49.94,0.83,99.92,0.73,149.87,0.9c0.05,16.44,-0.46,32.85,-0.83,49.28c-0.4,18.19,-0.59,36.36,-0.63,54.56c-0.04,22.55,0.29,45.11,2.47,67.57c1.11,11.42,2.82,22.75,4.88,34.04c3.79,20.79,9.05,41.23,16.65,60.98c9.9,25.72,24.21,50,43.47,69.86c1.28,1.32,4.19,3.72,5.05,5.09c0.15,0.24,0.13,0.53,0.13,0.81c2.4,0.94,4.89,4.28,6.88,6.05c3.11,2.75,6.26,5.48,9.56,8.01c11.78,9.01,23.98,16.56,37.19,23.31c5.12,2.61,10.1,5.25,15.5,7.23Z%27%2F%3E%3C%2Fsvg%3E");
+}
+
+.chat-input-bar {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: var(--inp-gap) !important;
+  padding: var(--inp-pad-y) var(--inp-pad-x) max(var(--inp-pad-y), env(safe-area-inset-bottom, 0px)) !important;
+  background: var(--inp-bg) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 -1px 0 rgba(24,32,44,0.09), 0 -6px 16px rgba(24,32,44,0.035) !important;
+}
+
+.chat-input-textarea {
+  flex: 1 1 0% !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  border: 0 !important;
+  border-bottom: var(--inp-line-w) solid var(--inp-line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0 0 var(--inp-line-gap) 0 !important;
+  margin: 0 !important;
+  font-size: var(--inp-font) !important;
+  color: var(--inp-text) !important;
+  line-height: 1.45 !important;
+  
+  height: var(--inp-one-line-h) !important;
+  min-height: 0 !important;
+  max-height: var(--inp-one-line-h) !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  white-space: pre !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  resize: none !important;
+  scrollbar-width: none !important;
+  
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--inp-fade), #000 100%) !important;
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--inp-fade), #000 100%) !important;
+}
+
+.chat-input-textarea[data-empty="1"] {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.chat-input-textarea::-webkit-scrollbar { display: none !important; }
+.chat-input-textarea::placeholder {
+  color: var(--inp-placeholder) !important;
+  opacity: 1 !important;
+}
+
+.yb-input-placeholder {
+  position: absolute !important;
+  z-index: 2 !important;
+  display: block !important;
+  pointer-events: none !important;
+  color: var(--inp-placeholder) !important;
+  font-size: var(--inp-font) !important;
+  font-family: inherit !important;
+  white-space: pre !important;
+  overflow: hidden !important;
+  opacity: 1 !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+.yb-input-placeholder[data-empty="0"] { display: none !important; }
+
+.chat-input-actions {
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: var(--inp-btn-gap) !important;
+  padding: 0 !important;
+}
+
+.chat-input-actions > button[data-yb-role="offline"],
+.chat-input-actions > button[data-yb-role="emoji"],
+.chat-input-actions > button[data-yb-role="plus"],
+.chat-input-actions > button[data-yb-role="send"],
+.chat-input-actions > button[aria-label="发送"] {
+  display: none !important;
+}
+
+.chat-input-actions > button[aria-label="停止本轮生成"],
+.chat-input-actions > button[data-yb-role="stop"] {
+  width: var(--inp-btn-size) !important;
+  height: var(--inp-btn-size) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--inp-icon) !important;
+  border-radius: 999px !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+}
+
+.chat-input-actions > button[data-yb-role="sticker"],
+.chat-input-actions > button[data-yb-role="reply"],
+.chat-input-actions > button[data-yb-role="stop"] {
+  position: relative !important;
+  width: var(--inp-btn-size) !important;
+  height: var(--inp-btn-size) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--inp-icon) !important;
+  border-radius: 999px !important;
+}
+.chat-input-actions > button[data-yb-role] svg {
+  width: var(--inp-icon-size) !important;
+  height: var(--inp-icon-size) !important;
+}
+
+.chat-input-actions > button[data-yb-role="sticker"] > svg,
+.chat-input-actions > button[data-yb-role="reply"] > svg {
+  opacity: 0 !important;
+}
+.chat-input-actions > button[data-yb-role="sticker"]::after,
+.chat-input-actions > button[data-yb-role="reply"]::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: var(--inp-icon-size) !important;
+  height: var(--inp-icon-size) !important;
+  transform: translate(-50%, -50%) !important;
+  background-color: var(--inp-icon) !important;
+  -webkit-mask: center / contain no-repeat !important;
+  mask: center / contain no-repeat !important;
+  pointer-events: none !important;
+}
+.chat-input-actions > button[data-yb-role="sticker"]::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23000%22 d=%22M4 22V8q0-.825.588-1.412T6 6h8q.825 0 1.413.588T16 8v14l-6-3zm2-3.025l4-2.15l4 2.15V8H6zM18 18V4H7V2h11q.825 0 1.413.588T20 4v14zM6 8h8z%22/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23000%22 d=%22M4 22V8q0-.825.588-1.412T6 6h8q.825 0 1.413.588T16 8v14l-6-3zm2-3.025l4-2.15l4 2.15V8H6zM18 18V4H7V2h11q.825 0 1.413.588T20 4v14zM6 8h8z%22/%3E%3C/svg%3E") !important;
+}
+.chat-input-actions > button[data-yb-role="reply"]::after {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23000%22 d=%22M4 3a1 1 0 0 0-1 1a17 17 0 0 0 17 17a1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1c-1.25 0-2.45-.2-3.57-.57a1.02 1.02 0 0 0-1.02.24l-2.2 2.2a15.05 15.05 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.4 11.4 0 0 1 8.5 4a1 1 0 0 0-1-1zm11 0v1.5h3.5L13 10l1 1l5.5-5.5V9H21V3z%22/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%23000%22 d=%22M4 3a1 1 0 0 0-1 1a17 17 0 0 0 17 17a1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1c-1.25 0-2.45-.2-3.57-.57a1.02 1.02 0 0 0-1.02.24l-2.2 2.2a15.05 15.05 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.4 11.4 0 0 1 8.5 4a1 1 0 0 0-1-1zm11 0v1.5h3.5L13 10l1 1l5.5-5.5V9H21V3z%22/%3E%3C/svg%3E") !important;
+}
+
+.chat-plus-menu,
+.chat-plugin-input-toolbar { flex: 0 0 100% !important; content-visibility: visible !important; }
+.chat-quote-bar { flex: 0 0 100% !important; }
+
+.yb-input-avatar {
+  flex: 0 0 auto !important;
+  width: var(--inp-avatar-size) !important;
+  height: var(--inp-avatar-size) !important;
+  border-radius: 50% !important;
+  border: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: var(--inp-capsule-hover) !important;
+  box-shadow: 0 0 0 1px var(--inp-avatar-ring) !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.yb-input-avatar img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+}
+.yb-input-avatar svg { width: 60% !important; height: 60% !important; }
+
+.yb-input-capsule {
+  position: absolute !important;
+  bottom: calc(100% + var(--inp-capsule-lift)) !important;
+  left: var(--inp-pad-x) !important;
+  z-index: 30 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: var(--inp-capsule-gap) !important;
+  padding: var(--inp-capsule-pad) !important;
+  border-radius: var(--inp-capsule-radius) !important;
+  background: var(--inp-capsule-bg) !important;
+  border: 1px solid var(--inp-capsule-border) !important;
+  box-shadow: var(--inp-capsule-shadow) !important;
+  opacity: 0 !important;
+  transform: translateY(6px) scale(0.96) !important;
+  transform-origin: bottom left !important;
+  pointer-events: none !important;
+  transition: opacity var(--inp-capsule-dur) ease-out, transform var(--inp-capsule-dur) cubic-bezier(0.16,1,0.3,1) !important;
+}
+.yb-input-capsule[data-open="1"] {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  pointer-events: auto !important;
+}
+.yb-input-capsule-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-height: 28px !important;
+  padding: 0 var(--inp-capsule-item-pad) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: var(--inp-capsule-ink) !important;
+  font-size: var(--inp-capsule-font) !important;
+  font-family: inherit !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+.yb-input-capsule-item:hover,
+.yb-input-capsule-item[data-active="1"] { background: var(--inp-capsule-hover) !important; }
+.yb-input-capsule-item svg { width: 16px !important; height: 16px !important; flex: 0 0 auto !important; }
+
+.chat-input-bar {
+  background: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  border: 0 !important;
+}
+.chat-input-bar::before,
+.chat-input-bar::after {
+  content: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+.page-body {
+  bottom: var(--inp-cut) !important;
+}
+
+.page-body:has(~ .chat-input-bar > .chat-quote-bar) {
+  bottom: var(--inp-cut-quote) !important;
+}
+
+.page-body:has(~ .chat-input-bar > div[class~="h-[220px]"]) {
+  bottom: var(--inp-cut-emoji) !important;
+}
+
+.page-body:has(~ .chat-input-bar > .chat-plus-menu),
+.page-body:has(~ .chat-input-bar > .chat-plugin-input-toolbar) {
+  bottom: var(--inp-cut-open) !important;
+}
+
+.page-body:has(~ .chat-input-bar > .chat-quote-bar):has(~ .chat-input-bar > div[class~="h-[220px]"]) {
+  bottom: calc(var(--inp-cut-emoji) + var(--inp-cut-quote-extra)) !important;
+}
+.page-body:has(~ .chat-input-bar > .chat-quote-bar):has(~ .chat-input-bar > .chat-plus-menu) {
+  bottom: calc(var(--inp-cut-open) + var(--inp-cut-quote-extra)) !important;
+}
+
+.chat-input-bar > div[class~="h-[220px]"] {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.chat-input-bar:has(> .chat-plus-menu) .yb-input-capsule,
+.chat-input-bar:has(> .chat-plugin-input-toolbar) .yb-input-capsule,
+.chat-input-bar:has(> .chat-quote-bar) .yb-input-capsule,
+.chat-input-bar:has(> div[class~="h-[220px]"]) .yb-input-capsule {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(6px) scale(0.96) !important;
+}
+
+.chat-input-actions > button[aria-label="返回线上模式"][data-yb-role],
+.chat-input-actions > button[aria-label="返回线上模式"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: var(--inp-btn-size) !important;
+  height: var(--inp-btn-size) !important;
+  color: var(--inp-icon) !important;
+  border-radius: 999px !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+}
+.chat-input-actions > button[aria-label="返回线上模式"] svg {
+  width: var(--inp-icon-size) !important;
+  height: var(--inp-icon-size) !important;
+}
+
+.chat-input-bar:has(> .chat-input-actions > button[aria-label="返回线上模式"]) .yb-input-capsule-item[data-yb-cap="offline"],
+.chat-input-bar:has(> .chat-input-actions > button[aria-label="返回线上模式"]) .yb-input-capsule-item[data-yb-cap="plus"] {
+  display: none !important;
+}
+
+.chat-input-actions > button[aria-label="停止线下生成"],
+.chat-input-actions > button[aria-label="停止本轮生成"][data-yb-role="send"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: var(--inp-btn-size) !important;
+  height: var(--inp-btn-size) !important;
+  color: var(--inp-icon) !important;
+  border-radius: 999px !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+}
+.chat-input-actions > button[aria-label="停止线下生成"] svg {
+  width: var(--inp-icon-size) !important;
+  height: var(--inp-icon-size) !important;
+}
+
+header.page-header {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.chat-typing-indicator {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.chat-plugin-header {
+  top: calc(var(--yb-hdr-cut) - 48px + var(--page-header-safe-top, 48px)) !important;       
+}
+
+.page-body {
+  top: calc(var(--yb-hdr-cut) - 48px + var(--page-header-safe-top, 48px) + var(--chat-plugin-header-height, 0px)) !important;
+  padding-top: 12px !important;
+}
+
+.yb-hdr-panel {
+  position: absolute !important;
+  top: 0 !important; left: 0 !important; right: 0 !important;
+  height: calc(var(--yb-hdr-h) - 48px + var(--page-header-safe-top, 48px)) !important;
+  z-index: 11 !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: calc(var(--page-header-safe-top, 48px) + 8px) var(--yb-hdr-pad-x) 26px !important;
+  background: transparent !important;
+  color: var(--c-text-title) !important;
+  font-family: inherit !important;
+  pointer-events: none !important;
+  
+
+  transform: translateY(calc(-1 * var(--yb-hdr-whole-lift))) !important;
+}
+.yb-hdr-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  min-height: var(--yb-hdr-av) !important;
+}
+.yb-hdr-lines {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+}
+
+.yb-hdr-name,
+.yb-hdr-bio {
+  text-shadow: 0 1px 3px color-mix(in srgb, var(--c-page-body-bg) 70%, transparent) !important;
+}
+.yb-hdr-name {
+  font-size: var(--yb-hdr-name) !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.3px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.yb-hdr-bio {
+  font-size: var(--yb-hdr-bio) !important;
+  line-height: 1.3 !important;
+  color: var(--yb-hdr-ink) !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+
+.yb-hdr-pair {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  position: relative !important;
+  transform: translateY(var(--yb-hdr-av-shift-y)) !important;  
+}
+.yb-hdr-av {
+  width: var(--yb-hdr-av) !important;
+  height: var(--yb-hdr-av) !important;
+  flex: 0 0 auto !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  background: color-mix(in srgb, var(--c-text-title) 12%, transparent) !important;
+  box-shadow: 0 0 0 1px var(--yb-hdr-line) !important;
+}
+.yb-hdr-ecg {
+  width: var(--yb-hdr-ecg-w) !important;
+  height: 40px !important;
+  flex: 0 0 auto !important;
+  overflow: visible !important;
+  display: block !important;
+}
+.yb-hdr-ecg-base,
+.yb-hdr-ecg-live {
+  fill: none !important;
+  stroke: #5A5A5A !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+
+.yb-hdr-ecg-base { stroke-width: 1.5 !important; opacity: 0.26 !important; }
+.yb-hdr-ecg-live {
+  stroke: #5A5A5A !important;
+  stroke-width: 2.2 !important;
+  
+
+  stroke-dasharray: var(--yb-hdr-ecg-len);
+  stroke-dashoffset: var(--yb-hdr-ecg-len);
+}
+.yb-hdr-heart {
+  fill: var(--yb-hdr-ink) !important;
+  opacity: 0.8 !important;
+  transform-origin: center !important;
+  transform-box: fill-box !important;
+}
+
+.yb-hdr-panel[data-yb-typing="1"] .yb-hdr-ecg-live {
+  animation: yb-ecg-draw var(--yb-hdr-beat) linear infinite !important;
+}
+.yb-hdr-panel[data-yb-typing="1"] .yb-hdr-heart {
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--c-text-title) 45%, transparent)) !important;
+  animation: yb-heartbeat var(--yb-hdr-beat) ease-in-out infinite !important;
+}
+
+@keyframes yb-ecg-draw {
+  0%   { stroke-dashoffset: 132px; opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { stroke-dashoffset: 0px; opacity: 0; }
+}
+@keyframes yb-heartbeat {
+  0%, 40%, 100% { transform: scale(1); }
+  10%           { transform: scale(1.14); }
+  20%           { transform: scale(1.02); }
+  30%           { transform: scale(1.09); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yb-hdr-panel[data-yb-typing="1"] .yb-hdr-ecg-live,
+  .yb-hdr-panel[data-yb-typing="1"] .yb-hdr-heart { animation: none !important; }
+}
+
+.yb-hdr-btns {
+  display: flex !important;
+  gap: 14px !important;
+  margin-top: auto !important;
+  transform: translateY(calc(-1 * var(--yb-hdr-btns-lift))) !important;  
+}
+.yb-hdr-btn {
+  flex: 1 1 0 !important;
+  height: var(--yb-hdr-btn-h) !important;
+  display: grid !important;
+  place-items: center !important;
+  box-sizing: border-box !important;
+  border: 1px solid var(--yb-hdr-line) !important;
+  border-radius: 5px !important;
+  
+  background: color-mix(in srgb, var(--c-page-body-bg) 78%, transparent) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  backdrop-filter: blur(6px) !important;
+  color: var(--c-text-title) !important;
+  font-size: 13.5px !important;
+  letter-spacing: 0.4px !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  transition: opacity 0.15s ease, transform 0.15s ease !important;
+}
+.yb-hdr-btn:active { opacity: 0.6 !important; transform: scale(0.985) !important; }
+
+.yb-hdr-divider {
+  position: absolute !important;
+  left: var(--yb-hdr-pad-x) !important;
+  right: var(--yb-hdr-pad-x) !important;
+  bottom: calc(-11px + var(--yb-hdr-divider-lift)) !important;  
+  height: 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+.yb-hdr-divider::before,
+.yb-hdr-divider::after {
+  content: '' !important;
+  flex: 1 1 0 !important;
+  height: 0 !important;
+  border-top: 1px dashed var(--yb-hdr-line) !important;
+}
+.yb-hdr-divider > span {
+  font-size: 12.5px !important;
+  letter-spacing: 1.2px !important;
+  color: var(--yb-hdr-ink) !important;
+  white-space: nowrap !important;
+}
+
+.chat-bubble-role-user:not(.chat-bubble-media):not(.chat-bubble-html-preview):has(.chat-markdown),
+.chat-bubble-role-assistant:not(.chat-bubble-media):not(.chat-bubble-html-preview):has(.chat-markdown) {
+  position: relative !important;
+  overflow: visible !important;
+  border-radius: var(--bubble-radius) !important;
+  padding-top: var(--bubble-pad-y) !important;      
+  padding-bottom: var(--bubble-pad-y) !important;
+  
+}
+
+.chat-bubble-role-user:not(.chat-bubble-media):not(.chat-bubble-html-preview):has(.chat-markdown) {
+  background-color: var(--self-bg) !important;
+  color: var(--self-text) !important;
+}
+
+.chat-bubble-role-user:not(.chat-bubble-media):not(.chat-bubble-html-preview):has(.chat-markdown) {
+  box-shadow: 0 0 0 1px var(--self-stroke), 0 2px 6px rgba(0,0,0,0.02) !important;
+  border: 0 !important;
+  filter: none !important;
+}
+
+.chat-bubble-role-assistant:not(.chat-bubble-media):not(.chat-bubble-html-preview):has(.chat-markdown) {
+  background-color: var(--bot-bg) !important;
+  color: var(--bot-text) !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.02) !important;
+  border: 0 !important;
+  filter: none !important;
+}
+
+.chat-bubble-role-user:not(.chat-bubble-media):not(.chat-bubble-html-preview):has(.chat-markdown)::before,
+.chat-bubble-role-user:not(.chat-bubble-media):not(.chat-bubble-html-preview):has(.chat-markdown)::after,
+.chat-bubble-role-assistant:not(.chat-bubble-media):not(.chat-bubble-html-preview):has(.chat-markdown)::after {
+  content: '' !important;
+  z-index: -1 !important;
+  position: absolute !important;
+  clip-path: inset(var(--hook-clip-top) 0 0 0) !important;
+  width: var(--hook-size) !important;
+  height: var(--hook-size) !important;
+  pointer-events: none !important;
+}
+.chat-bubble-role-user:not(.chat-bubble-media):not(.chat-bubble-html-preview):has(.chat-markdown)::before {
+  -webkit-mask: var(--hook-outline) center / contain no-repeat !important;
+  mask: var(--hook-outline) center / contain no-repeat !important;
+}
+.chat-bubble-role-user:not(.chat-bubble-media):not(.chat-bubble-html-preview):has(.chat-markdown)::after,
+.chat-bubble-role-assistant:not(.chat-bubble-media):not(.chat-bubble-html-preview):has(.chat-markdown)::after {
+  -webkit-mask: var(--hook-shape) center / contain no-repeat !important;
+  mask: var(--hook-shape) center / contain no-repeat !important;
+}
+.chat-bubble-role-user:not(.chat-bubble-media):not(.chat-bubble-html-preview):has(.chat-markdown)::before {
+  right: var(--hook-x) !important;
+  bottom: var(--hook-y) !important;
+  background-color: var(--self-stroke) !important;
+  transform: rotate(var(--hook-rot)) !important;
+  transform-origin: var(--hook-px) var(--hook-py) !important;
+}
+.chat-bubble-role-user:not(.chat-bubble-media):not(.chat-bubble-html-preview):has(.chat-markdown)::after {
+  right: var(--hook-x) !important;
+  bottom: var(--hook-y) !important;
+  background-color: var(--self-bg) !important;
+  transform: rotate(var(--hook-rot)) !important;
+  transform-origin: var(--hook-px) var(--hook-py) !important;
+}
+
+.chat-bubble-role-assistant:not(.chat-bubble-media):not(.chat-bubble-html-preview):has(.chat-markdown)::after {
+  left: var(--hook-x) !important;
+  bottom: var(--hook-y) !important;
+  background-color: var(--bot-bg) !important;
+  transform: translateX(calc(2 * var(--hook-px) - var(--hook-size))) scaleX(-1) rotate(var(--hook-rot)) !important;
+  transform-origin: calc(var(--hook-size) - var(--hook-px)) var(--hook-py) !important;
+}
+.chat-bubble-role-user:not(.chat-bubble-media):not(.chat-bubble-html-preview):has(.chat-markdown)::after,
+.chat-bubble-role-assistant:not(.chat-bubble-media):not(.chat-bubble-html-preview):has(.chat-markdown)::after { z-index: 0 !important; }
+.chat-markdown {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.chat-quote-preview {
+  position: absolute !important;
+  bottom: calc(100% + var(--quote-gap)) !important;
+  margin-bottom: 0 !important;                 
+  width: max-content !important;
+  max-width: var(--quote-max-w) !important;
+  z-index: 2 !important;
+  box-sizing: border-box !important;
+  padding: var(--quote-pad-y) var(--quote-pad-x) !important;
+  font-size: var(--quote-font) !important;
+  line-height: var(--quote-line) !important;
+  border: 1px solid var(--quote-stroke) !important;
+  border-radius: var(--quote-radius) !important;
+  background: var(--quote-paper) !important;
+  color: var(--quote-text) !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.chat-msg-wrapper[data-role="user"] .chat-quote-preview { right: var(--quote-inset-x) !important; }
+.chat-msg-wrapper[data-role="assistant"] .chat-quote-preview { left: var(--quote-inset-x) !important; }
+
+.chat-msg-wrapper[data-role="user"]:has(.chat-quote-preview)::before,
+.chat-msg-wrapper[data-role="assistant"]:has(.chat-quote-preview)::before {
+  content: '' !important;
+  position: absolute !important;
+  top: calc(var(--quote-bar-inset) - var(--quote-h) - var(--quote-gap)) !important;
+  width: var(--quote-bar-w) !important;
+  height: calc(var(--quote-h) - var(--quote-bar-inset) * 2) !important;
+  background: var(--quote-bar-ink) !important;
+  border-radius: 999px !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+.chat-msg-wrapper[data-role="assistant"]:has(.chat-quote-preview)::before {
+  left: calc(var(--avatar-lane) + var(--quote-inset-x) - var(--bar-gap) - var(--quote-bar-w) - var(--bar-subpixel)) !important;
+}
+.chat-msg-wrapper[data-role="user"]:has(.chat-quote-preview)::before {
+  right: calc(var(--avatar-lane) + var(--quote-inset-x) - var(--bar-gap) - var(--quote-bar-w)) !important;
+}
+
+.chat-msg-wrapper:has(.chat-quote-preview) {
+  margin-top: var(--quote-safe) !important;
+}
+
+.chat-scroll-anchored > div.flex.justify-center.w-full > span.chat-sys-msg[data-yb-ts-v1],
+.chat-scroll-anchored span.chat-sys-msg[data-yb-ts-v1] {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--yb-ts-gap) !important;
+  padding: 2px 0 !important;              
+  border: 0 !important;
+  border-radius: 0 !important;             
+  background: transparent !important;      
+  box-shadow: none !important;
+  color: var(--yb-ts-ink) !important;
+  opacity: var(--yb-ts-alpha) !important;  
+  font-size: calc(var(--yb-ts-size) * var(--app-text-scale, 1)) !important;
+  font-weight: var(--yb-ts-weight) !important;
+  letter-spacing: var(--yb-ts-letter) !important;
+  line-height: 1.3 !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  cursor: default !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+.chat-sys-msg[data-yb-ts-v1]::before {
+  content: "" !important;
+  flex: 0 0 auto !important;
+  display: inline-block !important;
+  width: calc(var(--yb-ts-icon) * var(--app-text-scale, 1)) !important;
+  height: calc(var(--yb-ts-icon) * var(--app-text-scale, 1)) !important;
+  background-color: currentColor !important;
+  -webkit-mask-image: var(--yb-ts-icon-svg) !important;
+  mask-image: var(--yb-ts-icon-svg) !important;
+  -webkit-mask-size: 100% 100% !important;
+  mask-size: 100% 100% !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  
+
+  transform: translateY(calc(-1 * var(--yb-ts-icon-lift))) !important;
+  pointer-events: none !important;
+}
+
+.chat-scroll-anchored > div.flex.justify-center.w-full:has(> span.chat-sys-msg[data-yb-ts-v1]) {
+  justify-content: center !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.chat-bubble-role-user .chat-bilingual-toggle,
+.chat-bubble-role-assistant .chat-bilingual-toggle,
+.chat-bubble-role-user .chat-bilingual-divider,
+.chat-bubble-role-assistant .chat-bilingual-divider {
+  display: none !important;
+}
+
+.chat-bubble-role-user:not(.chat-bubble-media):has(.chat-bilingual-block),
+.chat-bubble-role-assistant:not(.chat-bubble-media):has(.chat-bilingual-block) {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+.chat-bubble-role-user .chat-bilingual-section-translation,
+.chat-bubble-role-assistant .chat-bilingual-section-translation {
+  position: absolute !important;
+  top: calc(100% + var(--yb-trans-drop)) !important;
+  bottom: auto !important;
+  left: 0 !important;
+  right: auto !important;
+  width: max-content !important;
+  max-width: var(--yb-trans-max-w) !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;                  
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;      
+  box-shadow: none !important;
+  opacity: 1 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+
+  
+  color: var(--yb-trans-ink) !important;
+  font-weight: 900 !important;
+  font-size: calc(var(--yb-trans-size) * var(--app-text-scale, 1)) !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.02em !important;
+  -webkit-text-stroke: var(--yb-trans-stroke) var(--yb-trans-outline) !important;
+  paint-order: stroke fill !important;
+  text-shadow:
+    -1px -1px 0 var(--yb-trans-outline), 1px -1px 0 var(--yb-trans-outline),
+    -1px  1px 0 var(--yb-trans-outline), 1px  1px 0 var(--yb-trans-outline),
+     0   -1.2px 0 var(--yb-trans-outline), 0    1.2px 0 var(--yb-trans-outline),
+    -1.2px 0   0 var(--yb-trans-outline), 1.2px 0   0 var(--yb-trans-outline),
+    var(--yb-trans-shadow) !important;
+}
+
+.chat-bilingual-section-translation .chat-markdown,
+.chat-bilingual-section-translation .chat-markdown p,
+.chat-bilingual-section-translation .chat-markdown-paragraph,
+.chat-bilingual-section-translation .chat-markdown li,
+.chat-bilingual-section-translation .chat-markdown blockquote,
+.chat-bilingual-section-translation .chat-bilingual-content {
+  color: var(--yb-trans-ink) !important;
+  font-size: calc(var(--yb-trans-size) * var(--app-text-scale, 1)) !important;
+  font-weight: 900 !important;
+  font-style: normal !important;
+  line-height: 1.25 !important;
+  opacity: 1 !important;
+  -webkit-text-stroke: var(--yb-trans-stroke) var(--yb-trans-outline) !important;
+  paint-order: stroke fill !important;
+}
+
+.chat-scroll-anchored > div[data-yb-trans-h] {
+  padding-bottom: var(--trans-h, var(--yb-trans-idle)) !important;
+}
