@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T16:49:25.349Z",
+  "generatedAt": "2026-12-09T16:54:34.172Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -81,7 +81,7 @@
     },
     {
       "name": "线上美化",
-      "count": 71
+      "count": 72
     },
     {
       "name": "线上聊天状态栏",
@@ -285,7 +285,7 @@
     },
     {
       "folder": "Js插件",
-      "name": "ai生成人物关系",
+      "name": "【旧】ai生成人物关系",
       "dirName": "ai生成人物关系",
       "type": "dir",
       "path": "资源/Js插件/ai生成人物关系",
@@ -293,11 +293,11 @@
         "资源/Js插件/ai生成人物关系/Float-AI生成人物关系-v1.1.4.js"
       ],
       "images": [],
-      "description": "调用主API直接生成人物之间的关系，不用挨个手动点。\n导入插件之后在人物关系页面可看到按钮。\n1.1.4新增:可选角色，可选记忆来源",
+      "description": "[粗]此插件已并入[红]闲人工作台[/红]内，只想要这一个功能的可以下载这个。[/粗]调用主API直接生成人物之间的关系，不用挨个手动点。\n导入插件之后在人物关系页面可看到按钮。\n1.1.4新增:可选角色，可选记忆来源",
       "author": "闲人某",
-      "avatar": "",
+      "avatar": "资源/Js插件/ai生成人物关系/.avatar.png",
       "ownerHash": "9f97fa9bfe4b8b21137640da21e7ae955239f39a409981e4892bc4f8b6e28691",
-      "updatedAt": "2026-12-08T17:31:01+09:00"
+      "updatedAt": "2026-12-10T01:51:53+09:00"
     },
     {
       "folder": "Js插件",
@@ -8641,6 +8641,26 @@
       "avatar": "资源/线上美化/Aether美化/.avatar.png",
       "ownerHash": "c0a4698d957b057e64c0309aef8426ac9f6cd4fab2577c4655c82d548ccdbabf",
       "updatedAt": "2026-11-24T19:23:01+09:00"
+    },
+    {
+      "folder": "线上美化",
+      "name": "Amosio",
+      "dirName": "Amosio",
+      "type": "dir",
+      "path": "资源/线上美化/Amosio",
+      "files": [
+        "资源/线上美化/Amosio/Amosio美化.css",
+        "资源/线上美化/Amosio/Amosio美化.js",
+        "资源/线上美化/Amosio/Amosio美化夜间.css"
+      ],
+      "images": [
+        "资源/线上美化/Amosio/20907.jpg"
+      ],
+      "description": "点击输入栏头像展开更多，标题的两个方框是返回键和设置键。",
+      "author": "山羊",
+      "avatar": "资源/线上美化/Amosio/.avatar.png",
+      "ownerHash": "c0a4698d957b057e64c0309aef8426ac9f6cd4fab2577c4655c82d548ccdbabf",
+      "updatedAt": "2026-12-10T01:50:07+09:00"
     },
     {
       "folder": "线上美化",
