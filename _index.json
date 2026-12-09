@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T17:04:53.046Z",
+  "generatedAt": "2026-12-09T17:47:04.311Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -2860,14 +2860,14 @@
       "type": "dir",
       "path": "资源/世界书/L O V E 破限",
       "files": [
-        "资源/世界书/L O V E 破限/L O V E.json"
+        "资源/世界书/L O V E 破限/L O V E (1).json"
       ],
       "images": [],
-      "description": "很潦草的自用破限\n可能用处不大\n不要二传呀orz",
+      "description": "很潦草的自用破限\n可能用处不大\n不要二传呀orz\n————————\n更新：新增条目",
       "author": "水生草",
       "avatar": "资源/世界书/L O V E 破限/.avatar.png",
       "ownerHash": "cc2f898c09ee47f422d3ac18dbf3425f78e624dbc0c0032dc008f4b068c0373d",
-      "updatedAt": "2026-12-10T02:02:19+09:00"
+      "updatedAt": "2026-12-10T02:43:43+09:00"
     },
     {
       "folder": "世界书",
