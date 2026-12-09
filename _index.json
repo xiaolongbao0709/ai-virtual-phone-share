@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T16:54:34.172Z",
+  "generatedAt": "2026-12-09T17:04:53.046Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -21,7 +21,7 @@
     },
     {
       "name": "世界书",
-      "count": 17
+      "count": 18
     },
     {
       "name": "全局主题",
@@ -2852,6 +2852,22 @@
       "avatar": "资源/bug反馈专用，请先询问小坊，无法解决后再进行反馈，反馈最好有详细情境、附图，否则无法复现/页面bug/.avatar.png",
       "ownerHash": "b32246b26f03c91edd579c26cfef21927824a0cfbc453ec3277e4ced15645125",
       "updatedAt": "2026-11-06T09:05:41+09:00"
+    },
+    {
+      "folder": "世界书",
+      "name": "L O V E 破限",
+      "dirName": "L O V E 破限",
+      "type": "dir",
+      "path": "资源/世界书/L O V E 破限",
+      "files": [
+        "资源/世界书/L O V E 破限/L O V E.json"
+      ],
+      "images": [],
+      "description": "很潦草的自用破限\n可能用处不大\n不要二传呀orz",
+      "author": "水生草",
+      "avatar": "资源/世界书/L O V E 破限/.avatar.png",
+      "ownerHash": "cc2f898c09ee47f422d3ac18dbf3425f78e624dbc0c0032dc008f4b068c0373d",
+      "updatedAt": "2026-12-10T02:02:19+09:00"
     },
     {
       "folder": "世界书",
