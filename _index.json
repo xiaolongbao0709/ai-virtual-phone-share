@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-09T10:57:58.376Z",
+  "generatedAt": "2026-12-09T12:21:07.859Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -81,7 +81,7 @@
     },
     {
       "name": "线上美化",
-      "count": 70
+      "count": 71
     },
     {
       "name": "线上聊天状态栏",
@@ -8794,6 +8794,28 @@
       "avatar": "资源/线上美化/[花]Gemini聊天主题简约美化/.avatar.png",
       "ownerHash": "1342936edd05d267719dff1f010ec48b20dc301c97bfbb1153da08ffa4f50978",
       "updatedAt": "2026-12-07T20:21:16+09:00"
+    },
+    {
+      "folder": "线上美化",
+      "name": "[蝴蝶结]float-仿tg四色by栀",
+      "dirName": "[蝴蝶结]float-仿tg四色by栀",
+      "type": "dir",
+      "path": "资源/线上美化/[蝴蝶结]float-仿tg四色by栀",
+      "files": [
+        "资源/线上美化/[蝴蝶结]float-仿tg四色by栀/Float-TG-1.0.2.mjs",
+        "资源/线上美化/[蝴蝶结]float-仿tg四色by栀/Float-仿tg粉 by栀.css",
+        "资源/线上美化/[蝴蝶结]float-仿tg四色by栀/Float-仿tg紫by栀.css",
+        "资源/线上美化/[蝴蝶结]float-仿tg四色by栀/Float-仿tg绿 by栀.css",
+        "资源/线上美化/[蝴蝶结]float-仿tg四色by栀/Float-仿tg蓝 by栀.css"
+      ],
+      "images": [
+        "资源/线上美化/[蝴蝶结]float-仿tg四色by栀/IMG_3334.jpeg"
+      ],
+      "description": "[粗]请看按钮指示图[/粗]\n[粗]预览图可以看小红书～\n[/粗]\n[粗]务必下载js插件才能显示时间戳和已读标志[/粗]\n[粗][粉]谢谢你喜欢[/粉][/粗]",
+      "author": "Gre7",
+      "avatar": "资源/线上美化/[蝴蝶结]float-仿tg四色by栀/.avatar.png",
+      "ownerHash": "51a66b810f5e1ff9007caf6429722dc3abc6bec24bf2c13cc2367261a2ccd7fc",
+      "updatedAt": "2026-12-09T21:18:30+09:00"
     },
     {
       "folder": "线上美化",
