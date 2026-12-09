@@ -1,0 +1,783 @@
+/* V1.10 · 顶栏自定义头像 */
+.page-header .page-header-right .page-back-btn[aria-label="更多"] {
+  background: url("https://i.postimg.cc/Gm3VL4cC/IMG-3316.jpg") center / cover no-repeat !important;
+  width: 40px !important; height: 40px !important; min-width: 40px !important;
+  border-radius: 50% !important; border: 2px solid rgba(255,255,255,.9) !important;
+  box-sizing: border-box !important; overflow: hidden !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+/* 隐藏原来的三个点 */
+.page-header .page-header-right .page-back-btn[aria-label="更多"] > svg { display: none !important; }
+
+/* V1.9.3 · 线下输入框占位文字修正 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]
+:has(> textarea:not(:disabled):not(:focus)) {
+  /* 不修改内部组件 */
+}
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(> textarea:not(:disabled):not(:focus)):has(button[aria-label="发送"]:disabled):not(:has(.chat-theater-mode-strip)):not(:has(.chat-offline-active)):has(button[aria-label="返回线上模式"])::before {
+  grid-column: 1 !important; grid-row: 2 !important;
+  justify-self: start !important; align-self: end !important;
+  margin: 0 0 10px 12px !important;
+  position: relative !important; pointer-events: none !important; z-index: 2 !important;
+}
+
+/* ========================================
+   V1.9.2 · 线下模式独立布局
+   ======================================== */
+/* 01. 线下底栏独立 Grid 布局 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(button[aria-label="返回线上模式"]) {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) 39px !important;
+  grid-template-rows: auto auto auto !important;
+  column-gap: 6px !important; row-gap: 5px !important;
+  align-items: end !important;
+  padding: 6px 25px max(14px, env(safe-area-inset-bottom, 0px)) !important;
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  overflow: visible !important;
+}
+/* 02. 解除原生按钮容器布局 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(button[aria-label="返回线上模式"]) .chat-input-actions { display: contents !important; }
+/* 03. 线下输入框 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(button[aria-label="返回线上模式"]) > .chat-input-textarea {
+  grid-column: 1 !important; grid-row: 2 !important;
+  width: 100% !important; min-width: 0 !important; max-width: none !important; min-height: 39px !important;
+  margin: 0 !important; padding: 9px 38px 9px 12px !important;
+  box-sizing: border-box !important; border-radius: 24px !important; border: 1px solid #ffffffdd !important;
+  background: rgba(250,249,255,.88) !important;
+  backdrop-filter: blur(22px) !important; -webkit-backdrop-filter: blur(22px) !important;
+  font-size: 15px !important; line-height: 19px !important;
+}
+/* 04. 修复输入提示文字位置 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(button[aria-label="返回线上模式"])::before {
+  grid-column: 1 !important; grid-row: 2 !important;
+  justify-self: start !important; align-self: end !important;
+  margin-left: 12px !important; margin-bottom: 10px !important;
+  pointer-events: none !important;
+}
+/* 05. 表情按钮嵌入输入框 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(button[aria-label="返回线上模式"]) .chat-input-actions > button[aria-label="表情"] {
+  display: flex !important; position: relative !important;
+  grid-column: 1 !important; grid-row: 2 !important;
+  justify-self: end !important; align-self: end !important;
+  align-items: center !important; justify-content: center !important;
+  width: 36px !important; height: 39px !important; min-width: 36px !important;
+  margin: 0 !important; padding: 0 !important;
+  border: none !important; background: transparent !important; box-shadow: none !important;
+  color: #85858e !important; z-index: 2 !important;
+}
+.chat-input-bar:has(button[aria-label="返回线上模式"]) button[aria-label="表情"] > svg {
+  width: 23px !important; height: 23px !important; stroke-width: 1.65 !important; opacity: 1 !important;
+}
+/* 06. 线下发送及停止生成按钮 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(button[aria-label="返回线上模式"]) .chat-input-actions > button:last-child {
+  display: flex !important; position: relative !important;
+  grid-column: 2 !important; grid-row: 2 !important;
+  align-items: center !important; justify-content: center !important;
+  width: 39px !important; min-width: 39px !important; max-width: 39px !important;
+  height: 39px !important; min-height: 39px !important; max-height: 39px !important;
+  margin: 0 !important; padding: 0 !important; aspect-ratio: 1 / 1 !important;
+  border-radius: 50% !important; border: 1px solid #ffffffdd !important;
+  background: rgba(250,249,255,.88) !important; box-shadow: none !important; color: #171719 !important;
+}
+/* 清除线上卷角图标和麦克风残留 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(button[aria-label="返回线上模式"]) .chat-input-actions > button:last-child::after {
+  content: none !important; display: none !important;
+}
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(button[aria-label="返回线上模式"]) .chat-input-actions > button:last-child > svg {
+  display: block !important; opacity: 1 !important;
+  width: 22px !important; height: 22px !important; stroke-width: 1.65 !important;
+}
+.chat-input-bar:has(button[aria-label="返回线上模式"]) .chat-input-actions > button:last-child:disabled { opacity: .45 !important; }
+/* 07. 线下表情面板 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(button[aria-label="返回线上模式"]) > .chat-emoji-panel-wrap {
+  grid-column: 1 / -1 !important; grid-row: 3 !important;
+  width: 100% !important; background: #f7f7fa !important;
+}
+/* 08. 修复顶栏 offline 状态 */
+.page-header:has(~ .chat-scroll-anchored .chat-offline-body) .page-header-content .page-title:not(:has(.chat-typing-indicator))::after {
+  content: "offline" !important;
+}
+/* END V1.9.2 */
+
+/* ========================================
+   V1.9.1 · 顶栏模式切换修复
+   ======================================== */
+/* 01. 解除底栏对按钮定位的限制 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"] {
+  z-index: 31 !important; overflow: visible !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+/* 02. 恢复原生切换按钮并移动至顶栏 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button.chat-offline-toggle[aria-label="线下模式"],
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(button[aria-label="返回线上模式"]) .chat-input-actions > button[aria-label="返回线上模式"] {
+  display: flex !important; position: fixed !important;
+  inset: auto !important; top: calc(var(--page-header-safe-top, 48px) + 4px) !important; left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 176px !important; min-width: 176px !important; max-width: 176px !important;
+  height: 42px !important; min-height: 42px !important; max-height: 42px !important;
+  grid-column: auto !important; grid-row: auto !important;
+  padding: 0 !important; margin: 0 !important;
+  border: none !important; border-radius: 24px !important; background: transparent !important; box-shadow: none !important;
+  opacity: 0 !important; pointer-events: auto !important; touch-action: manipulation !important;
+  cursor: pointer !important; z-index: 100 !important;
+}
+/* 03. 线下状态显示 offline */
+:root:has(.chat-offline-body) .page-header-content .page-title::after { content: "offline" !important; }
+.page-title:has(.chat-typing-indicator)::after { display: none !important; }
+/* END V1.9.1 */
+
+/* V1.8 · 顶栏在线状态 */
+:root { --ft-header-subtitle: "online" !important; }
+.page-header-content .page-title::after { content: "online" !important; }
+.page-title:has(.chat-typing-indicator)::after { display: none !important; }
+
+/* ========================================
+   V1.7.1 · 生成期间底栏布局修复
+   ======================================== */
+/* 三列布局 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)):has(button[aria-label="停止本轮生成"]) {
+  grid-template-columns: 39px minmax(0,1fr) 39px !important; column-gap: 6px !important;
+}
+/* 回形针 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)):has(button[aria-label="停止本轮生成"]) .chat-input-actions > button:nth-child(4) {
+  grid-column: 1 !important; grid-row: 2 !important;
+}
+/* 输入框恢复完整胶囊 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)):has(button[aria-label="停止本轮生成"]) > .chat-input-textarea {
+  grid-column: 2 !important; grid-row: 2 !important;
+  width: 100% !important; min-width: 0 !important; max-width: none !important; min-height: 39px !important;
+  justify-self: stretch !important; align-self: end !important;
+  background: rgba(250,249,255,.88) !important; border: 1px solid #ffffffdd !important; border-radius: 24px !important;
+  padding: 9px 34px 9px 12px !important; box-sizing: border-box !important;
+}
+/* 卷角贴纸 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)):has(button[aria-label="停止本轮生成"]) .chat-input-actions > button:nth-child(3) {
+  grid-column: 2 !important; grid-row: 2 !important;
+  justify-self: end !important; align-self: end !important; z-index: 3 !important;
+}
+/* 停止生成按钮 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)):has(button[aria-label="停止本轮生成"]) .chat-input-actions > button[aria-label="停止本轮生成"] {
+  grid-column: 3 !important; grid-row: 2 !important;
+  justify-self: center !important; align-self: end !important;
+  width: 39px !important; height: 39px !important;
+}
+/* END V1.7.1 */
+
+/* ========================================
+   V1.6.1 · 全气泡点击翻译
+   ======================================== */
+/* 双语消息布局 */
+.chat-bubble-role-assistant .chat-bilingual-block {
+  position: relative !important; isolation: isolate !important; gap: 0 !important; padding: 0 !important; margin: 0 !important;
+}
+.chat-bubble-role-assistant .chat-bilingual-section { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+/* 扩大原生翻译按钮的点击区域 */
+.chat-bubble-role-assistant .chat-bilingual-block > button.chat-bilingual-toggle {
+  position: absolute !important;
+  top: -5px !important; left: -10px !important; right: auto !important; bottom: auto !important;
+  width: calc(100% + 20px) !important; height: calc(100% + 10px) !important;
+  min-width: 0 !important; min-height: 0 !important; max-width: none !important; max-height: none !important;
+  display: block !important; box-sizing: border-box !important;
+  margin: 0 !important; padding: 0 !important; transform: none !important;
+  appearance: none !important; -webkit-appearance: none !important;
+  border: none !important; border-radius: 13px !important; background: transparent !important; box-shadow: none !important;
+  color: transparent !important; font-size: 0 !important; text-decoration: none !important;
+  opacity: 1 !important; visibility: visible !important;
+  pointer-events: auto !important; touch-action: manipulation !important; cursor: pointer !important;
+  z-index: 20 !important; -webkit-tap-highlight-color: transparent !important;
+}
+/* 翻译分隔线 */
+.chat-bubble-role-assistant .chat-bilingual-divider {
+  height: 0 !important; margin: 5px 0 !important; border: none !important;
+  border-top: 1px solid #e5e5e9 !important; background: transparent !important;
+}
+/* 中文译文 */
+.chat-bubble-role-assistant .chat-bilingual-section-translation,
+.chat-bubble-role-assistant .chat-bilingual-section-translation .chat-markdown,
+.chat-bubble-role-assistant .chat-bilingual-section-translation .chat-markdown p {
+  color: #929099 !important; font-size: 13px !important; line-height: 1.4 !important; font-style: normal !important;
+}
+/* END V1.6.1 */
+
+/* ========================================
+   Float V1.5 · Telegram 底栏比例精修
+   ======================================== */
+/* 01. 底栏整体比例 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) {
+  display: grid !important; grid-template-columns: 104px 39px minmax(0,1fr) 39px !important;
+  grid-template-rows: auto auto auto !important; column-gap: 6px !important;
+  padding-left: 25px !important; padding-right: 25px !important;
+  align-items: end !important;
+  --ft-tg-control-bg: rgba(250,249,255,.88);
+  --ft-tg-control-border: rgba(255,255,255,.85);
+}
+.chat-input-bar.chat-room-main-pane[data-ui="input"] .chat-input-actions { display: contents !important; }
+/* 02. Settings 胶囊 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button.ui-bare-btn:nth-child(6) {
+  grid-column: 1 !important; grid-row: 2 !important;
+  width: 104px !important; min-width: 104px !important; max-width: 104px !important;
+  height: 39px !important; min-height: 39px !important; max-height: 39px !important;
+  padding: 0 9px !important; gap: 5px !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  border-radius: 24px !important; border: 2.5px solid #ffffff !important;
+  background: #9563c9 !important; box-shadow: none !important;
+  box-sizing: border-box !important; overflow: hidden !important;
+}
+.chat-input-bar.chat-room-main-pane[data-ui="input"] .chat-input-actions > button.ui-bare-btn:nth-child(6) > svg { display: none !important; }
+.chat-input-bar.chat-room-main-pane[data-ui="input"] .chat-input-actions > button.ui-bare-btn:nth-child(6)::before {
+  content: "" !important; position: static !important;
+  width: 18px !important; height: 18px !important; flex: 0 0 18px !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4' y='4' width='16' height='16' rx='3' fill='none' stroke='%23ffffff' stroke-width='2.6'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button.ui-bare-btn:nth-child(6)::after {
+  content: "Settings" !important; position: static !important;
+  width: auto !important; height: auto !important; margin: 0 !important;
+  font-size: 14px !important; font-weight: 500 !important; line-height: 1 !important;
+  color: #ffffff !important; white-space: nowrap !important; flex-shrink: 0 !important;
+}
+/* 03. 左右独立圆形按钮 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button.ui-bare-btn:nth-child(4),
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button.ui-bare-btn:nth-child(5) {
+  width: 39px !important; height: 39px !important;
+  min-width: 39px !important; min-height: 39px !important;
+  max-width: 39px !important; max-height: 39px !important;
+  padding: 0 !important; margin: 0 !important;
+  border-radius: 50% !important; border: 1px solid var(--ft-tg-control-border) !important;
+  background: var(--ft-tg-control-bg) !important; box-shadow: none !important; box-sizing: border-box !important;
+  align-self: end !important;
+}
+/* 04. 输入框 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) > .chat-input-textarea {
+  grid-column: 3 !important; grid-row: 2 !important; min-height: 39px !important;
+  padding: 9px 32px 9px 12px !important;
+  border-radius: 24px !important; border: 1px solid var(--ft-tg-control-border) !important;
+  background: var(--ft-tg-control-bg) !important; box-shadow: none !important;
+  font-size: 15px !important; line-height: 19px !important;
+}
+/* 05. 补充空输入框提示文字：原生 textarea 没有普通状态的 placeholder */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(> textarea:not(:disabled):not(:focus)):has(button[aria-label="发送"]:disabled):not(:has(.chat-theater-mode-strip)):not(:has(.chat-offline-active))::before {
+  content: "输入消息" !important; grid-column: 3 !important; grid-row: 2 !important;
+  justify-self: start !important; align-self: end !important;
+  margin-left: 12px !important; margin-bottom: 10px !important;
+  position: relative !important;
+  font-size: 15px !important; font-weight: 400 !important; line-height: 19px !important;
+  color: #929099 !important; pointer-events: none !important; white-space: nowrap !important;
+  z-index: 2 !important;
+}
+/* 06. 回形针：细线版本 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"] .chat-input-actions > button:nth-child(4)::after {
+  width: 24px !important; height: 24px !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171719' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 11.5 11.2 20.8a5.4 5.4 0 0 1-7.6-7.6L14 2.8a3.7 3.7 0 0 1 5.2 5.2L9 18.2a2 2 0 0 1-2.8-2.8l9.4-9.4'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+/* 07. 输入框内部卷角图贴 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button.ui-bare-btn:nth-child(3) {
+  width: 34px !important; min-width: 34px !important; max-width: 34px !important;
+  height: 39px !important; min-height: 39px !important; max-height: 39px !important;
+  background: transparent !important; border: none !important; box-shadow: none !important;
+}
+.chat-input-bar.chat-room-main-pane[data-ui="input"] .chat-input-actions > button:nth-child(3)::after {
+  width: 23px !important; height: 23px !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2385858e' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M10 3.2Q8.5 15 20.8 14'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+/* 08. 麦克风：细线版本 */
+.chat-input-bar.chat-room-main-pane[data-ui="input"] .chat-input-actions > button[aria-label="发送"]:disabled::after {
+  width: 24px !important; height: 24px !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171719' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='2' width='8' height='13' rx='4'/%3E%3Cpath d='M4.5 10v2a7.5 7.5 0 0 0 15 0v-2M12 19.5v3'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+/* END V1.5 */
+
+/* ========================================
+   Float V1.4 · 底栏布局冲突修复
+   ======================================== */
+/* 01. 统一底栏布局 */
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) {
+  display: grid !important; grid-template-columns: 104px 40px minmax(0,1fr) 40px !important;
+  grid-template-rows: auto auto auto !important; column-gap: 6px !important; align-items: end !important;
+}
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions { display: contents !important; }
+/* 02. 恢复标准圆形按钮 */
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button {
+  width: 40px !important; height: 40px !important;
+  min-width: 40px !important; min-height: 40px !important; max-width: 40px !important; max-height: 40px !important;
+  aspect-ratio: 1 / 1 !important; padding: 0 !important; margin: 0 !important;
+  box-sizing: border-box !important; border-radius: 50% !important;
+  align-self: end !important; justify-self: center !important;
+  background: var(--ft-glass) !important; border: 1px solid var(--ft-border) !important; box-shadow: var(--ft-shadow) !important;
+}
+/* 03. Settings 紫色胶囊 */
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button:nth-child(6) {
+  grid-column: 1 !important; grid-row: 2 !important;
+  width: 104px !important; min-width: 104px !important; max-width: 104px !important;
+  height: 40px !important; aspect-ratio: auto !important;
+  padding: 0 8px !important; gap: 5px !important;
+  border-radius: 22px !important; border: 2px solid #ffffffdd !important;
+  background: #9465c9 !important; justify-self: center !important;
+}
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button:nth-child(6)::before {
+  width: 19px !important; height: 19px !important; flex-shrink: 0 !important; position: static !important;
+}
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button:nth-child(6)::after {
+  content: "Settings" !important; position: static !important;
+  font-size: 15px !important; font-weight: 600 !important; line-height: 1 !important;
+  color: #ffffff !important; white-space: nowrap !important;
+}
+/* 04. 回形针 */
+.chat-input-bar[data-ui="input"] .chat-input-actions > button:nth-child(4) { grid-column: 2 !important; grid-row: 2 !important; }
+/* 05. 输入框 */
+.chat-input-bar[data-ui="input"] .chat-input-textarea {
+  grid-column: 3 !important; grid-row: 2 !important; min-height: 40px !important;
+  padding: 9px 32px 9px 12px !important; align-self: end !important;
+  border-radius: 22px !important; box-sizing: border-box !important;
+}
+/* 06. 内嵌卷角贴纸按钮 */
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button:nth-child(3) {
+  grid-column: 3 !important; grid-row: 2 !important;
+  width: 34px !important; min-width: 34px !important; max-width: 34px !important;
+  height: 40px !important; aspect-ratio: auto !important;
+  justify-self: end !important; align-self: end !important;
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+/* 07. 麦克风及发送按钮 */
+.chat-input-bar[data-ui="input"] .chat-input-actions > button[aria-label="发送"],
+.chat-input-bar[data-ui="input"] .chat-input-actions > button[aria-label="停止本轮生成"] {
+  grid-column: 4 !important; grid-row: 2 !important;
+}
+/* 08. 统一三个图标的视觉尺寸 */
+.chat-input-actions > button:nth-child(4)::after,
+.chat-input-actions > button:nth-child(3)::after,
+.chat-input-actions > button[aria-label="发送"]:disabled::after {
+  position: absolute !important; inset: 0 !important; margin: auto !important;
+  width: 24px !important; height: 24px !important; pointer-events: none !important;
+}
+/* END V1.4 */
+
+/* ========================================
+   Float 仿 Telegram - 底栏图标重做版
+   说明：
+   - 替换之前所有“底栏图标 / Settings / 麦克风 / 回形针 / 图贴”相关代码
+   - 不改壁纸
+   ======================================== */
+/* ===== 底栏整体 ===== */
+.chat-input-bar, .chat-input-container, .message-input-wrapper {
+  background: transparent !important; box-shadow: none !important; border: none !important;
+}
+/* ===== 左侧 Settings 胶囊 ===== */
+/* 如果你原来左侧就是第 6 个按钮，就保留 nth-child(6)
+   如果不是，就自己按实际顺序调一下 */
+.chat-input-actions > button:nth-child(6) {
+  min-width: 122px !important; height: 46px !important; padding: 0 18px !important; border-radius: 23px !important;
+  background: #9b72d9 !important; color: #ffffff !important; border: 2px solid rgba(255,255,255,0.52) !important;
+  box-shadow: 0 4px 10px rgba(155,114,217,0.20), inset 0 1px 0 rgba(255,255,255,0.15) !important;
+  display: flex !important; align-items: center !important; justify-content: center !important; gap: 10px !important;
+  font-size: 18px !important; font-weight: 600 !important; letter-spacing: 0 !important; line-height: 1 !important;
+  position: relative !important;
+}
+/* 隐藏原 svg */
+.chat-input-actions > button:nth-child(6) > svg { display: none !important; }
+/* 自定义图标 */
+.chat-input-actions > button:nth-child(6)::before {
+  content: "" !important; width: 19px !important; height: 19px !important;
+  flex-shrink: 0 !important; display: block !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='4.2' y='4.2' width='15.6' height='15.6' rx='3.1' fill='none' stroke='%23ffffff' stroke-width='2.35'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+/* 按钮文字强制改成 Settings */
+.chat-input-actions > button:nth-child(6) { font-size: 0 !important; }
+.chat-input-actions > button:nth-child(6)::after {
+  content: "Settings" !important; font-size: 18px !important; font-weight: 600 !important;
+  line-height: 1 !important; color: #ffffff !important; display: block !important;
+}
+/* ===== 右侧三个圆按钮共通 ===== */
+.chat-input-actions > button:nth-child(4),
+.chat-input-actions > button:nth-child(3),
+.chat-input-actions > button[aria-label="发送"] {
+  width: 52px !important; height: 52px !important; min-width: 52px !important; min-height: 52px !important;
+  border-radius: 50% !important;
+  background: #ffffff !important; border: 1.5px solid rgba(0,0,0,0.08) !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06) !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+  position: relative !important; padding: 0 !important;
+}
+/* 清掉原图标 */
+.chat-input-actions > button:nth-child(4) > svg,
+.chat-input-actions > button:nth-child(3) > svg,
+.chat-input-actions > button[aria-label="发送"] > svg { opacity: 0 !important; }
+/* ===== 回形针（黑色，线条统一） ===== */
+.chat-input-actions > button:nth-child(4)::after {
+  content: "" !important; width: 27px !important; height: 27px !important; display: block !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2319191c' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21.3 11.1l-9.2 9.2a5.9 5.9 0 0 1-8.4-8.4L14.2 1.4a4.1 4.1 0 0 1 5.8 5.8L9.5 17.7a2.1 2.1 0 1 1-3-3l9.1-9.1'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+/* ===== 图贴（灰色卷角圆图标，线条统一） ===== */
+.chat-input-actions > button:nth-child(3)::after {
+  content: "" !important; width: 25px !important; height: 25px !important; display: block !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23858590' stroke-width='2.05' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.7'/%3E%3Cpath d='M10.1 3.9c-.8 4.7-.5 7.7 1 9.1 1.5 1.4 4 1.7 8 1.1'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+/* ===== 麦克风（空输入时显示） ===== */
+.chat-input-actions > button[aria-label="发送"]:disabled { opacity: 1 !important; }
+.chat-input-actions > button[aria-label="发送"]:disabled::after {
+  content: "" !important; width: 27px !important; height: 27px !important; display: block !important;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2319191c' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8.1' y='2.3' width='7.8' height='12.3' rx='3.9'/%3E%3Cpath d='M4.7 10.9v1.2A7.3 7.3 0 0 0 12 19.4a7.3 7.3 0 0 0 7.3-7.3v-1.2M12 19.4v2.6'/%3E%3C/svg%3E") center / contain no-repeat !important;
+}
+/* ===== 有输入时恢复发送纸飞机（如果你还想保留发送功能外观） ===== */
+.chat-input-actions > button[aria-label="发送"]:not(:disabled) > svg { opacity: 1 !important; }
+.chat-input-actions > button[aria-label="发送"]:not(:disabled)::after { display: none !important; }
+/* ===== 输入框本体，和 TG 更像一点 ===== */
+.chat-input-editor, .chat-input-editor-inner, .chat-input-box, .message-input {
+  min-height: 52px !important; border-radius: 26px !important;
+  background: rgba(255,255,255,0.94) !important; border: 1.5px solid rgba(0,0,0,0.06) !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.04) !important;
+}
+/* 占位字 */
+.chat-input-editor::placeholder, .message-input::placeholder, textarea::placeholder { color: #b6b6be !important; opacity: 1 !important; }
+/* ===== 防止按钮被压扁 ===== */
+.chat-input-actions {
+  display: flex !important; align-items: center !important; gap: 12px !important; flex-wrap: nowrap !important;
+}
+/* ===== 如果 hover 会乱变色，就压掉 ===== */
+.chat-input-actions > button:hover { filter: none !important; transform: none !important; }
+
+/* ========================================
+   V1.2 功能面板背景修复
+   ======================================== */
+/* 展开面板时恢复底栏实体背景 */
+.chat-input-bar[data-ui="input"]:has(> .chat-plus-menu),
+.chat-input-bar[data-ui="input"]:has(> div[class~="h-[220px]"]),
+.chat-input-bar[data-ui="input"]:has(> .chat-emoji-panel-wrap) {
+  background: #f7f7fa !important; border-radius: 20px 20px 0 0 !important;
+  box-shadow: 0 -4px 20px rgba(0,0,0,.04) !important;
+}
+/* 附件菜单、表情包及插件面板 */
+.chat-input-bar > .chat-plus-menu,
+.chat-input-bar > div[class~="h-[220px]"],
+.chat-input-bar > .chat-emoji-panel-wrap,
+.chat-input-bar > .chat-plugin-input-toolbar {
+  background: #f7f7fa !important; opacity: 1 !important; isolation: isolate !important; border-radius: 12px !important;
+}
+/* 插件工具栏单独占一行 */
+.chat-input-bar > .chat-plugin-input-toolbar { grid-column: 1 / -1 !important; grid-row: 4 !important; }
+
+/* ========================================
+   V1.1 表情包面板布局修复
+   ======================================== */
+/* 01. 固定底栏各列宽度 */
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) {
+  grid-template-columns: 76px 40px minmax(0,1fr) 40px !important;
+  grid-template-rows: auto auto auto !important; column-gap: 6px !important; align-items: end !important;
+}
+/* 02. 防止回复按钮异常拉伸 */
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button:nth-child(6) {
+  width: 76px !important; min-width: 76px !important; max-width: 76px !important;
+  padding: 0 !important; justify-self: start !important;
+}
+/* 03. 恢复输入框正常宽度 */
+.chat-input-bar[data-ui="input"] .chat-input-textarea {
+  grid-column: 3 !important; grid-row: 2 !important; width: 100% !important; min-width: 0 !important; justify-self: stretch !important;
+}
+/* 04. 表情包面板独占一整行 */
+.chat-input-bar[data-ui="input"] > div[class~="h-[220px]"] {
+  grid-column: 1 / -1 !important; grid-row: 3 !important;
+  width: 100% !important; min-width: 0 !important; max-width: 100% !important; height: 220px !important;
+  box-sizing: border-box !important; overflow: hidden !important;
+}
+/* 05. 其他功能面板同样独占一行 */
+.chat-input-bar > .chat-plus-menu, .chat-input-bar > .chat-emoji-panel-wrap {
+  grid-column: 1 / -1 !important; grid-row: 3 !important; width: 100% !important; min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+.chat-input-bar > .chat-plugin-input-toolbar { grid-column: 1 / -1 !important; }
+
+/* ========================================
+   Float · Telegram Lavender V1
+   ======================================== */
+/* 01. 全局变量 */
+:root {
+  --ft-user: #f1dff8;
+  --ft-assistant: #ffffff;
+  --ft-text: #171719;
+  --ft-secondary: #929099;
+  --ft-accent: #9877bd;
+  --ft-quote: #f3eaf8;
+  --ft-quote-line: #c3abd7;
+  --ft-glass: rgba(255,255,255,.78);
+  --ft-border: rgba(255,255,255,.8);
+  --ft-shadow: 0 2px 8px rgba(40,30,60,.06);
+  --ft-radius: 15px;
+  --ft-button-size: 40px;
+  --ft-title-width: 176px;
+  --ft-header-subtitle: "机器人";
+  /* 消息头像：none 隐藏，flex 显示 */
+  --ft-avatar-display: none;
+  /* 额外功能按钮：none 隐藏，flex 显示 */
+  --ft-extra-actions: none;
+  --c-bubble-self: var(--ft-user) !important;
+  --c-bubble-other: var(--ft-assistant) !important;
+  --page-header-content-height: 48px !important;
+  /* 回形针 */
+  --ft-paperclip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23171719' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 11.5 11.1 20.4a5 5 0 0 1-7.1-7.1L14.6 2.7a3.5 3.5 0 0 1 5 5L9 18.3a2 2 0 0 1-2.8-2.8l9.9-9.9'/%3E%3C/svg%3E");
+  /* 圆形卷角表情图标 */
+  --ft-sticker: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2385858e' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M10 3.2Q8.5 15 20.8 14'/%3E%3C/svg%3E");
+}
+
+/* ========================================
+   02. 聊天滚动区域
+   不覆盖用户壁纸
+   ======================================== */
+.chat-scroll-anchored {
+  background-color: transparent !important; padding-left: 9px !important; padding-right: 9px !important; gap: 5px !important;
+}
+.chat-scroll-anchored > div:has(.chat-msg-wrapper) { gap: 5px !important; }
+
+/* ========================================
+   03. 悬浮毛玻璃顶栏
+   ======================================== */
+.page-header[data-ui="header"] {
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; z-index: 20 !important;
+}
+.page-header-content {
+  display: grid !important; grid-template-columns: 40px minmax(0,1fr) 40px !important;
+  align-items: center !important; gap: 8px !important; padding: 4px 14px !important;
+  min-height: 48px !important; box-sizing: border-box !important;
+}
+/* 左侧返回按钮、右侧更多按钮 */
+.page-header-content .page-back-btn {
+  width: var(--ft-button-size) !important; height: var(--ft-button-size) !important; min-width: var(--ft-button-size) !important;
+  padding: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important;
+  border: 1px solid var(--ft-border) !important; border-radius: 50% !important; background: var(--ft-glass) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important; -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  box-shadow: var(--ft-shadow) !important; color: #171719 !important;
+}
+.page-header-content > .page-back-btn svg { width: 26px !important; height: 26px !important; stroke-width: 2 !important; }
+.page-header-right { justify-content: flex-end !important; }
+/* 中央名称胶囊 */
+.page-header-content .page-title {
+  display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
+  justify-self: center !important; width: 100% !important; max-width: var(--ft-title-width) !important; height: 42px !important;
+  min-width: 0 !important; box-sizing: border-box !important; padding: 3px 10px !important;
+  border-radius: 25px !important; border: 1px solid var(--ft-border) !important; background: var(--ft-glass) !important;
+  backdrop-filter: blur(22px) saturate(150%) !important; -webkit-backdrop-filter: blur(22px) saturate(150%) !important;
+  box-shadow: var(--ft-shadow) !important; font-size: 16px !important; font-weight: 600 !important;
+  letter-spacing: 0 !important; line-height: 1.2 !important; color: #171719 !important;
+  overflow: hidden !important; white-space: nowrap !important;
+}
+/* 名称下方状态 */
+.page-header-content .page-title::after {
+  content: var(--ft-header-subtitle) !important; display: block !important;
+  font-size: 11px !important; font-weight: 400 !important; line-height: 15px !important; color: var(--ft-secondary) !important;
+}
+/* 正在输入时保留原生状态 */
+.page-title:has(.chat-typing-indicator)::after { display: none !important; }
+.page-title .chat-typing-indicator {
+  position: static !important; transform: none !important; font-size: 10px !important; line-height: 15px !important; color: var(--ft-accent) !important;
+}
+
+/* ========================================
+   04. 消息排列
+   ======================================== */
+.chat-msg-wrapper {
+  align-items: flex-end !important; gap: 5px !important; margin: 0 !important; padding: 0 !important;
+}
+.chat-msg-wrapper[data-role="user"] { justify-content: flex-end !important; }
+.chat-msg-wrapper[data-role="assistant"] { justify-content: flex-start !important; }
+/* 头像显示开关 */
+.chat-msg-wrapper .chat-msg-avatar { display: var(--ft-avatar-display) !important; }
+/* 内容宽度 */
+.chat-msg-content-wrap {
+  width: fit-content !important; min-width: 0 !important; max-width: 88% !important; gap: 0 !important;
+}
+.chat-msg-content-wrap[data-html="true"] { width: auto !important; max-width: 94% !important; }
+
+/* ========================================
+   05. Telegram 消息气泡
+   ======================================== */
+.chat-bubble-role-user:not(.chat-bubble-media),
+.chat-bubble-role-assistant:not(.chat-bubble-media) {
+  position: relative !important; width: fit-content !important; max-width: 100% !important; padding: 5px 10px !important;
+  box-sizing: border-box !important; border: none !important; border-radius: var(--ft-radius) !important;
+  box-shadow: none !important;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif !important;
+  font-size: 15px !important; font-weight: 400 !important; line-height: 1.4 !important;
+}
+.chat-bubble-role-user:not(.chat-bubble-media) { background: var(--ft-user) !important; color: var(--ft-text) !important; }
+.chat-bubble-role-assistant:not(.chat-bubble-media) { background: var(--ft-assistant) !important; color: var(--ft-text) !important; }
+/* 普通正文 */
+.chat-bubble-role-user .chat-markdown, .chat-bubble-role-assistant .chat-markdown {
+  font-size: 15px !important; font-weight: 400 !important; line-height: 1.4 !important; letter-spacing: 0 !important; color: inherit !important;
+}
+/* 正文段落 */
+.chat-markdown-paragraph, .chat-markdown p { line-height: 1.4 !important; }
+.chat-markdown-paragraph + .chat-markdown-paragraph, .chat-markdown p + p { margin-top: 7px !important; }
+
+/* ========================================
+   06. 消息尾巴
+   ======================================== */
+.chat-msg-content-wrap > .chat-bubble-role-user:not(.chat-bubble-media),
+.chat-msg-content-wrap > .chat-bubble-role-assistant:not(.chat-bubble-media) { overflow: visible !important; }
+/* 左侧尾巴 */
+.chat-msg-content-wrap > .chat-bubble-role-assistant:not(.chat-bubble-media)::after {
+  content: "" !important; position: absolute !important; left: -5px !important; bottom: 0 !important;
+  width: 12px !important; height: 12px !important; background: var(--ft-assistant) !important;
+  clip-path: path("M12 0 C11 6 7 10 0 12 Q8 12 12 8 Z") !important; pointer-events: none !important;
+}
+/* 右侧尾巴 */
+.chat-msg-content-wrap > .chat-bubble-role-user:not(.chat-bubble-media)::after {
+  content: "" !important; position: absolute !important; right: -5px !important; bottom: 0 !important;
+  width: 12px !important; height: 12px !important; background: var(--ft-user) !important;
+  clip-path: path("M12 0 C11 6 7 10 0 12 Q8 12 12 8 Z") !important;
+  transform: scaleX(-1) !important; pointer-events: none !important;
+}
+/* 连续消息：只保留组末尾的小尾巴 */
+.chat-scroll-anchored > div:has(+ div > .chat-msg-wrapper[data-consecutive]) .chat-bubble-role-user::after,
+.chat-scroll-anchored > div:has(+ div > .chat-msg-wrapper[data-consecutive]) .chat-bubble-role-assistant::after { display: none !important; }
+
+/* ========================================
+   07. 引用消息
+   ======================================== */
+.chat-quote-message { min-width: 0 !important; max-width: 100% !important; }
+.chat-quote-preview {
+  display: block !important; contain: inline-size !important; width: 100% !important; min-width: 0 !important;
+  box-sizing: border-box !important; padding: 4px 8px !important; margin: 0 0 4px !important;
+  border: none !important; border-left: 3px solid var(--ft-quote-line) !important; border-radius: 5px !important;
+  background: var(--ft-quote) !important; color: #887391 !important;
+  font-size: 12px !important; line-height: 17px !important; white-space: nowrap !important;
+  overflow: hidden !important; text-overflow: ellipsis !important;
+}
+.chat-bubble-role-user:has(.chat-quote-preview), .chat-bubble-role-assistant:has(.chat-quote-preview) {
+  min-width: 135px !important; padding: 5px !important;
+}
+.chat-quote-message .chat-markdown { padding: 1px 4px !important; }
+
+/* ========================================
+   08. 日期与系统提示
+   ======================================== */
+.chat-sys-msg {
+  width: fit-content !important; max-width: 90% !important; padding: 3px 9px !important;
+  border-radius: 20px !important; background: rgba(130,125,155,.30) !important; color: #ffffff !important;
+  font-size: 11px !important; line-height: 1.3 !important;
+}
+
+/* ========================================
+   09. 图片、表情包及媒体消息
+   ======================================== */
+.chat-bubble-media {
+  background: transparent !important; padding: 0 !important; border: none !important;
+  box-shadow: none !important; overflow: visible !important;
+}
+.chat-sticker { padding: 0 !important; background: transparent !important; box-shadow: none !important; }
+.chat-sticker-image img { max-width: 120px !important; object-fit: contain !important; }
+.chat-sticker-emoji { font-size: 86px !important; line-height: 1.1 !important; }
+.chat-bubble-media::after { display: none !important; }
+
+/* ========================================
+   10. Telegram 悬浮底栏
+   ======================================== */
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) {
+  display: grid !important; grid-template-columns: auto 40px minmax(0,1fr) 40px !important;
+  grid-template-rows: auto auto !important; align-items: end !important; column-gap: 6px !important; row-gap: 5px !important;
+  padding: 6px 12px max(14px, env(safe-area-inset-bottom, 0px)) !important;
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  box-sizing: border-box !important; z-index: 20 !important;
+}
+/* 让原生功能按钮参与外层 Grid 布局 */
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions { display: contents !important; }
+
+/* ========================================
+   11. 输入框胶囊
+   ======================================== */
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-textarea {
+  grid-column: 3 !important; grid-row: 2 !important; width: 100% !important; min-width: 0 !important; min-height: 40px !important;
+  max-height: 120px !important; margin: 0 !important; padding: 9px 35px 9px 12px !important;
+  box-sizing: border-box !important; border: 1px solid var(--ft-border) !important; border-radius: 23px !important;
+  background: var(--ft-glass) !important; backdrop-filter: blur(22px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(150%) !important; box-shadow: var(--ft-shadow) !important;
+  color: var(--ft-text) !important; font-size: 15px !important; line-height: 20px !important; outline: none !important;
+}
+.chat-input-textarea::placeholder { color: var(--ft-secondary) !important; }
+
+/* ========================================
+   12. 底栏功能按钮
+   ======================================== */
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button {
+  position: relative !important; width: 40px !important; height: 40px !important; min-width: 0 !important;
+  padding: 0 !important; margin: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important;
+  box-sizing: border-box !important; background: var(--ft-glass) !important; border: 1px solid var(--ft-border) !important;
+  border-radius: 50% !important; backdrop-filter: blur(22px) !important; -webkit-backdrop-filter: blur(22px) !important;
+  box-shadow: var(--ft-shadow) !important; color: #171719 !important; align-self: end !important;
+}
+/* 线下模式与普通 Emoji 按钮 */
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button:nth-child(1),
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button:nth-child(2) {
+  display: var(--ft-extra-actions) !important; grid-row: 3 !important;
+}
+
+/* ========================================
+   13. 回形针附件按钮
+   对应原生加号功能
+   ======================================== */
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button:nth-child(4) {
+  grid-column: 2 !important; grid-row: 2 !important;
+}
+.chat-input-actions > button:nth-child(4) > svg { opacity: 0 !important; }
+.chat-input-actions > button:nth-child(4)::after {
+  content: "" !important; position: absolute !important; inset: 0 !important; margin: auto !important;
+  width: 25px !important; height: 25px !important; background: var(--ft-paperclip) center / contain no-repeat !important;
+  pointer-events: none !important;
+}
+
+/* ========================================
+   14. 输入框内部卷角表情按钮
+   保留原生表情包面板功能
+   ======================================== */
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button:nth-child(3) {
+  grid-column: 3 !important; grid-row: 2 !important; justify-self: end !important; align-self: end !important;
+  width: 34px !important; height: 40px !important; background: transparent !important; border: none !important;
+  box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; z-index: 2 !important;
+}
+.chat-input-actions > button:nth-child(3) > svg { opacity: 0 !important; }
+.chat-input-actions > button:nth-child(3)::after {
+  content: "" !important; position: absolute !important; inset: 0 !important; margin: auto !important;
+  width: 23px !important; height: 23px !important; background: var(--ft-sticker) center / contain no-repeat !important;
+  pointer-events: none !important;
+}
+
+/* ========================================
+   15. 独立圆形发送按钮
+   保留发送及停止生成的原生功能
+   ======================================== */
+.chat-input-actions > button[aria-label="发送"], .chat-input-actions > button[aria-label="停止本轮生成"] {
+  grid-column: 4 !important; grid-row: 2 !important;
+}
+.chat-input-actions > button[aria-label="发送"] svg { width: 22px !important; height: 22px !important; stroke-width: 1.8 !important; }
+.chat-input-actions > button[aria-label="发送"]:disabled { color: #929099 !important; }
+
+/* ========================================
+   16. 主动触发 AI 回复按钮
+   ======================================== */
+.chat-input-bar[data-ui="input"]:has(.chat-offline-toggle):not(:has(.chat-offline-active)) .chat-input-actions > button:nth-child(6) {
+  grid-column: 1 !important; grid-row: 2 !important; width: auto !important; height: 40px !important;
+  padding: 0 11px !important; gap: 4px !important; border-radius: 23px !important;
+  border: 2px solid #ffffffcc !important; background: #9871c6 !important; color: #ffffff !important;
+}
+.chat-input-actions > button:nth-child(6) svg { width: 16px !important; height: 16px !important; }
+.chat-input-actions > button:nth-child(6)::after {
+  content: "回复" !important; font-size: 13px !important; font-weight: 500 !important; color: #ffffff !important;
+}
+
+/* ========================================
+   17. 底栏引用及功能面板
+   ======================================== */
+.chat-input-bar .chat-quote-bar {
+  grid-column: 1 / -1 !important; grid-row: 1 !important; border: none !important;
+  border-left: 3px solid var(--ft-quote-line) !important; border-radius: 12px !important; background: var(--ft-glass) !important;
+  backdrop-filter: blur(20px) !important; -webkit-backdrop-filter: blur(20px) !important; padding: 8px 12px !important;
+}
+.chat-input-bar .chat-theater-mode-strip { grid-column: 1 / -1 !important; }
+.chat-input-bar .chat-plus-menu, .chat-input-bar .chat-emoji-panel-wrap {
+  grid-column: 1 / -1 !important; grid-row: 4 !important; border-radius: 18px !important;
+}
+/* ========================================
+   Float · Telegram Lavender V1 END
+   ======================================== */
