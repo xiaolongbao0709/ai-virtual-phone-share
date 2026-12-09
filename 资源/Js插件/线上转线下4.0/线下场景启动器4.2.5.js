@@ -9,6 +9,7 @@ export default {
     permissions: ["chat.read", "ui"],
     settings: [
       { key: "pauseInvitations", label: "关闭邀约", type: "boolean", default: false },
+      { key: "roleInvitesOnly", label: "只保留char邀请", type: "boolean", default: false },
       { key: "person", label: "情境·人称（旁白里怎么称呼你）", type: "select", default: "third",
         options: [
           { value: "first", label: "第一人称（我）" },
@@ -16,26 +17,25 @@ export default {
           { value: "third", label: "第三人称" }
         ] },
       { key: "customStyle", label: "情境·内容自定义prompt", type: "text", default: "" },
-      { key: "sceneNoSubj", label: "情境·无主语模式", type: "boolean", default: false },
+      { key: "sceneNoSubj", label: "情境·无主语", type: "boolean", default: false },
       { key: "replyPerson", label: "你的回应·人称", type: "select", default: "third",
         options: [
           { value: "first", label: "第一人称（我）" },
           { value: "second", label: "第二人称（你）" },
           { value: "third", label: "第三人称" }
         ] },
-      { key: "replyNoSubj", label: "你的回应·无主语模式", type: "boolean", default: false },
-      { key: "replyWrapBefore", label: "你的回应·包裹·前", type: "text", default: "" },
-      { key: "replyWrapAfter", label: "你的回应·包裹·后", type: "text", default: "" },
+      { key: "replyNoSubj", label: "你的回应·无主语", type: "boolean", default: false },
       { key: "maxChars", label: "单个回应分支最多字数", type: "number", default: 60 },
-      { key: "capsuleTurns", label: "邀约保留轮数（AI 回复几轮后移除）", type: "number", default: 2 },
-      { key: "fxEnabled", label: "播放全屏粒子动画（相会 / 被拒）", type: "boolean", default: true },
-      { key: "armGlow", label: "线下图标·发光强度（0~100，越小越淡）", type: "number", default: 32 },
-      { key: "roleInvitesOnly", label: "只保留角色邀约", type: "boolean", default: false },
       { key: "sceneNarration", label: "情境·独立旁白（关闭后随用户消息显示）", type: "boolean", default: true },
       { key: "sceneWrapBefore", label: "情境·包裹·前", type: "text", default: "",
         description: "默认前缀：[旁白]。开启独立旁白时，识别当前填入前后内容、并应用插件css美化；两项都空时使用默认标签，只填一项时不应用，依旧采用默认标签" },
       { key: "sceneWrapAfter", label: "情境·包裹·后", type: "text", default: "",
         description: "默认后缀：[/旁白]。关闭独立旁白时，不补默认标签，只加填写的包裹内容，由用户自定义正则处理。" },
+      { key: "replyWrapBefore", label: "你的回应·包裹·前", type: "text", default: "" },
+      { key: "replyWrapAfter", label: "你的回应·包裹·后", type: "text", default: "" },
+      { key: "capsuleTurns", label: "邀约保留轮数（AI 回复几轮后移除）", type: "number", default: 2 },
+      { key: "fxEnabled", label: "播放全屏粒子动画（相会 / 被拒）", type: "boolean", default: true },
+      { key: "armGlow", label: "线下图标·发光强度（0~100，越小越淡）", type: "number", default: 32 },
       { key: "keepMarker", label: "【调试】保留气泡里的标记原文", type: "boolean", default: false }
     ]
   },
@@ -1519,7 +1519,7 @@ ${sceneOrnamentVars}
       var ed = mk("textarea", "box-sizing:border-box;width:100%;height:220px;font-family:ui-monospace,Consolas,Monaco,monospace;font-size:11.5px;line-height:1.55;padding:14px;border-radius:18px;border:1px solid " + C_LINE + ";background:" + C_CARD + ";color:" + C_TEXT + ";resize:vertical;outline:none;");
       ed.value = loadCSS();
 
-      var pt = mk("div", HEAD_CSS, "👀 实时预览");
+      var pt = mk("div", HEAD_CSS, "实时预览 · 非应用");
       // 用独立文档保留主题中的 :root 等选择器，同时隔离未应用的 CSS。
       var ph = mk("iframe", "display:block;width:100%;height:360px;border:0;");
       ph.title = "邀请函 CSS 实时预览";
@@ -1838,7 +1838,7 @@ ${sceneOrnamentVars}
         sceneBar.appendChild(button);
         return button;
       }
-      [["✨", "简洁", defaultSceneCSS], ["🌙", "日月垂髫", moonSprigSceneCSS]].forEach(function (preset) {
+      [["✨", "简洁", defaultSceneCSS], ["🌙", "日月", moonSprigSceneCSS]].forEach(function (preset) {
         var button = addSceneControl(preset[0], preset[1], BTN_BASE);
         button.addEventListener("click", function () {
           sceneEd.value = preset[2];
@@ -1850,7 +1850,7 @@ ${sceneOrnamentVars}
       var sceneApply = addSceneControl("✅", "应用", BTN_MAIN);
       sceneSave.addEventListener("click", function () { saveArc(true, sceneEd.value); });
       scenePanel.appendChild(sceneBar);
-      scenePanel.appendChild(mk("div", HEAD_CSS, "情境实时预览"));
+      scenePanel.appendChild(mk("div", HEAD_CSS, "实时预览 · 非应用"));
       var scenePreview = mk("div", "padding:8px;border:1px solid " + C_LINE + ";border-radius:12px;");
       var sceneShadow = scenePreview.attachShadow ? scenePreview.attachShadow({ mode: "open" }) : null;
       var scenePreviewStyle = mk("style");
@@ -1866,7 +1866,7 @@ ${sceneOrnamentVars}
         ctx.ui.toast("情境 CSS 已应用");
       });
       previewSceneCSS();
-      addSettingsFold(" 情境CSS · 线下旁白", [scenePanel]);
+      addSettingsFold("🫧 线下旁白", [scenePanel]);
       addSettingsFold("📁 CSS存档", [arcNav, al]);
       addSettingsFold("🎨 线下图标颜色 · 拖动即改", [acWrap]);
       el.appendChild(wrap);
