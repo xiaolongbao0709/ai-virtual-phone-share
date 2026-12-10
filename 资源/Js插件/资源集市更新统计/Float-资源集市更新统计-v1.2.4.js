@@ -78,7 +78,7 @@ function readUnread(key){
   return result;
 }
 function saveUnread(key,state){
-  try{localStorage.setItem(UNREAD_PREFIX+key,JSON.stringify(state));}catch{}
+  try{localStorage.setItem(UNREAD_PREFIX+key,JSON.stringify(state));return true;}catch{return false;}
 }
 const revision=value=>JSON.stringify(value);
 function trackUnread(state,prior,current){
@@ -104,7 +104,7 @@ function localDay(ts){
   return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 }
 function buildCatalog(raw,current,state){
-  const byName=new Map(),updated=[];
+  const byName=new Map(),byPath=new Map(),unread=[];
   for(const item of raw.entries){
     const path=item.path.trim().replace(/^\/+|\/+$/g,"");
     if(!Object.hasOwn(current.rows,path))continue;
@@ -112,13 +112,55 @@ function buildCatalog(raw,current,state){
     const rev=revision([date,digest]);
     const kind=state.pending[path]?.[0]===rev?state.pending[path][1]:"";
     const entry={path,folder:item.folder,kind,date,rev,thumb:str(item.images?.[0]),fileCount:Array.isArray(item.files)?item.files.length:0};
+    byPath.set(path,entry);
     const key=plain(item.name);
     if(!byName.has(key))byName.set(key,[]);
     byName.get(key).push(entry);
-    if(kind==="updated")updated.push(entry);
+    if(kind)unread.push(entry);
   }
-  updated.sort((a,b)=>b.date-a.date||a.path.localeCompare(b.path));
-  return {byName,updated};
+  unread.sort((a,b)=>Number(b.kind==="updated")-Number(a.kind==="updated")||b.date-a.date||a.path.localeCompare(b.path));
+  return {byName,byPath,unread};
+}
+// Native Float uses the resource path as the React key on the row button.
+function nativeRowPath(row){
+  const expando=Object.keys(row).find(key=>key.startsWith("__reactFiber$"));
+  const fiber=expando&&row[expando];
+  if(fiber?.type!=="button"||fiber.stateNode!==row||typeof fiber.key!=="string")return "";
+  return fiber.key.trim().replace(/^\/+|\/+$/g,"");
+}
+// Count only the revision Float actually committed to its resource hub.
+const nativeSnapshots=new WeakMap();
+function nativeMarketSnapshot(root){
+  const expando=Object.keys(root).find(key=>key.startsWith("__reactFiber$"));
+  const raw=expando&&root[expando];
+  if(!raw||raw.stateNode!==root)return null;
+  const committed=fiber=>{
+    if(!fiber)return false;
+    let top=fiber;
+    for(let i=0;top.return&&i<100;i++)top=top.return;
+    return top.tag===3&&top.stateNode?.current===top;
+  };
+  const current=committed(raw)?raw:committed(raw.alternate)?raw.alternate:null;
+  if(!current)return null;
+  let owner=current.return;
+  for(let depth=0;owner&&depth<8;depth++,owner=owner.return){
+    if(typeof owner.type!=="function")continue;
+    for(let hook=owner.memoizedState,n=0;hook&&n<32;hook=hook.next,n++){
+      const index=hook.memoizedState;
+      if(index?.schema!=="ai_phone_share_index"||!Array.isArray(index.entries)||!Array.isArray(index.folders))continue;
+      if(!nativeSnapshots.has(index)){
+        const rows=takeSnapshot(index.schemaVersion===0?{...index,schemaVersion:1}:index);
+        nativeSnapshots.set(index,rows);
+      }
+      return nativeSnapshots.get(index);
+    }
+  }
+  return null;
+}
+function inNativeMarket(entry,native){
+  if(!native)return true;
+  const found=native.rows[entry.path];
+  return Boolean(found&&revision(found)===entry.rev);
 }
 function entryFor(row,folder,search,catalog){
   const title=plain(row.querySelector(".rh-entry-title")?.textContent);
@@ -126,10 +168,14 @@ function entryFor(row,folder,search,catalog){
   const pieces=meta.split(" · ").map(v=>v.trim());
   const count=pieces.find(v=>/^\d+ 个文件$/.test(v));
   const day=pieces.find(v=>/^\d{4}-\d{2}-\d{2}$/.test(v));
-  const base=(catalog.byName.get(title)||[]).filter(e=>
-    (search?pieces[0]===e.folder:!folder||e.folder===folder)&&
-    (!day||localDay(e.date)===day)&&(!count||Number.parseInt(count)===e.fileCount)
-  );
+  const matches=e=>(search?pieces[0]===e.folder:!folder||e.folder===folder)&&
+    (!day||localDay(e.date)===day)&&(!count||Number.parseInt(count)===e.fileCount);
+  const path=nativeRowPath(row);
+  if(path){
+    const exact=catalog.byPath.get(path);
+    return exact&&matches(exact)?exact:null;
+  }
+  const base=(catalog.byName.get(title)||[]).filter(matches);
   if(base.length===1)return base[0];
   const img=row.querySelector("img.rh-entry-thumb")?.getAttribute("src");
   if(img&&base.length>1){
@@ -160,12 +206,73 @@ function marketIsVisible(root,body){
 }
 
 export default {
-  manifest:{id:"float-resource-hub-visit-updates",name:"资源集市 · 更新统计",apiVersion:1,version:"1.2.0",permissions:["ui","network","storage"],description:"统计上次打开资源集市后新上架和已更新的资源数。仅比较 Float 已加载的公开目录，不额外发请求。"},
+  manifest:{id:"float-resource-hub-visit-updates",name:"资源集市 · 更新统计",apiVersion:1,version:"1.2.4",permissions:["ui","network","storage"],description:"统计上次打开资源集市后新上架和已更新的资源数。仅比较 Float 已加载的公开目录，不额外发请求。"},
   setup(){
     const priorFetch=window.fetch;
     if(typeof priorFetch!=="function")return;
     const states=new Map(), heads=new Map();
     let frame=0,live=true;
+    let panelCount=0;
+    function expandTools(view,open){
+      const tools=view.tools;
+      if(!tools)return;
+      tools.panel.hidden=!open;
+      tools.toggle.setAttribute("aria-expanded",open?"true":"false");
+      tools.toggle.setAttribute("aria-label",open?"收起集市工具":"展开集市工具");
+      tools.toggle.title=open?"收起集市工具":"集市工具";
+    }
+    function paintTools(view,body,kind,jumpAction,canClear,show=true){
+      const anchor=view.root.querySelector(".rh-window");
+      if(!anchor||!body||!show){view.tools?.wrap.remove();view.tools=null;return;}
+      if(!view.tools?.wrap.isConnected||view.tools.wrap.parentElement!==anchor){
+        view.tools?.wrap.remove();
+        const wrap=document.createElement("div");
+        wrap.className="float-market-tools";
+        const panel=document.createElement("div");
+        panel.className="float-market-tool-panel";
+        panel.id="float-market-tool-panel-"+(++panelCount);
+        panel.setAttribute("role","group");
+        panel.setAttribute("aria-label","集市工具");
+        const heading=document.createElement("div");
+        heading.className="float-market-tools-heading";heading.textContent="集市工具";
+        panel.append(heading);
+        const action=(cls,glyph,text)=>{
+          const button=document.createElement("button");
+          button.type="button";button.className="float-market-tool-action "+cls;
+          const icon=document.createElement("span");
+          icon.className="float-market-tool-icon";icon.textContent=glyph;icon.setAttribute("aria-hidden","true");
+          const label=document.createElement("span");
+          label.textContent=text;
+          button.append(icon,label);panel.append(button);
+          return {button,label};
+        };
+        const locate=action("float-market-locate","⌖","定位新增／更新");
+        const clear=action("float-market-clear","✓","清空标记");
+        const toggle=document.createElement("button");
+        toggle.type="button";toggle.className="float-market-orb";
+        toggle.setAttribute("aria-controls",panel.id);
+        const emblem=document.createElement("span");
+        emblem.textContent="✦";emblem.setAttribute("aria-hidden","true");
+        toggle.append(emblem);
+        wrap.append(panel,toggle);anchor.append(wrap);
+        view.tools={wrap,panel,locate,clear,toggle};
+        expandTools(view,false);
+        toggle.onclick=()=>expandTools(view,panel.hidden);
+        wrap.addEventListener("keydown",event=>{
+          if(event.key==="Escape"&&!panel.hidden){
+            event.stopPropagation();expandTools(view,false);toggle.focus();
+          }
+        });
+      }
+      const {locate,clear,toggle}=view.tools;
+      const finish=()=>{expandTools(view,false);toggle.focus();};
+      const label=kind==="new"?"定位新增":kind==="updated"?"定位更新":"定位新增／更新";
+      if(locate.label.textContent!==label)locate.label.textContent=label;
+      if(locate.button.disabled!==!jumpAction)locate.button.disabled=!jumpAction;
+      if(clear.button.disabled!==!canClear)clear.button.disabled=!canClear;
+      locate.button.onclick=()=>{if(jumpAction){finish();jumpAction();}};
+      clear.button.onclick=()=>{if(canClear){finish();clearAllMarks(view);}};
+    }
     function clearMarks(view){
       for(const chip of view.chips||[])chip.remove();
       view.chips?.clear();
@@ -174,7 +281,8 @@ export default {
       if(view.markTimer)clearTimeout(view.markTimer);
       if(view.jumpTimer)clearTimeout(view.jumpTimer);
       if(view.bannerTimer)clearTimeout(view.bannerTimer);
-      view.jump?.remove();
+      view.tools?.wrap.remove();
+      view.tools=null;
       view.banner?.remove();
     }
     function highlight(view,body,row){
@@ -222,6 +330,36 @@ export default {
       entry.kind="";
       return true;
     }
+    function clearAllMarks(view){
+      if(!view.key||!view.unread||!view.catalog)return;
+      const entries=view.catalog.unread.filter(entry=>entry.kind&&view.unread.pending[entry.path]?.[0]===entry.rev);
+      if(!entries.length)return;
+      const state=readUnread(view.key);
+      for(const entry of entries){
+        // Do not clear a newer revision recorded by another tab.
+        const saved=state.pending[entry.path];
+        if(saved&&saved[0]!==entry.rev)continue;
+        state.seen[entry.path]=entry.rev;
+        delete state.pending[entry.path];
+      }
+      if(!saveUnread(view.key,state)){
+        makeBanner(view,"没能保存清除结果，标记未改。");
+        return;
+      }
+      for(const entry of entries){
+        view.unread.seen[entry.path]=entry.rev;
+        delete view.unread.pending[entry.path];
+        entry.kind="";
+      }
+      view.pending=null;
+      view.opened=null;
+      if(view.jumpTimer)clearTimeout(view.jumpTimer);
+      if(view.markTimer)clearTimeout(view.markTimer);
+      view.marked?.removeAttribute("data-float-market-located");
+      view.marked=null;
+      makeBanner(view,"已清除 "+entries.length+" 条标记");
+      paint(view);
+    }
     function jumpTo(view,body,hit){
       highlight(view,body,hit.row);
       markRead(view,hit.entry);
@@ -231,7 +369,18 @@ export default {
     style.textContent=[
       ".rh-root .rh-window,.rh-root .rh-entry,.rh-root .rh-folder{position:relative;}",
       ".rh-root .float-market-transient{position:absolute;z-index:8;top:35px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;box-sizing:border-box;padding:6px 9px;background:#252525;color:#fff;border-radius:4px;font-size:12px;pointer-events:none;}",
-      ".rh-root .rh-search-row .float-market-jump{margin-left:auto;min-width:28px;min-height:26px;padding:0 6px;flex:none;font-size:15px;line-height:1;}",
+      ".rh-root .rh-window > .float-market-tools{position:absolute;left:12px;bottom:calc(22px + 10px * var(--app-text-scale,1));z-index:4;display:flex;flex-direction:column;align-items:flex-start;gap:8px;color:#1f3349;}",
+      ".rh-root .float-market-orb{position:relative;width:42px;height:42px;padding:0;border:1px solid #fcf3dfbd;border-radius:50%;background:linear-gradient(145deg,#416482,#24374f 70%);color:#ffe4ac;font-size:22px;line-height:1;box-shadow:0 4px 12px #0b304557;cursor:pointer;}",
+      ".rh-root .float-market-orb::after{content:'';position:absolute;right:9px;bottom:8px;width:4px;height:4px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(225deg);}",
+      ".rh-root .float-market-orb[aria-expanded='true']::after{transform:rotate(45deg);}",
+      ".rh-root .float-market-tool-panel{box-sizing:border-box;min-width:146px;padding:5px;border:1px solid #c2cbd2;border-radius:13px;background:#fcfaf4;box-shadow:0 5px 16px #182d4940;}",
+      ".rh-root .float-market-tool-panel[hidden]{display:none;}",
+      ".rh-root .float-market-tools-heading{padding:6px 9px 4px;color:#4d6378;font-weight:600;font-size:11px;}",
+      ".rh-root .float-market-tool-action{box-sizing:border-box;min-height:36px;width:100%;display:flex;align-items:center;gap:8px;padding:3px 9px;border:0;border-radius:7px;background:transparent;color:#243c57;text-align:left;white-space:nowrap;font-size:12px;cursor:pointer;}",
+      ".rh-root .float-market-tool-action:active:not(:disabled){background:#e1e9f0;}",
+      ".rh-root .float-market-tool-action:disabled{color:#81909a;cursor:default;}",
+      ".rh-root .float-market-tool-icon{display:inline-block;width:15px;text-align:center;font-size:15px;}",
+      ".rh-root .float-market-tools button:focus-visible{outline:2px solid #557893;outline-offset:1px;}",
       ".rh-root .float-market-change-chip,.rh-root .float-market-folder-badges{position:absolute;top:3px;z-index:1;display:flex;gap:3px;pointer-events:none;}",
       ".rh-root .float-market-change-chip{left:3px;}.rh-root .float-market-folder-badges{right:3px;}",
       ".rh-root .float-market-count,.rh-root .float-market-change-chip{border-radius:3px;padding:1px 4px;color:#fff;font-size:10px;font-weight:700;line-height:1.3;}",
@@ -247,22 +396,13 @@ export default {
           view.opened=null;
         }
         view.visibleRows=new Map();
-        view.jump?.remove();
+        paintTools(view,body,null,null,false,false);
         if(view.banner)view.banner.remove();
         return;
       }
       if(view.opened&&Date.now()-view.opened.at>=1200)view.opened=null;
-      const searchRow=view.root.querySelector(".rh-search-row");
-      if(searchRow&&(!view.jump?.isConnected||view.jump.parentElement!==searchRow)){
-        view.jump?.remove();
-        const jump=document.createElement("button");
-        jump.type="button";jump.className="rh-btn float-market-jump";
-        jump.textContent="⌖";
-        jump.title="定位更新";
-        jump.setAttribute("aria-label","定位更新");
-        searchRow.append(jump);view.jump=jump;
-      }
       const catalog=view.catalog;
+      const native=catalog?nativeMarketSnapshot(view.root):null;
       const folders=[...body.querySelectorAll(".rh-folder")];
       const folderName=str(view.root.querySelector(".rh-address")?.textContent).trim().split(String.fromCharCode(92)).at(-1);
       const search=!!view.root.querySelector(".rh-search-input")?.value?.trim();
@@ -270,7 +410,7 @@ export default {
       for(const row of body.querySelectorAll(ROW)){
         const entry=catalog?entryFor(row,folderName,search,catalog):null;
         let badge=row.querySelector(BADGE);
-        if(!entry?.kind){badge?.remove();continue;}
+        if(!entry?.kind||!inNativeMarket(entry,native)){badge?.remove();continue;}
         visible.set(row,{entry,row});
         if(!badge){
           badge=document.createElement("span");badge.className=BADGE.slice(1);
@@ -290,7 +430,7 @@ export default {
       const folderByName=new Map(folders.map(el=>[str(el.querySelector(".rh-folder-name")?.textContent).trim(),el]));
       const counts=new Map();
       if(catalog)for(const group of catalog.byName.values())for(const entry of group){
-        if(!entry.kind||!folderByName.has(entry.folder))continue;
+        if(!entry.kind||!folderByName.has(entry.folder)||!inNativeMarket(entry,native))continue;
         if(!counts.has(entry.folder))counts.set(entry.folder,{new:0,updated:0});
         counts.get(entry.folder)[entry.kind]++;
       }
@@ -326,26 +466,30 @@ export default {
         if(hit){
           view.pending=null;
           if(view.jumpTimer)clearTimeout(view.jumpTimer);
-          if(hit.entry.kind==="updated")jumpTo(view,body,hit);
+          if(hit.entry.kind)jumpTo(view,body,hit);
         }
       }
-      const inList=[...visible.values()].filter(({entry})=>entry.kind==="updated");
-      const homeTarget=!search&&catalog?.updated.find(e=>e.kind==="updated"&&folderByName.has(e.folder));
-      if(!view.jump)return;
-      const disabled=!inList.length&&!homeTarget;
-      if(view.jump.disabled!==disabled)view.jump.disabled=disabled;
-      view.jump.onclick=()=>{
-        if(inList.length&&inList[0].entry.kind==="updated")jumpTo(view,body,inList[0]);
-        else if(homeTarget?.kind==="updated"){
+      const inList=[...visible.values()].filter(({entry})=>entry.kind);
+      const listTarget=inList.find(({entry})=>entry.kind==="updated")||inList[0];
+      const homeTarget=!search&&catalog?.unread.find(e=>e.kind&&folderByName.has(e.folder)&&inNativeMarket(e,native));
+      const kind=listTarget?.entry.kind||homeTarget?.kind;
+      const jumpAction=kind?()=>{
+        if(listTarget?.entry.kind)jumpTo(view,body,listTarget);
+        else if(homeTarget?.kind){
           view.pending=homeTarget.path;
           if(view.jumpTimer)clearTimeout(view.jumpTimer);
           view.jumpTimer=setTimeout(()=>{view.pending=null;},2000);
           folderByName.get(homeTarget.folder)?.click();
           schedule();
         }
-      };
+      }:null;
+      paintTools(view,body,kind,jumpAction,Boolean(catalog?.unread.some(entry=>entry.kind)));
     }
     function noteClick(event){
+      const inside=event.target?.closest?.(".float-market-tools");
+      for(const view of states.values()){
+        if(view.tools&&!view.tools.panel.hidden&&inside!==view.tools.wrap)expandTools(view,false);
+      }
       const row=event.target?.closest?.(ROW);
       const root=row?.closest(ROOT),view=root&&states.get(root);
       const entry=view?.visibleRows?.get(row)?.entry;
@@ -435,7 +579,7 @@ export default {
     try{window.fetch=marketFetch;}catch{return;}
     if(window.fetch!==marketFetch)return;
     const observer=new MutationObserver(schedule);
-    observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","disabled","data-active"]});
+    observer.observe(document.body,{childList:true,subtree:true,attributes:true,characterData:true,attributeFilter:["class","disabled","data-active"]});
     sync();
     return ()=>{
       live=false;observer.disconnect();if(frame)cancelAnimationFrame(frame);
