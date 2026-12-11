@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T13:21:52.989Z",
+  "generatedAt": "2026-12-11T19:34:25.654Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -41,7 +41,7 @@
     },
     {
       "name": "应用",
-      "count": 174
+      "count": 175
     },
     {
       "name": "应用bug改善",
@@ -5224,6 +5224,25 @@
       "avatar": "资源/应用/一起看视频电影app/.avatar.png",
       "ownerHash": "add11b7ab5346403af2aa886fbeadb017f235f05f2d07e6b4f66312e746a0ca5",
       "updatedAt": "2026-11-04T16:29:42+09:00"
+    },
+    {
+      "folder": "应用",
+      "name": "一键导入日程工具",
+      "dirName": "一键导入日程工具",
+      "type": "dir",
+      "path": "资源/应用/一键导入日程工具",
+      "files": [
+        "资源/应用/一键导入日程工具/schedule.hub.import-1.0.1.zip"
+      ],
+      "images": [
+        "资源/应用/一键导入日程工具/IMG_2499.jpeg",
+        "资源/应用/一键导入日程工具/IMG_2500.jpeg"
+      ],
+      "description": "一、支持一键导入由自己编辑的日程\n二、可以读取 iCloud 的订阅日历进行导入\n三、可以选择或者多选角色\n四、支持选择未来+近一个月的内容\n五、支持选择日程进行文本复制\nTips：非常适合真实人物角色使用",
+      "author": "十七",
+      "avatar": "",
+      "ownerHash": "ea70f615d209dd757e35cdc877d14467b5143a1f09cb161feb422a75e0e0ca93",
+      "updatedAt": "2026-12-12T04:31:59+09:00"
     },
     {
       "folder": "应用",
