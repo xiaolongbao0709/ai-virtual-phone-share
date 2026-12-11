@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T05:11:19.678Z",
+  "generatedAt": "2026-12-11T07:02:28.822Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -17,7 +17,7 @@
     },
     {
       "name": "bug反馈专用，请先询问小坊，无法解决后再进行反馈，反馈最好有详细情境、附图，否则无法复现",
-      "count": 52
+      "count": 53
     },
     {
       "name": "世界书",
@@ -2240,6 +2240,20 @@
       "avatar": "",
       "ownerHash": "3eb0ba4bb787cd38ad6abcbb246b273a8f506ab310d7f7ec24d82e548f22929d",
       "updatedAt": "2026-09-03T01:12:18+08:00"
+    },
+    {
+      "folder": "bug反馈专用，请先询问小坊，无法解决后再进行反馈，反馈最好有详细情境、附图，否则无法复现",
+      "name": "会话列表",
+      "dirName": "会话列表",
+      "type": "dir",
+      "path": "资源/bug反馈专用，请先询问小坊，无法解决后再进行反馈，反馈最好有详细情境、附图，否则无法复现/会话列表",
+      "files": [],
+      "images": [],
+      "description": "自部署版本。会话列表只有小助手和群聊，不出现通讯录里的其他人，点击发起聊天和置顶聊天都不出现。",
+      "author": "",
+      "avatar": "",
+      "ownerHash": "77c6a679bfb88dfc39ae2f3fcc4ea15eeae2b52ecc9ef3a4bb4626ecf38a5b81",
+      "updatedAt": "2026-12-11T15:59:46+09:00"
     },
     {
       "folder": "bug反馈专用，请先询问小坊，无法解决后再进行反馈，反馈最好有详细情境、附图，否则无法复现",
