@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T05:28:02.279Z",
+  "generatedAt": "2026-12-12T10:10:43.856Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -9,7 +9,7 @@
     },
     {
       "name": "Js插件",
-      "count": 103
+      "count": 102
     },
     {
       "name": "MCP",
@@ -387,24 +387,6 @@
       "avatar": "",
       "ownerHash": "72adb7d77211b0354bc8d30ad6f28de6e6ba7e1047ed9ec1c80c1ab683f98f11",
       "updatedAt": "2026-08-28T11:03:06+08:00"
-    },
-    {
-      "folder": "Js插件",
-      "name": "仿微信时间戳",
-      "dirName": "仿微信时间戳",
-      "type": "dir",
-      "path": "资源/Js插件/仿微信时间戳",
-      "files": [
-        "资源/Js插件/仿微信时间戳/微信时间戳.js"
-      ],
-      "images": [
-        "资源/Js插件/仿微信时间戳/1000027826.jpg"
-      ],
-      "description": "仅仅只是时间\n不覆盖转账等\n不要二传",
-      "author": "竹叶草（重生版）",
-      "avatar": "资源/Js插件/仿微信时间戳/.avatar.png",
-      "ownerHash": "32009c05fc4c078f5c307c68c7b87e5feac26704ef82493fe7262a0965e41eec",
-      "updatedAt": "2026-12-12T11:28:53+09:00"
     },
     {
       "folder": "Js插件",
