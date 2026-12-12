@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T15:38:44.030Z",
+  "generatedAt": "2026-12-12T15:46:55.425Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -41,7 +41,7 @@
     },
     {
       "name": "应用",
-      "count": 175
+      "count": 176
     },
     {
       "name": "应用bug改善",
@@ -6663,6 +6663,26 @@
       "avatar": "资源/应用/浮岛集市（与浮岛证券联动）/.avatar.png",
       "ownerHash": "148919e01298680d19836d0f72942b6862faae0e6e8f695321d66c383d1bb04d",
       "updatedAt": "2026-10-19T23:40:46+09:00"
+    },
+    {
+      "folder": "应用",
+      "name": "清辞正则工坊",
+      "dirName": "清辞正则工坊",
+      "type": "dir",
+      "path": "资源/应用/清辞正则工坊",
+      "files": [
+        "资源/应用/清辞正则工坊/float.regex.studio-1.0.0.zip"
+      ],
+      "images": [
+        "资源/应用/清辞正则工坊/IMG_8301.png",
+        "资源/应用/清辞正则工坊/IMG_8302.png",
+        "资源/应用/清辞正则工坊/IMG_8303.png"
+      ],
+      "description": "因为受不了八股词汇和小坊做了一个正则工坊，功能如图～\n•可以整句替换，逗号部分替换，词语替换，也可以适配模糊适配（词语的两字之间存在其他字词也匹配到正则并替换，这个最好使用在最常见的油腻八股搭配中）\n\n•可以添加近义词词集，导入并生成正则\n•导入规则集，一键输出json\n•可进行测试\n\n\n有bug或者想要别的自己喜欢的功能可以自己改呀～",
+      "author": "TwTwen07",
+      "avatar": "",
+      "ownerHash": "80a855bc3beeb3d189c57a1b6eae519a12d82f4c4e9b412a0c4594c86a6c5791",
+      "updatedAt": "2026-12-13T00:43:20+09:00"
     },
     {
       "folder": "应用",
