@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T19:34:25.654Z",
+  "generatedAt": "2026-12-12T01:42:22.215Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -81,7 +81,7 @@
     },
     {
       "name": "线上美化",
-      "count": 71
+      "count": 72
     },
     {
       "name": "线上聊天状态栏",
@@ -9710,6 +9710,24 @@
       "avatar": "",
       "ownerHash": "529c0748ab1a3645d2419d5f7b58cab5631499c5921eb3eabf71c556b2c1fe21",
       "updatedAt": "2026-09-24T20:34:28+08:00"
+    },
+    {
+      "folder": "线上美化",
+      "name": "混乱仿tg版",
+      "dirName": "混乱仿tg版",
+      "type": "dir",
+      "path": "资源/线上美化/混乱仿tg版",
+      "files": [
+        "资源/线上美化/混乱仿tg版/聊天界面样式.css"
+      ],
+      "images": [
+        "资源/线上美化/混乱仿tg版/Screenshot_2026-12-12-09-34-07-986_com.xingin.xhs.jpg"
+      ],
+      "description": "九月就说要上线，老忘记哈哈哈哈\n那个dont find me签名可以自己在css里面改的\n中间牌子可以进线下",
+      "author": "Ray",
+      "avatar": "资源/线上美化/混乱仿tg版/.avatar.png",
+      "ownerHash": "60314ac9ea6dedb965defd5b714e0c29c3a63e72e6bf8a3963c5d314fd5e5b4f",
+      "updatedAt": "2026-12-12T10:39:07+09:00"
     },
     {
       "folder": "线上美化",
