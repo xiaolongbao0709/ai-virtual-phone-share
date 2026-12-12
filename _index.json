@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-12T02:32:18.363Z",
+  "generatedAt": "2026-12-12T04:07:51.465Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -9739,6 +9739,7 @@
         "资源/线上美化/混乱仿tg版/聊天界面样式.css"
       ],
       "images": [
+        "资源/线上美化/混乱仿tg版/IMG_20261212_120417.jpg",
         "资源/线上美化/混乱仿tg版/Screenshot_2026-12-12-09-34-07-986_com.xingin.xhs.jpg",
         "资源/线上美化/混乱仿tg版/Screenshot_2026-12-12-09-43-47-978_com.xingin.xhs.jpg"
       ],
@@ -9746,7 +9747,7 @@
       "author": "Ray",
       "avatar": "资源/线上美化/混乱仿tg版/.avatar.png",
       "ownerHash": "60314ac9ea6dedb965defd5b714e0c29c3a63e72e6bf8a3963c5d314fd5e5b4f",
-      "updatedAt": "2026-12-12T10:44:38+09:00"
+      "updatedAt": "2026-12-12T13:04:33+09:00"
     },
     {
       "folder": "线上美化",
