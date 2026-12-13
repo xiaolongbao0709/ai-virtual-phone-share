@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T09:31:00.132Z",
+  "generatedAt": "2026-12-13T09:34:01.892Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -9,7 +9,7 @@
     },
     {
       "name": "Js插件",
-      "count": 102
+      "count": 103
     },
     {
       "name": "MCP",
@@ -1472,6 +1472,22 @@
       "avatar": "",
       "ownerHash": "122da77ce3e09cb45fb3833d01053fa7d73663b1ed5d35d61b66d65a8b7cf4ea",
       "updatedAt": "2026-09-30T17:20:54+08:00"
+    },
+    {
+      "folder": "Js插件",
+      "name": "白描-头像全局替换",
+      "dirName": "白描-头像全局替换",
+      "type": "dir",
+      "path": "资源/Js插件/白描-头像全局替换",
+      "files": [
+        "资源/Js插件/白描-头像全局替换/白描-头像全局替换.js"
+      ],
+      "images": [],
+      "description": "适配方形头像和圆形头像",
+      "author": "检错编码",
+      "avatar": "",
+      "ownerHash": "e7d666b7c28794a982d6df204e9f2e82a59e2145dca59d4174079b6226e183a7",
+      "updatedAt": "2026-12-13T18:31:06+09:00"
     },
     {
       "folder": "Js插件",
