@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T12:39:39.326Z",
+  "generatedAt": "2026-12-13T12:57:51.141Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -9,7 +9,7 @@
     },
     {
       "name": "Js插件",
-      "count": 103
+      "count": 104
     },
     {
       "name": "MCP",
@@ -334,6 +334,22 @@
       "avatar": "",
       "ownerHash": "85337d8a564ece06aaa51a04649446f28daf7b2c3a6a6d9d47d00d90520945df",
       "updatedAt": "2026-11-29T18:24:22+09:00"
+    },
+    {
+      "folder": "Js插件",
+      "name": "user也要参考图",
+      "dirName": "user也要参考图",
+      "type": "dir",
+      "path": "资源/Js插件/user也要参考图",
+      "files": [
+        "资源/Js插件/user也要参考图/user也要参考图.plugin.js"
+      ],
+      "images": [],
+      "description": "user也要参考图\n给小手机聊天加一个「带我的脸」的生图入口。上传一次自己的参考图（想合影再加一张），写一句想要什么画面，点生成，出图直接落在面板第三格，点一下就存进相册，不发消息、不弹窗抢屏。\n \n顶栏小图标一点就开，参考图可以随时点 × 去掉，单人、双人都能出。\n\n\n使用前：在小手机「设置 → AI 生图」里配好 GPT 的接口，插件会自动读取；读不到再在插件设置里手动填。\n作者：mimimiaomiao",
+      "author": "mimimiaomiao",
+      "avatar": "",
+      "ownerHash": "799ce50b2c5e525d815f0eca02c54749a89e29cb21d1e61617a942a76b45229c",
+      "updatedAt": "2026-12-13T21:54:37+09:00"
     },
     {
       "folder": "Js插件",
