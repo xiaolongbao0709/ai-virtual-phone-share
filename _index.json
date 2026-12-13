@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T12:57:51.141Z",
+  "generatedAt": "2026-12-13T13:58:06.131Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -21,7 +21,7 @@
     },
     {
       "name": "世界书",
-      "count": 18
+      "count": 19
     },
     {
       "name": "全局主题",
@@ -3075,6 +3075,22 @@
       "avatar": "",
       "ownerHash": "3e60b754cca030b4929bd0c66a5eaf3637991c6ddd60f9b2ff66627eac27e2e6",
       "updatedAt": "2026-12-01T13:57:16+09:00"
+    },
+    {
+      "folder": "世界书",
+      "name": "草莓布丁",
+      "dirName": "草莓布丁",
+      "type": "dir",
+      "path": "资源/世界书/草莓布丁",
+      "files": [
+        "资源/世界书/草莓布丁/草莓布丁.json"
+      ],
+      "images": [],
+      "description": "让char学会撒娇卖萌",
+      "author": "水生草",
+      "avatar": "资源/世界书/草莓布丁/.avatar.png",
+      "ownerHash": "cc2f898c09ee47f422d3ac18dbf3425f78e624dbc0c0032dc008f4b068c0373d",
+      "updatedAt": "2026-12-13T22:55:18+09:00"
     },
     {
       "folder": "世界书",
