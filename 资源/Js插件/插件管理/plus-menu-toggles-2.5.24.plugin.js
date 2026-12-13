@@ -596,10 +596,12 @@ const CSS = `
 
 export default {
   manifest: {
+    // 本插件在「+」面板里画的图标（改图标前先看这一行，别去新建插件）
+    icons: ["插件管理"],
     id: "plus-menu-toggles",
     name: "插件管理",
     apiVersion: 1,
-    version: "2.5.22",
+    version: "2.5.24",
     author: "七个七七",
     description:
       "在聊天「+」面板加一个「管理」入口：普通模式一键启停已安装插件，详细模式进去调整每个插件自己的设置项，也可以直接导入 .js 插件或 .json 备份、把已安装插件导出成 .js 或勾选导出成 .json。",
@@ -621,8 +623,11 @@ export default {
     let bridge = null;
     let bridgeTried = false;
     let bridgeError = "";
+    // webpack 的 require 拿到一次就够；重复 push 假 chunk 会往宿主 chunk 表里累积条目
+    let cachedWebpackRequire = null;
 
     function getWebpackRequire() {
+      if (cachedWebpackRequire) return cachedWebpackRequire;
       const chunk = win.webpackChunk_N_E;
       if (!Array.isArray(chunk)) return null;
       let req = null;
@@ -631,7 +636,11 @@ export default {
       } catch (err) {
         return null;
       }
-      return typeof req === "function" && req.m ? req : null;
+      if (typeof req === "function" && req.m) {
+        cachedWebpackRequire = req;
+        return req;
+      }
+      return null;
     }
 
     // 生产包导出名会被混淆（如 {AA:()=>v,...}），按源码特征认三个函数
@@ -729,6 +738,9 @@ export default {
 
       let storage = null;
       let install = null;
+      // 记录锚点命中情况，宿主升级后能直接看出是哪儿变了
+      let sawStorageAnchor = false;
+      let sawLoaderAnchor = false;
       const ids = Object.keys(req.m);
 
       for (let i = 0; i < ids.length; i += 1) {
@@ -744,6 +756,7 @@ export default {
         if (!storage
           && source.indexOf("chat_plugins_v3") >= 0
           && source.indexOf("chat-plugins-changed") >= 0) {
+          sawStorageAnchor = true;
           const parsed = parseStorageModule(source);
           if (parsed) {
             let exports = null;
@@ -768,6 +781,7 @@ export default {
         if (!install
           && source.indexOf("插件源码为空") >= 0
           && source.indexOf("expectedId") >= 0) {
+          sawLoaderAnchor = true;
           const parsed = parseLoaderModule(source);
           if (parsed) {
             let exports = null;
@@ -779,7 +793,12 @@ export default {
       }
 
       if (!storage) {
-        bridgeError = "找到了宿主代码，但没能读出插件列表。";
+        const marks = [
+          `storage 锚点${sawStorageAnchor ? "✓" : "✗"}`,
+          `loader 锚点${sawLoaderAnchor ? "✓" : "✗"}`,
+          `解析${sawStorageAnchor ? "✗" : "—"}`,
+        ].join(" / ");
+        bridgeError = `找到了宿主代码，但没能读出插件列表（${marks}）。这套定位是按当前版本的特征写的，App 更新后可能需要跟着改。`;
         return null;
       }
 
@@ -1001,9 +1020,18 @@ export default {
       button.setAttribute("role", "switch");
       button.setAttribute("aria-checked", checked ? "true" : "false");
       if (disabled) button.disabled = true;
-      button.addEventListener("click", (event) => {
+      button.addEventListener("click", async (event) => {
         if (event && event.stopPropagation) event.stopPropagation();
-        onChange();
+        // 写库是异步的，连点会让两次写入顺序错乱、界面与真实状态对不上
+        if (button.disabled || button.getAttribute("aria-busy") === "true") return;
+        button.setAttribute("aria-busy", "true");
+        button.style.opacity = "0.5";
+        try {
+          await onChange(button);
+        } finally {
+          button.removeAttribute("aria-busy");
+          button.style.opacity = "";
+        }
       });
       return button;
     }
@@ -3401,7 +3429,7 @@ export default {
         if (plugin.manifest.description) main.appendChild(element("div", "pmt-desc", plugin.manifest.description));
 
         const isSelf = plugin.manifest.id === selfId;
-        const toggle = makeSwitch(plugin.enabled !== false, () => {
+        const toggle = makeSwitch(plugin.enabled !== false, async () => {
           if (isSelf) {
             toast("当前插件请在「设置 → 扩展插件」里停用");
             return;
@@ -3409,13 +3437,26 @@ export default {
           const next = plugin.enabled === false;
           try {
             bridge.setEnabled(plugin.manifest.id, next);
-            plugin.enabled = next;
-            toggle.setAttribute("aria-checked", next ? "true" : "false");
-            row.setAttribute("data-off", next ? "0" : "1");
+            let real = next;
+            try {
+              const fresh = (bridge.load() || []).find((item) => item
+                && item.manifest
+                && item.manifest.id === plugin.manifest.id);
+              if (fresh) real = fresh.enabled !== false;
+            } catch (err) { /* 回读失败就按预期值显示 */ }
+            plugin.enabled = real;
+            toggle.setAttribute("aria-checked", real ? "true" : "false");
+            row.setAttribute("data-off", real ? "0" : "1");
             refreshNormalCount();
+            if (real !== next) toast("宿主没有接受这次切换，已显示真实状态");
           } catch (err) {
             toast("操作失败，请重试");
             resetBridge();
+            // 写入失败 = 没切成功，UI 退回原状态
+            plugin.enabled = !next;
+            toggle.setAttribute("aria-checked", plugin.enabled !== false ? "true" : "false");
+            row.setAttribute("data-off", plugin.enabled !== false ? "0" : "1");
+            refreshNormalCount();
           }
         }, isSelf);
 
@@ -3588,7 +3629,7 @@ export default {
       exportBtn.type = "button";
       exportBtn.addEventListener("click", () => openExport(plugin, rerender));
       headRow.appendChild(exportBtn);
-      const enableSwitch = makeSwitch(plugin.enabled !== false, () => {
+      const enableSwitch = makeSwitch(plugin.enabled !== false, async () => {
         if (isSelf) {
           toast("当前插件请在「设置 → 扩展插件」里停用");
           return;
@@ -3596,12 +3637,25 @@ export default {
         const next = plugin.enabled === false;
         try {
           bridge.setEnabled(plugin.manifest.id, next);
-          plugin.enabled = next;
-          enableSwitch.setAttribute("aria-checked", next ? "true" : "false");
-          headRow.setAttribute("data-off", next ? "0" : "1");
+          // 以宿主回读的值为准，避免 UI 显示成真实状态的反面
+          let real = next;
+          try {
+            const fresh = (bridge.load() || []).find((item) => item
+              && item.manifest
+              && item.manifest.id === plugin.manifest.id);
+            if (fresh) real = fresh.enabled !== false;
+          } catch (err) { /* 回读失败就按预期值显示 */ }
+          plugin.enabled = real;
+          enableSwitch.setAttribute("aria-checked", real ? "true" : "false");
+          headRow.setAttribute("data-off", real ? "0" : "1");
+          if (real !== next) toast("宿主没有接受这次切换，已显示真实状态");
         } catch (err) {
           toast("操作失败，请重试");
           resetBridge();
+          // 写入失败 = 没切成功，UI 退回原状态
+          plugin.enabled = !next;
+          enableSwitch.setAttribute("aria-checked", plugin.enabled !== false ? "true" : "false");
+          headRow.setAttribute("data-off", plugin.enabled !== false ? "0" : "1");
         }
       }, isSelf);
       headRow.appendChild(enableSwitch);
@@ -3625,7 +3679,15 @@ export default {
       resetBtn.addEventListener("click", () => {
         const defaults = {};
         for (const field of fields) {
-          if (field && field.key) defaults[field.key] = field.default;
+          // 没有声明 default 的项不要写 undefined，否则 JSON 落库时这个键会被丢掉，
+          // 表现成「点了恢复默认，那一项没变」
+          if (field && field.key && field.default !== undefined) {
+            defaults[field.key] = field.default;
+          }
+        }
+        if (!Object.keys(defaults).length) {
+          toast("这些项在插件里没有声明默认值，无从恢复");
+          return;
         }
         try {
           bridge.updateSettings(plugin.manifest.id, defaults);
