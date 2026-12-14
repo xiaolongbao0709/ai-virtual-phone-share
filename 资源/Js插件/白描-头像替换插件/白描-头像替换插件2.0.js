@@ -1,7 +1,7 @@
 /*
  * 白描-头像替换插件（w-float 小手机插件，apiVersion 1）
  * 作者：容翊
- * 版本：2.5.8
+ * 版本：2.5.9
  *
  * 设计原则：
  *  1. 不修改、不写入角色卡（不碰 ai_phone_characters_v1 / saveCharacters）；角色卡档案/编辑页不覆盖。
@@ -241,7 +241,7 @@ export default {
     id: "avatar-cropper-chat",
     name: "白描-头像替换插件",
     apiVersion: 1,
-    version: "2.5.8",
+    version: "2.5.9",
     author: "容翊",
     description: "上传一次即自动同步角色/我的头像到聊天、朋友圈、群聊个人头像、微信风“我”页/我的主页；悬浮球可折叠常驻，方/圆裁剪、缩放移动，不改角色卡。角色与关联联系人合并一行；群列表保持成员拼接且不串号。",
     permissions: ["chat.read"],
@@ -832,8 +832,41 @@ export default {
       return false;
     }
 
+    // 朋友圈顶部封面背景大图 / 各类 banner 背景：整张背景图不是头像，绝不能替换（v2.5.9 修复背景图被换成头像）
+    function isCoverLike(el) {
+      if (!el || el.nodeType !== 1) return false;
+      try {
+        var cls = (typeof el.className === "string") ? el.className : "";
+        if (/avatar/i.test(cls)) return false; // 头像自身（如 feed-profile-avatar-image）不排除
+        if (/feed-cover|profile-cover|cover-image|cover-bg|cover-photo|cover-pic|cover-img|header-bg|profile-bg|banner-bg|page-bg|top-bg|story-cover/i.test(cls)) return true;
+        if (el.tagName === "IMG") {
+          // 大尺寸封面/配图且不在任何头像容器内 → 背景/配图，不替换（正常头像均 <200px 或位于 avatar 容器内）
+          var w = el.clientWidth || el.width || 0, h = el.clientHeight || el.height || 0;
+          if (w >= 200 && h >= 120 && !(el.closest && el.closest('[class*="avatar"]'))) return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    // 元素当前是否真实可见：只挡 display:none / visibility:hidden 的缓存路由页（不做视口相交判断，
+    // 避免长页面/滚动后下方或滚出视口的信息卡被误判；transform 离屏属边缘情况，由朋友圈硬排除等兜底）
+    function isVisibleEl(el) {
+      if (!el || !el.getBoundingClientRect) return false;
+      try {
+        var r = el.getBoundingClientRect();
+        if (r.width < 2 || r.height < 2) return false;
+        var p = el;
+        for (var i = 0; i < 10 && p; i++, p = p.parentElement) {
+          var cs = getComputedStyle(p);
+          if (cs.display === "none" || cs.visibility === "hidden") return false;
+        }
+        return true;
+      } catch (e) { return false; }
+    }
+
     function isExcluded(el) {
       if (!el || !el.closest) return false;
+      if (isCoverLike(el)) return true;
       if (el.closest("[data-ac-ui]")) return true;
       if (inEmojiStickerPanel(el)) return true;
       if (el.closest('[class*="char-archive"],[class*="character-library"],[class*="char-library"],' +
@@ -870,6 +903,9 @@ export default {
       try {
         if (el.tagName === "IMG" && /^User Avatar$/i.test(el.alt || "")) return true;
         if (el.closest && el.closest(".user-profile-page-root")) return true;
+        // 朋友圈场景（封面背景/资料头/动态/评论）不走“我”tab 信息卡兜底：
+        // 朋友圈头像由 .feed-profile-avatar 与邻近名字等既有锚点处理，避免背景大图被误判成“我”
+        if (el.closest && el.closest(".feed-profile,.feed-post,.feed-comment,.feed-moment,.feed-circle,.moments,.feed-cover-bg,.feed-cover-image,[class*='feed-cover']")) return false;
         var img = el.tagName === "IMG" ? el : (el.querySelector ? el.querySelector("img:not(.ac-ov-img)") : null);
         if (img && detectMeTab()) {
           var card = img;
@@ -880,6 +916,8 @@ export default {
             if (/微信号|wxid/i.test(t) && t.length < 240) {
               // 别人的资料页也有微信号，但没有“我”页功能项（detectMeTab 已挡），再排除加好友/发消息
               if (/添加到通讯录|发消息|发送消息|添加朋友|添加到朋友/.test(t)) return false;
+              // 命中的信息卡必须当前可见，挡住 SPA 缓存/离屏隐藏的“我”页（其文本仍在 innerText 里）
+              if (!isVisibleEl(card)) return false;
               return true;
             }
           }
@@ -1050,6 +1088,60 @@ export default {
       return null;
     }
 
+    /* ---------- “我”页大头像防闪：劫持 src / setAttribute（宿主重置原图也只渲染替换图） ---------- */
+    function hijackMeImg(img, url) {
+      try {
+        if (!img || img.tagName !== "IMG" || !url) return false;
+        var desc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+        var nativeGet = desc && desc.get, nativeSet = desc && desc.set;
+        if (!nativeSet) return false;
+        if (!img.__acMeHijack) {
+          var st = { url: url, origSrc: "" };
+          var origSetAttr = img.setAttribute;
+          Object.defineProperty(img, "src", {
+            configurable: true, enumerable: true,
+            get: function () { return nativeGet.call(img); },
+            set: function (v) {
+              try { st.origSrc = String(v); } catch (e) {}
+              nativeSet.call(img, st.url);
+            }
+          });
+          img.setAttribute = function (name, val) {
+            if (String(name).toLowerCase() === "src") {
+              try { st.origSrc = String(val); } catch (e) {}
+              return origSetAttr.call(img, "src", st.url);
+            }
+            return origSetAttr.apply(img, arguments);
+          };
+          img.__acMeHijack = st;
+        } else {
+          img.__acMeHijack.url = url;
+        }
+        var curAttr = img.getAttribute("src") || "";
+        if (curAttr && curAttr.indexOf("data:image/") !== 0) img.__acMeHijack.origSrc = curAttr;
+        if (!img.getAttribute("data-ac-orig")) img.setAttribute("data-ac-orig", img.__acMeHijack.origSrc || "");
+        img.setAttribute("data-ac-ov", "1");
+        img.setAttribute("data-ac-me-hijack", "1");
+        if (curAttr !== url) nativeSet.call(img, url);
+        return true;
+      } catch (e) { return false; }
+    }
+    function unhijackMeImg(img) {
+      try {
+        if (!img || !img.__acMeHijack) return;
+        var orig = img.__acMeHijack.origSrc || img.getAttribute("data-ac-orig") || "";
+        try { delete img.src; } catch (e) {}
+        try { delete img.setAttribute; } catch (e) {}
+        img.removeAttribute("data-ac-me-hijack");
+        img.removeAttribute("data-ac-me-hide");
+        img.removeAttribute("data-ac-ov");
+        img.removeAttribute("data-ac-orig");
+        try { img.style.opacity = ""; } catch (e) {}
+        delete img.__acMeHijack;
+        if (orig) { try { img.src = orig; } catch (e) {} }
+      } catch (e) {}
+    }
+
     /* ---------- 应用 / 还原单个头像 ---------- */
     function applyElement(t) {
       var ov = findOverride(t.keys);
@@ -1057,30 +1149,17 @@ export default {
       if (ov) {
         var url = ov.data;
         if (img && t.meOverlay) {
-          // “我”页大头像：原 img 隐藏但保留布局，覆盖层显示替换图；
-          // 宿主切页/重渲染重置 img.src 也不会让原图闪现，从根上防闪
-          if (img.getAttribute("data-ac-ov") !== "1") {
-            img.setAttribute("data-ac-orig", img.src || "");
-            img.setAttribute("data-ac-ov", "1");
-          }
-          img.setAttribute("data-ac-me-hide", "1");
-          try { img.style.opacity = "0"; img.style.objectFit = "cover"; } catch (e) {}
-          var mbox = img.parentElement || container;
-          if (mbox) {
-            mbox.setAttribute("data-ac-ov-box", "1");
-            var minj = mbox.querySelector(":scope > img.ac-ov-img");
-            if (!minj) {
-              minj = document.createElement("img");
-              minj.className = "ac-ov-img";
-              minj.setAttribute("data-ac-ui", "1");
-              mbox.appendChild(minj);
+          // “我”页大头像：劫持 src/setAttribute，宿主切页/重渲染无论怎么重置原图，实际渲染的都是替换图，
+          // 从根上防闪；且不向 React 管理的头像框注入子节点（避免被重渲染清除而形成拉锯闪烁）
+          var hijackOk = hijackMeImg(img, url);
+          if (!hijackOk) {
+            // 极端环境劫持失败时兜底：直接改 src
+            if (img.getAttribute("data-ac-ov") !== "1") {
+              img.setAttribute("data-ac-orig", img.src || "");
+              img.setAttribute("data-ac-ov", "1");
             }
-            if (minj.src !== url) minj.src = url;
-            try {
-              var mcs = getComputedStyle(mbox);
-              if (mcs.position === "static") mbox.style.position = "relative";
-              if (mcs.overflow === "visible") mbox.style.overflow = "hidden";
-            } catch (e) {}
+            if (img.src !== url) { try { img.src = url; } catch (e) {} }
+            try { img.style.objectFit = "cover"; } catch (e) {}
           }
         } else if (img) {
           if (img.getAttribute("data-ac-ov") !== "1") {
@@ -1111,11 +1190,14 @@ export default {
           container.setAttribute("data-ac-bg", "1");
         }
       } else {
-        if (img && img.getAttribute("data-ac-ov") === "1") {
+        if (img && img.__acMeHijack) {
+          unhijackMeImg(img);
+        } else if (img && img.getAttribute("data-ac-ov") === "1") {
           var orig = img.getAttribute("data-ac-orig");
           img.removeAttribute("data-ac-ov");
           img.removeAttribute("data-ac-orig");
           img.removeAttribute("data-ac-me-hide");
+          img.removeAttribute("data-ac-me-hijack");
           try { img.style.opacity = ""; } catch (e) {}
           if (orig) { try { img.src = orig; } catch (e) {} }
         }
@@ -1139,9 +1221,11 @@ export default {
       try {
         var marked = document.querySelectorAll("[data-ac-ov]");
         for (var i = 0; i < marked.length; i++) {
-          var im = marked[i], orig = im.getAttribute("data-ac-orig");
+          var im = marked[i];
+          if (im.__acMeHijack) { unhijackMeImg(im); continue; }
+          var orig = im.getAttribute("data-ac-orig");
           im.removeAttribute("data-ac-ov"); im.removeAttribute("data-ac-orig");
-          im.removeAttribute("data-ac-me-hide");
+          im.removeAttribute("data-ac-me-hide"); im.removeAttribute("data-ac-me-hijack");
           try { im.style.opacity = ""; } catch (e) {}
           if (orig) { try { im.src = orig; } catch (e) {} }
         }
