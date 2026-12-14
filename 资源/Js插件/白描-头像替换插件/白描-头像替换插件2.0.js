@@ -1,7 +1,7 @@
 /*
- * 头像悬浮窗 · 全局替换（w-float 小手机插件，apiVersion 1）
+ * 白描-头像替换插件（w-float 小手机插件，apiVersion 1）
  * 作者：容翊
- * 版本：2.5.3
+ * 版本：2.5.5
  *
  * 设计原则：
  *  1. 不修改、不写入角色卡（不碰 ai_phone_characters_v1 / saveCharacters）；角色卡档案/编辑页不覆盖。
@@ -239,9 +239,9 @@ img[data-ac-ov="1"]{background:#f0f0f0!important;}
 export default {
   manifest: {
     id: "avatar-cropper-chat",
-    name: "头像悬浮窗·全局替换",
+    name: "白描-头像替换插件",
     apiVersion: 1,
-    version: "2.5.3",
+    version: "2.5.6",
     author: "容翊",
     description: "上传一次即自动同步角色/我的头像到聊天、朋友圈、群聊个人头像、微信风“我”页/我的主页；悬浮球可折叠常驻，方/圆裁剪、缩放移动，不改角色卡。角色与关联联系人合并一行；群列表保持成员拼接且不串号。",
     permissions: ["chat.read"],
@@ -378,8 +378,19 @@ export default {
       Object.keys(userIds).forEach(function (uid) {
         if (uid === "me" || uid === "self" || uid === "current") push("user:me");
       });
+      // 朋友圈动态/评论等头像无 alt、无 data-id，只能靠邻近名字识别；
+      // 若该名字命中“我”的任一昵称（插件设置昵称 / 当前我 / 全部身份卡马甲），反推为 user:me
+      var myNameSet = {};
+      if (state.settings && state.settings.myName) myNameSet[String(state.settings.myName).trim()] = 1;
+      if (state.me && state.me.name) myNameSet[String(state.me.name).trim()] = 1;
+      (state.meIdentities || []).forEach(function (it) { if (it && it.name) myNameSet[String(it.name).trim()] = 1; });
+      var nameIsMe = (keys || []).some(function (k) {
+        var mm = /^name:(.+)$/.exec(k);
+        return !!mm && !!myNameSet[mm[1].trim()];
+      });
+      if (nameIsMe) push("user:me");
       // 仅当本身份就是“我”时，补充“我”的全部身份昵称/头像（绝不能串到角色 / 联系人）
-      var isMe = !!userIds.me || !!userIds.self || !!userIds.current ||
+      var isMe = !!userIds.me || !!userIds.self || !!userIds.current || nameIsMe ||
         (keys || []).some(function (k) { return /^user:(me|self|current)$/.test(k); });
       if (isMe) {
         if (state.settings && state.settings.myName) push("name:" + state.settings.myName);
@@ -760,11 +771,11 @@ export default {
     function inEmojiStickerPanel(el) {
       try {
         if (!el || !el.closest) return false;
-        // 1) 语义 class 直接命中（面板/网格/图片自身或祖先带这些词）
-        if (el.closest('[class*="sticker-panel"],[class*="sticker-picker"],[class*="sticker-grid"],' +
-          '[class*="sticker-pack"],[class*="emoji-panel"],[class*="emoji-picker"],[class*="emoji-grid"],' +
-          '[class*="emoji-effect"],[class*="face-panel"],[class*="face-picker"],' +
-          '[class*="expression-panel"],[class*="kaomoji"],[class*="meme-panel"]')) return true;
+        // 1) 语义 class 直接命中：sticker/emoji/kaomoji/meme 不会出现在头像 class 上，
+        //    宽泛匹配可一次覆盖大面板(vT)、输入联想横条(.sticker-search-suggest)、最近/预览、贴纸消息等；
+        //    face/expression 只匹配精确面板名，避免误伤 interface 等含 "face" 子串的 class
+        if (el.closest('[class*="sticker"],[class*="emoji"],[class*="kaomoji"],[class*="meme"],' +
+          '[class*="expression-panel"],[class*="face-panel"],[class*="face-picker"]')) return true;
         // 2) 宿主结构特征：向上找“固定高度的面板根”，其内含表情分类 tab 与一排缩略图
         var node = el;
         for (var up = 0; node && up < 12; up++, node = node.parentElement) {
@@ -1066,7 +1077,12 @@ export default {
             var im = imgs[i];
             if (im.closest && im.closest("[data-ac-ui]")) continue;
             if (isExcluded(im)) continue;
-            if (im.closest('[class*="avatar"]') || /avatar/i.test(im.className || "")) candidates.push(im);
+            // 与 collectNodes 对齐：微信风“我”页大头像 class 不含 avatar，
+            // 靠 alt="User Avatar" / 位于 .user-profile-page-root 识别；
+            // 否则切页重建时增量路径漏换，要等路由触发的全量扫描（约百毫秒），大头像先闪原图
+            var isMePageAvatar = /^User Avatar$/i.test(im.alt || "") ||
+              (im.closest && im.closest(".user-profile-page-root"));
+            if (im.closest('[class*="avatar"]') || /avatar/i.test(im.className || "") || isMePageAvatar) candidates.push(im);
           }
           var boxes = node.querySelectorAll('[class*="avatar"]');
           for (var j = 0; j < boxes.length; j++) {
@@ -1343,7 +1359,7 @@ export default {
       var items = collectItems();
       var html =
         '<div class="ac-panel" data-ac-ui>' +
-          '<div class="ac-head"><div class="ac-title">头像修改器 <span class="ac-badge">不改角色卡</span></div>' +
+          '<div class="ac-head"><div class="ac-title">白描-头像替换插件 <span class="ac-badge">不改角色卡</span></div>' +
           '<button class="ac-x" data-act="close" type="button">×</button></div>' +
           '<ul class="ac-feats">' +
             '<li class="ac-feat"><span class="ac-feat-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span><b>上传一次</b>，聊天、朋友圈、群聊个人头像、我的主页自动同步</span></li>' +
@@ -1712,7 +1728,13 @@ export default {
                 }
               }
               if (m.type === "attributes" && m.target && m.target.nodeType === 1) {
-                state.pendingAttr.add(m.target);
+                // src 被宿主重渲染重置（切页/身份刷新）时，在绘制前的微任务里立即改回，
+                // 不等 rAF，避免大头像先闪一帧原图；style/class 变化仅 rAF 合并做增量处理
+                if (m.attributeName === "src" && m.target.tagName === "IMG") {
+                  try { processNode(m.target); } catch (e) {}
+                } else {
+                  state.pendingAttr.add(m.target);
+                }
               }
             }
             if (state.pendingAttr.size && !state.rafPending) {
@@ -1722,7 +1744,6 @@ export default {
                 var targets = Array.from(state.pendingAttr);
                 state.pendingAttr.clear();
                 targets.forEach(processNode);
-                scheduleScan();
               });
             }
           });
@@ -1784,7 +1805,7 @@ export default {
           var bOpen = document.createElement("button");
           bOpen.type = "button";
           bOpen.className = "ac-entry-btn";
-          bOpen.innerHTML = ICON_IMG + "打开头像修改器";
+          bOpen.innerHTML = ICON_IMG + "打开白描";
           bOpen.addEventListener("click", function () { openPanel(); });
           wrap.appendChild(bOpen);
           var bToggle = document.createElement("button");
