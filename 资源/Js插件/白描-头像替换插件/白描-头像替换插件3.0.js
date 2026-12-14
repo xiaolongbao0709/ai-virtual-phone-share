@@ -1,7 +1,7 @@
 /*
  * 白描-头像替换插件（w-float 小手机插件，apiVersion 1）
  * 作者：容翊
- * 版本：2.5.9
+ * 版本：2.5.10
  *
  * 设计原则：
  *  1. 不修改、不写入角色卡（不碰 ai_phone_characters_v1 / saveCharacters）；角色卡档案/编辑页不覆盖。
@@ -241,7 +241,7 @@ export default {
     id: "avatar-cropper-chat",
     name: "白描-头像替换插件",
     apiVersion: 1,
-    version: "2.5.9",
+    version: "2.5.10",
     author: "容翊",
     description: "上传一次即自动同步角色/我的头像到聊天、朋友圈、群聊个人头像、微信风“我”页/我的主页；悬浮球可折叠常驻，方/圆裁剪、缩放移动，不改角色卡。角色与关联联系人合并一行；群列表保持成员拼接且不串号。",
     permissions: ["chat.read"],
@@ -864,9 +864,24 @@ export default {
       } catch (e) { return false; }
     }
 
+    // 朋友圈动态/评论/资料头里的配图、九宫格、视频封面等内容媒体：不是头像，绝不替换（v2.5.10 修复动态配图被换成头像）
+    function isContentMediaImage(el) {
+      if (!el || el.nodeType !== 1 || el.tagName !== "IMG") return false;
+      try {
+        // 明确是头像（在 avatar 容器内 / 自身 class 含 avatar / alt 为头像语义）→ 放行
+        if (el.closest && el.closest('[class*="avatar"]')) return false;
+        if (/avatar/i.test(el.className || "")) return false;
+        if (/^(user avatar|me|self|myself|current user|currentuser|我|我的|本人|自己|当前用户)$/i.test((el.alt || "").trim())) return false;
+        // 朋友圈内容流内的非头像 img 一律视为配图/媒体
+        if (el.closest && el.closest(".feed-post,.feed-comment,.feed-profile,.feed-moment,.feed-circle,.moments")) return true;
+      } catch (e) {}
+      return false;
+    }
+
     function isExcluded(el) {
       if (!el || !el.closest) return false;
       if (isCoverLike(el)) return true;
+      if (isContentMediaImage(el)) return true;
       if (el.closest("[data-ac-ui]")) return true;
       if (inEmojiStickerPanel(el)) return true;
       if (el.closest('[class*="char-archive"],[class*="character-library"],[class*="char-library"],' +
@@ -1264,10 +1279,31 @@ export default {
       return nodes;
     }
 
+    // 自愈：旧版本可能已把朋友圈配图等内容图误换成头像（带 data-ac-ov 标记），
+    // 升级后扫描到这类“非头像内容图”立即还原，不必等宿主重渲染
+    function recoverMisplacedMedia() {
+      try {
+        var marked = document.querySelectorAll("img[data-ac-ov]");
+        for (var i = 0; i < marked.length; i++) {
+          var im = marked[i];
+          if (!isContentMediaImage(im)) continue;
+          if (im.__acMeHijack) { unhijackMeImg(im); continue; }
+          var orig = im.getAttribute("data-ac-orig");
+          im.removeAttribute("data-ac-ov");
+          im.removeAttribute("data-ac-orig");
+          im.removeAttribute("data-ac-me-hide");
+          im.removeAttribute("data-ac-me-hijack");
+          try { im.style.opacity = ""; } catch (e) {}
+          if (orig) { try { im.src = orig; } catch (e) {} }
+        }
+      } catch (e) {}
+    }
+
     function scanAll() {
       if (state.destroyed) return;
       if (state.settings.enableGlobal === false) { restoreOverrides(); return; }
       try {
+        recoverMisplacedMedia();
         var nodes = collectNodes(document);
         var seen = new Set();
         for (var k = 0; k < nodes.length; k++) {
@@ -1285,7 +1321,13 @@ export default {
       try {
         if (isExcluded(node)) return;
         var candidates = [];
-        if (node.matches && (node.matches("img") || node.matches('[class*="avatar"]'))) candidates.push(node);
+        // 与 collectNodes 同一闸门：src 变化回调会对任意 img 调 processNode，
+        // 必须先过“头像类”判定，避免朋友圈配图/图片消息等内容图被误当头像替换（v2.5.10）
+        if (node.matches && node.matches("img")) {
+          if (!isExcluded(node) && (node.closest('[class*="avatar"]') || /avatar/i.test(node.className || "") || isMeProfileNode(node))) candidates.push(node);
+        } else if (node.matches && node.matches('[class*="avatar"]')) {
+          candidates.push(node);
+        }
         if (node.querySelectorAll) {
           var imgs = node.querySelectorAll("img");
           for (var i = 0; i < imgs.length; i++) {
