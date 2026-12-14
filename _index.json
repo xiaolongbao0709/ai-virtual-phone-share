@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T00:41:06.279Z",
+  "generatedAt": "2026-12-14T02:57:26.525Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -41,7 +41,7 @@
     },
     {
       "name": "应用",
-      "count": 177
+      "count": 178
     },
     {
       "name": "应用bug改善",
@@ -5725,6 +5725,22 @@
       "avatar": "资源/应用/噼里啪啦/.avatar.png",
       "ownerHash": "7fd8ff90eecb64739f22a45329d1f0a0878bf15ce74422421a2336f4c11a3cc6",
       "updatedAt": "2026-10-25T14:01:00+09:00"
+    },
+    {
+      "folder": "应用",
+      "name": "嚼嚼日记2.0",
+      "dirName": "嚼嚼日记2.0",
+      "type": "dir",
+      "path": "资源/应用/嚼嚼日记2.0",
+      "files": [
+        "资源/应用/嚼嚼日记2.0/app.chew-tracker-1.1.0.zip"
+      ],
+      "images": [],
+      "description": "这是新的2.0更新了一些东西",
+      "author": "西瓜耶耶",
+      "avatar": "",
+      "ownerHash": "7f89638be23150f9ce5564d57511d3ac7c3520c4ef0bbc4ce3ad5d451df7bac9",
+      "updatedAt": "2026-12-14T11:54:13+09:00"
     },
     {
       "folder": "应用",
