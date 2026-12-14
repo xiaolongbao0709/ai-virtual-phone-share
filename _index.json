@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T03:49:17.723Z",
+  "generatedAt": "2026-12-14T03:57:37.561Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -93,7 +93,7 @@
     },
     {
       "name": "表情包",
-      "count": 16
+      "count": 17
     }
   ],
   "entries": [
@@ -11031,6 +11031,24 @@
       "avatar": "资源/表情包/seolgi小狗表情包---来源网络 侵删/.avatar.png",
       "ownerHash": "ca29b9e2c6d48b960420cd4d6c9a363e60998e2edb897c169a1adfcdf8fa7eb8",
       "updatedAt": "2026-12-14T12:47:15+09:00"
+    },
+    {
+      "folder": "表情包",
+      "name": "一些萌萌的表情包",
+      "dirName": "一些萌萌的表情包",
+      "type": "dir",
+      "path": "资源/表情包/一些萌萌的表情包",
+      "files": [
+        "资源/表情包/一些萌萌的表情包/萌萌的表情包.docx"
+      ],
+      "images": [
+        "资源/表情包/一些萌萌的表情包/IMG_6952.png"
+      ],
+      "description": "",
+      "author": "灰萌萌",
+      "avatar": "资源/表情包/一些萌萌的表情包/.avatar.png",
+      "ownerHash": "ca29b9e2c6d48b960420cd4d6c9a363e60998e2edb897c169a1adfcdf8fa7eb8",
+      "updatedAt": "2026-12-14T12:54:30+09:00"
     },
     {
       "folder": "表情包",
