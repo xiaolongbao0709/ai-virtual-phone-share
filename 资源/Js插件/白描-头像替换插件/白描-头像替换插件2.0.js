@@ -1,7 +1,7 @@
 /*
  * 白描-头像替换插件（w-float 小手机插件，apiVersion 1）
  * 作者：容翊
- * 版本：2.5.5
+ * 版本：2.5.8
  *
  * 设计原则：
  *  1. 不修改、不写入角色卡（不碰 ai_phone_characters_v1 / saveCharacters）；角色卡档案/编辑页不覆盖。
@@ -241,7 +241,7 @@ export default {
     id: "avatar-cropper-chat",
     name: "白描-头像替换插件",
     apiVersion: 1,
-    version: "2.5.6",
+    version: "2.5.8",
     author: "容翊",
     description: "上传一次即自动同步角色/我的头像到聊天、朋友圈、群聊个人头像、微信风“我”页/我的主页；悬浮球可折叠常驻，方/圆裁剪、缩放移动，不改角色卡。角色与关联联系人合并一行；群列表保持成员拼接且不串号。",
     permissions: ["chat.read"],
@@ -327,6 +327,41 @@ export default {
     }
 
     /* 把一组已知身份 key 展开成同一身份的全部候选 key */
+    /* 实时从页面 DOM 读取“我”的昵称（朋友圈封面 .feed-profile-name / 微信风“我”页大名字）。
+       身份存储里可能没有当前马甲、启动时的两次 DOM 探测也可能错过朋友圈渲染，
+       故在每次解析头像时按需读取并缓存 1s；读到后写入 state，封面滚走后仍可用于识别。 */
+    var _selfNameCache = { t: 0, names: {} };
+    function refreshSelfNameFromDom() {
+      var now = Date.now();
+      if (now - _selfNameCache.t < 1000) return _selfNameCache.names;
+      var names = {};
+      try {
+        var fp = document.querySelector(".feed-profile-name");
+        if (fp) {
+          var t = (fp.textContent || "").replace(/\s+/g, " ").trim();
+          if (t && t.length <= 20 && isLikelyName(t)) names[t] = 1;
+        }
+        var mp = document.querySelector(".user-profile-page-root .ts-22, .user-profile-page-root [class*='font-bold']");
+        if (mp) {
+          var t2 = (mp.textContent || "").replace(/\s+/g, " ").trim();
+          if (t2 && t2.length <= 20 && isLikelyName(t2)) names[t2] = 1;
+        }
+      } catch (e) {}
+      _selfNameCache.t = now;
+      _selfNameCache.names = names;
+      Object.keys(names).forEach(function (nm) {
+        try {
+          if (!state.me) state.me = { id: "me", name: nm, avatar: "" };
+          else if (!state.me.name || state.me.name === "我") state.me.name = nm;
+          state.meIdentities = state.meIdentities || [];
+          if (!state.meIdentities.some(function (it) { return it.name === nm; })) {
+            state.meIdentities.push({ id: "me-dom-live", name: nm, avatar: "" });
+          }
+        } catch (e) {}
+      });
+      return names;
+    }
+
     function expandKeys(keys, name, avatar) {
       var out = [];
       function push(k) { if (k && out.indexOf(k) < 0) out.push(k); }
@@ -384,6 +419,11 @@ export default {
       if (state.settings && state.settings.myName) myNameSet[String(state.settings.myName).trim()] = 1;
       if (state.me && state.me.name) myNameSet[String(state.me.name).trim()] = 1;
       (state.meIdentities || []).forEach(function (it) { if (it && it.name) myNameSet[String(it.name).trim()] = 1; });
+      // 实时合并朋友圈封面 / “我”页 DOM 里的当前昵称（不依赖启动时机与身份存储）
+      try {
+        var liveSelf = refreshSelfNameFromDom();
+        Object.keys(liveSelf).forEach(function (ln) { myNameSet[ln] = 1; });
+      } catch (e) {}
       var nameIsMe = (keys || []).some(function (k) {
         var mm = /^name:(.+)$/.exec(k);
         return !!mm && !!myNameSet[mm[1].trim()];
@@ -804,6 +844,50 @@ export default {
       return false;
     }
 
+    /* ---------- 微信风“我”tab 主页识别（真机新版顶部信息卡：圆角方头像 + 微信号 + 状态，
+       不再是旧版 .user-profile-page-root 的圆形 User Avatar） ---------- */
+    var _meTabCache = { t: 0, val: false };
+    function detectMeTab() {
+      var now = Date.now();
+      if (now - _meTabCache.t < 300) return _meTabCache.val;
+      var val = false;
+      try {
+        var txt = (document.body && (document.body.innerText || document.body.textContent)) || "";
+        var hits = 0;
+        ["朋友圈互动", "表情包仓储", "外观CSS", "回车发送", "浏览器后台通知", "语音/视频来电振动", "Pay and Services", "Pay & Services"].forEach(function (m) {
+          if (txt.indexOf(m) >= 0) hits++;
+        });
+        // 页面有微信号，且至少出现一个“我”页独有功能项，才认定当前是“我”tab（别人资料页没有这些设置项）
+        val = hits >= 1 && /微信号|wxid/i.test(txt);
+      } catch (e) { val = false; }
+      _meTabCache.t = now;
+      _meTabCache.val = val;
+      return val;
+    }
+    // 判断一个头像元素（img 或头像容器）是否属于“我”的资料/信息卡
+    function isMeProfileNode(el) {
+      if (!el || el.nodeType !== 1) return false;
+      try {
+        if (el.tagName === "IMG" && /^User Avatar$/i.test(el.alt || "")) return true;
+        if (el.closest && el.closest(".user-profile-page-root")) return true;
+        var img = el.tagName === "IMG" ? el : (el.querySelector ? el.querySelector("img:not(.ac-ov-img)") : null);
+        if (img && detectMeTab()) {
+          var card = img;
+          for (var up = 0; up < 7 && card; up++) {
+            card = card.parentElement;
+            if (!card) break;
+            var t = card.textContent || "";
+            if (/微信号|wxid/i.test(t) && t.length < 240) {
+              // 别人的资料页也有微信号，但没有“我”页功能项（detectMeTab 已挡），再排除加好友/发消息
+              if (/添加到通讯录|发消息|发送消息|添加朋友|添加到朋友/.test(t)) return false;
+              return true;
+            }
+          }
+        }
+      } catch (e) {}
+      return false;
+    }
+
     /* ---------- 识别一个头像元素，返回候选 key 列表 ---------- */
     function resolveTarget(el) {
       if (!el || el.nodeType !== 1) return null;
@@ -866,6 +950,7 @@ export default {
       }
 
       // “我”的头像锚点：微信风“我”页 / 聊天右侧我消息(alt=Me) / 朋友圈顶部我的资料头(.feed-profile-avatar)
+      var meOverlay = false;
       try {
         var altRaw = img ? (img.alt || "") : "";
         var altIsMe = /^(user avatar|me|self|myself|current user|currentuser|我|我的|本人|自己|当前用户)$/i.test(altRaw.trim());
@@ -873,7 +958,11 @@ export default {
                        (container && container.closest && container.closest(".user-profile-page-root"));
         var inFeedProfile = (img && img.closest && img.closest(".feed-profile-avatar")) ||
                             (container && container.closest && container.closest(".feed-profile-avatar"));
-        if (altIsMe || inMePage || inFeedProfile) pushKey("user:me");
+        // 真机新版微信风“我”tab 信息卡（圆角方头像 + 微信号），不依赖固定 class/alt
+        var inMeProfile = isMeProfileNode(img) || isMeProfileNode(container);
+        if (altIsMe || inMePage || inFeedProfile || inMeProfile) pushKey("user:me");
+        // “我”页大头像切页会被宿主反复重置 src，改用覆盖层显示，避免先闪原图/拉锯
+        if (img && inMeProfile && !mosaicBox) meOverlay = true;
       } catch (e) {}
 
       // 1) 真实 img 的原始 src（已被替换的用 data-ac-orig），多规范化形式反查索引
@@ -942,7 +1031,16 @@ export default {
       keys = expandKeys(keys, name, originalSrc);
       if (!keys.length && originalSrc) keys = srcKeyList(originalSrc);
       if (!keys.length) return null;
-      return { container: container, img: img, keys: keys, name: name, id: id, kind: kind, originalSrc: originalSrc };
+      // 朋友圈社交展示位：已识别为“我”时，user:me 优先于同名角色/联系人，
+      // 保证“我”的动态/评论/封面用我的头像，而不是同名角色卡的图
+      try {
+        if (img && img.closest && img.closest(".feed-post,.feed-comment,.feed-profile,.feed-moment,.feed-circle,.moments")) {
+          if (keys.indexOf("user:me") >= 0) {
+            keys = ["user:me"].concat(keys.filter(function (k) { return k !== "user:me"; }));
+          }
+        }
+      } catch (e) {}
+      return { container: container, img: img, keys: keys, name: name, id: id, kind: kind, originalSrc: originalSrc, meOverlay: meOverlay };
     }
 
     function findOverride(keys) {
@@ -958,7 +1056,33 @@ export default {
       var container = t.container, img = t.img;
       if (ov) {
         var url = ov.data;
-        if (img) {
+        if (img && t.meOverlay) {
+          // “我”页大头像：原 img 隐藏但保留布局，覆盖层显示替换图；
+          // 宿主切页/重渲染重置 img.src 也不会让原图闪现，从根上防闪
+          if (img.getAttribute("data-ac-ov") !== "1") {
+            img.setAttribute("data-ac-orig", img.src || "");
+            img.setAttribute("data-ac-ov", "1");
+          }
+          img.setAttribute("data-ac-me-hide", "1");
+          try { img.style.opacity = "0"; img.style.objectFit = "cover"; } catch (e) {}
+          var mbox = img.parentElement || container;
+          if (mbox) {
+            mbox.setAttribute("data-ac-ov-box", "1");
+            var minj = mbox.querySelector(":scope > img.ac-ov-img");
+            if (!minj) {
+              minj = document.createElement("img");
+              minj.className = "ac-ov-img";
+              minj.setAttribute("data-ac-ui", "1");
+              mbox.appendChild(minj);
+            }
+            if (minj.src !== url) minj.src = url;
+            try {
+              var mcs = getComputedStyle(mbox);
+              if (mcs.position === "static") mbox.style.position = "relative";
+              if (mcs.overflow === "visible") mbox.style.overflow = "hidden";
+            } catch (e) {}
+          }
+        } else if (img) {
           if (img.getAttribute("data-ac-ov") !== "1") {
             img.setAttribute("data-ac-orig", img.src || "");
             img.setAttribute("data-ac-ov", "1");
@@ -991,7 +1115,13 @@ export default {
           var orig = img.getAttribute("data-ac-orig");
           img.removeAttribute("data-ac-ov");
           img.removeAttribute("data-ac-orig");
+          img.removeAttribute("data-ac-me-hide");
+          try { img.style.opacity = ""; } catch (e) {}
           if (orig) { try { img.src = orig; } catch (e) {} }
+        }
+        if (img && img.parentElement) {
+          var meInj = img.parentElement.querySelectorAll(":scope > img.ac-ov-img");
+          for (var mi = 0; mi < meInj.length; mi++) { if (meInj[mi].parentNode) meInj[mi].parentNode.removeChild(meInj[mi]); }
         }
         var oldInj = container.querySelector(":scope > img.ac-ov-img");
         if (oldInj) oldInj.remove();
@@ -1011,6 +1141,8 @@ export default {
         for (var i = 0; i < marked.length; i++) {
           var im = marked[i], orig = im.getAttribute("data-ac-orig");
           im.removeAttribute("data-ac-ov"); im.removeAttribute("data-ac-orig");
+          im.removeAttribute("data-ac-me-hide");
+          try { im.style.opacity = ""; } catch (e) {}
           if (orig) { try { im.src = orig; } catch (e) {} }
         }
         var inj = document.querySelectorAll("img.ac-ov-img");
@@ -1033,10 +1165,9 @@ export default {
         var im = imgs[i];
         if (im.closest && im.closest("[data-ac-ui]")) continue;
         if (isExcluded(im)) continue;
-        // 宿主微信风“我”页头像：img 与父级 class 都不含 avatar，靠 alt="User Avatar" / 页面根识别
-        var isMePageAvatar = /^User Avatar$/i.test(im.alt || "") ||
-          (im.closest && im.closest(".user-profile-page-root"));
-        if (im.closest('[class*="avatar"]') || /avatar/i.test(im.className || "") || isMePageAvatar) nodes.push(im);
+        // 宿主“我”页头像：旧版靠 alt=User Avatar / .user-profile-page-root；
+        // 真机新版微信风信息卡（圆角方头像+微信号）class 不含 avatar，靠 isMeProfileNode 兜底
+        if (im.closest('[class*="avatar"]') || /avatar/i.test(im.className || "") || isMeProfileNode(im)) nodes.push(im);
       }
       var boxes = (root || document).querySelectorAll ? (root || document).querySelectorAll('[class*="avatar"]') : [];
       for (var j = 0; j < boxes.length; j++) {
@@ -1077,12 +1208,9 @@ export default {
             var im = imgs[i];
             if (im.closest && im.closest("[data-ac-ui]")) continue;
             if (isExcluded(im)) continue;
-            // 与 collectNodes 对齐：微信风“我”页大头像 class 不含 avatar，
-            // 靠 alt="User Avatar" / 位于 .user-profile-page-root 识别；
-            // 否则切页重建时增量路径漏换，要等路由触发的全量扫描（约百毫秒），大头像先闪原图
-            var isMePageAvatar = /^User Avatar$/i.test(im.alt || "") ||
-              (im.closest && im.closest(".user-profile-page-root"));
-            if (im.closest('[class*="avatar"]') || /avatar/i.test(im.className || "") || isMePageAvatar) candidates.push(im);
+            // 与 collectNodes 对齐：旧版 User Avatar / .user-profile-page-root，
+            // 新版微信风“我”tab 信息卡靠 isMeProfileNode（微信号+我页特征）兜底
+            if (im.closest('[class*="avatar"]') || /avatar/i.test(im.className || "") || isMeProfileNode(im)) candidates.push(im);
           }
           var boxes = node.querySelectorAll('[class*="avatar"]');
           for (var j = 0; j < boxes.length; j++) {
@@ -1724,7 +1852,13 @@ export default {
               if (m.addedNodes && m.addedNodes.length) {
                 for (var j = 0; j < m.addedNodes.length; j++) {
                   var an = m.addedNodes[j];
-                  if (an.nodeType === 1) processNode(an);
+                  if (an.nodeType === 1) {
+                    // 新插入“微信号”信息卡时，立即让“我”tab 判定缓存失效，避免切 tab 后漏识别
+                    try {
+                      if (an.querySelector && an.querySelector("img") && /微信号|wxid/i.test(an.textContent || "")) _meTabCache.t = 0;
+                    } catch (e) {}
+                    processNode(an);
+                  }
                 }
               }
               if (m.type === "attributes" && m.target && m.target.nodeType === 1) {
@@ -1763,7 +1897,13 @@ export default {
             state.routePatched = true;
             state._origPush = history.pushState;
             state._origReplace = history.replaceState;
-            var fireRoute = function () { setTimeout(function () { try { rebuildIndex(); } catch (e) {} scheduleScan(); }, 60); };
+            var fireRoute = function () {
+              _meTabCache.t = 0; // 切页后重新判定是否“我”tab，避免缓存旧结果漏识别
+              try { rebuildIndex(); } catch (e) {}
+              scheduleScan();
+              // 切页后宿主异步渲染/重置头像，250ms 后补扫一次，兜住晚到的 DOM
+              setTimeout(function () { try { scheduleScan(); } catch (e) {} }, 250);
+            };
             history.pushState = function () { var r = state._origPush.apply(this, arguments); fireRoute(); return r; };
             history.replaceState = function () { var r = state._origReplace.apply(this, arguments); fireRoute(); return r; };
             window.addEventListener("popstate", fireRoute);
