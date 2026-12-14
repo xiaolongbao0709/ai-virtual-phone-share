@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T09:19:03.920Z",
+  "generatedAt": "2026-12-14T09:23:45.210Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -41,7 +41,7 @@
     },
     {
       "name": "应用",
-      "count": 179
+      "count": 180
     },
     {
       "name": "应用bug改善",
@@ -6687,6 +6687,25 @@
       "avatar": "",
       "ownerHash": "122da77ce3e09cb45fb3833d01053fa7d73663b1ed5d35d61b66d65a8b7cf4ea",
       "updatedAt": "2026-10-04T20:20:40+08:00"
+    },
+    {
+      "folder": "应用",
+      "name": "浮云-听歌app",
+      "dirName": "浮云-听歌app",
+      "type": "dir",
+      "path": "资源/应用/浮云-听歌app",
+      "files": [
+        "资源/应用/浮云-听歌app/浮云-1.14.1.zip"
+      ],
+      "images": [
+        "资源/应用/浮云-听歌app/1000143225.jpg",
+        "资源/应用/浮云-听歌app/1000143227.jpg"
+      ],
+      "description": "和豆包 包总一起做的一个音乐播放器\n主要是用到了git的一个程序\n如果不发给char的话不会产生API\n也不用挂梯子开VIP\n可以上传自己的背景图\n\n\n只是目前关掉 APP 歌就停，系统通知栏里也不会写歌名。这两点目前做不到",
+      "author": "mimimiaomiao",
+      "avatar": "资源/应用/浮云-听歌app/.avatar.png",
+      "ownerHash": "799ce50b2c5e525d815f0eca02c54749a89e29cb21d1e61617a942a76b45229c",
+      "updatedAt": "2026-12-14T18:20:24+09:00"
     },
     {
       "folder": "应用",
