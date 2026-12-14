@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-14T09:23:45.210Z",
+  "generatedAt": "2026-12-14T09:43:52.092Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -6701,11 +6701,11 @@
         "资源/应用/浮云-听歌app/1000143225.jpg",
         "资源/应用/浮云-听歌app/1000143227.jpg"
       ],
-      "description": "和豆包 包总一起做的一个音乐播放器\n主要是用到了git的一个程序\n如果不发给char的话不会产生API\n也不用挂梯子开VIP\n可以上传自己的背景图\n\n\n只是目前关掉 APP 歌就停，系统通知栏里也不会写歌名。这两点目前做不到",
+      "description": "和豆包 包总一起做的一个音乐播放器\n主要是用到了git的一个程序\n如果不发给char让他评价的话不会产生API\n也不用挂梯子开VIP\n可以上传自己的背景图\n在聊天页面跟char讲让他推荐歌曲他也会推到这个APP上来\n\n\n只是目前关掉 APP 歌就停，系统通知栏里也不会写歌名。这两点目前做不到",
       "author": "mimimiaomiao",
       "avatar": "资源/应用/浮云-听歌app/.avatar.png",
       "ownerHash": "799ce50b2c5e525d815f0eca02c54749a89e29cb21d1e61617a942a76b45229c",
-      "updatedAt": "2026-12-14T18:20:24+09:00"
+      "updatedAt": "2026-12-14T18:41:25+09:00"
     },
     {
       "folder": "应用",
