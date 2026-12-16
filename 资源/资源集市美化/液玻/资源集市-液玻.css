@@ -1,0 +1,528 @@
+/* ═══════════════════════════════════════════════════════════
+   资源集市 · 液态玻璃皮肤（覆盖 Win95 复古外观）
+   用法：与「液玻-轻量版」主题一起贴进主题自定义 CSS 即可。
+   说明：只改外观（底色/描边/圆角/阴影/模糊），不动布局与交互；
+        选择器都加了 html .rh-root 前缀，优先级高于组件内联样式表。
+   ═══════════════════════════════════════════════════════════ */
+
+/* 页面底色：透出壁纸，只留一层极淡的乳白雾 */
+html .rh-root {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04)) !important;
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif !important;
+  color: var(--c-text, rgba(24, 31, 38, 0.68));
+}
+
+/* 打开集市时把壁纸放出来，玻璃才有东西可磨砂（不支持 :has 的旧浏览器会自动忽略这条，退回白玻璃） */
+.phone-shell:has(.rh-root) .phone-wallpaper {
+  opacity: 1 !important;
+  transition: none !important;
+}
+/* 组件原本把按钮/输入框的字体写死成 Tahoma 那套，这里一起换成系统字体 */
+html .rh-root button,
+html .rh-root input,
+html .rh-root textarea,
+html .rh-root select {
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif !important;
+}
+
+/* ── 主窗口：一整块悬浮玻璃 ── */
+html .rh-root .rh-window {
+  background: rgba(255, 255, 255, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 26px !important;
+  box-shadow:
+    0 24px 60px rgba(24, 38, 62, 0.18),
+    0 2px 8px rgba(24, 38, 62, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.3) !important;
+  backdrop-filter: blur(26px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(165%) !important;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* ── 标题栏 ── */
+html .rh-root .rh-titlebar {
+  background: transparent !important;
+  color: rgba(12, 17, 22, 0.9) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 8px 8px 8px 14px !important;
+  letter-spacing: 0.2px;
+}
+html .rh-root .rh-titlebar-text {
+  font-weight: 700 !important;
+  color: rgba(12, 17, 22, 0.9) !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+html .rh-root .rh-titlebar-controls { gap: 6px !important; }
+
+/* 标题栏小按钮 → 圆形玻璃 */
+html .rh-root .rh-tb-btn {
+  width: 30px !important;
+  height: 30px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  color: rgba(20, 26, 34, 0.8) !important;
+  box-shadow: 0 2px 6px rgba(24, 38, 62, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+  transition: background 160ms ease, transform 160ms ease;
+}
+html .rh-root .rh-tb-btn:active {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border-color: rgba(255, 255, 255, 0.8) !important;
+  transform: scale(0.94);
+}
+
+/* ── 工具栏 / 地址栏 ── */
+html .rh-root .rh-toolbar {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: none !important;
+  padding: 8px 10px !important;
+}
+html .rh-root .rh-address {
+  background: rgba(255, 255, 255, 0.42) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: 999px !important;
+  color: rgba(24, 31, 38, 0.72) !important;
+  padding: 5px 12px !important;
+  box-shadow: inset 0 1px 2px rgba(24, 38, 62, 0.05);
+}
+
+/* ── 通用按钮 → 胶囊玻璃 ── */
+html .rh-root .rh-btn,
+html .rh-root .rh-fmt-btn,
+html .rh-root .rh-file-pick-btn {
+  background: rgba(255, 255, 255, 0.45) !important;
+  border: 1px solid rgba(255, 255, 255, 0.62) !important;
+  border-radius: 999px !important;
+  color: rgba(20, 26, 34, 0.86) !important;
+  padding: 7px 16px !important;
+  box-shadow: 0 2px 8px rgba(24, 38, 62, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+  text-shadow: none !important;
+  transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+html .rh-root .rh-btn:active,
+html .rh-root .rh-fmt-btn:active,
+html .rh-root .rh-fmt-btn[data-active],
+html .rh-root .rh-file-pick-btn:active {
+  background: rgba(255, 255, 255, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.85) !important;
+  transform: scale(0.97);
+  box-shadow: inset 0 1px 3px rgba(24, 38, 62, 0.1) !important;
+}
+html .rh-root .rh-btn:disabled {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  color: rgba(24, 31, 38, 0.4) !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+}
+
+/* 主按钮：一层淡蓝玻璃高光 */
+html .rh-root .rh-btn.rh-btn-primary {
+  background: linear-gradient(180deg, rgba(96, 152, 255, 0.92), rgba(52, 108, 232, 0.92)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  color: #fff !important;
+  outline: none !important;
+  font-weight: 600 !important;
+  box-shadow: 0 6px 18px rgba(52, 108, 232, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+}
+html .rh-root .rh-btn.rh-btn-primary:active {
+  background: linear-gradient(180deg, rgba(72, 128, 240, 0.95), rgba(40, 92, 214, 0.95)) !important;
+}
+
+/* 危险操作：淡红玻璃 */
+html .rh-root .rh-action-del,
+html .rh-root .rh-icon-btn-danger,
+html .rh-root .rh-edit-file-x {
+  color: #d24a4a !important;
+}
+html .rh-root .rh-action-del {
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  background: rgba(255, 236, 236, 0.6) !important;
+}
+
+/* ── 顶部 Tab → iOS 分段控件 ── */
+html .rh-root .rh-tabs {
+  margin: 6px 10px 0 !important;
+  padding: 4px !important;
+  gap: 4px !important;
+  background: rgba(255, 255, 255, 0.26) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 1px 2px rgba(24, 38, 62, 0.05);
+}
+html .rh-root .rh-tab {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  color: rgba(24, 31, 38, 0.62) !important;
+  padding: 7px 0 !important;
+  font-weight: 500 !important;
+  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+html .rh-root .rh-tab[data-active] {
+  background: rgba(255, 255, 255, 0.82) !important;
+  color: rgba(12, 17, 22, 0.92) !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 8px rgba(24, 38, 62, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+}
+
+/* ── 内容区 ── */
+html .rh-root .rh-body {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  margin: 8px 4px 4px !important;
+  color: rgba(24, 31, 38, 0.78) !important;
+  box-shadow: none !important;
+}
+html .rh-root .rh-center-hint { color: var(--c-text, rgba(24, 31, 38, 0.6)) !important; }
+
+/* 滚动条：细滑玻璃 */
+html .rh-root .rh-body::-webkit-scrollbar { width: 6px; }
+html .rh-root .rh-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+}
+html .rh-root .rh-body::-webkit-scrollbar-track { background: transparent; }
+
+/* ── 文件夹宫格 ── */
+html .rh-root .rh-folder {
+  background: rgba(255, 255, 255, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.52) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 6px 16px rgba(24, 38, 62, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  transition: transform 160ms ease, background 160ms ease;
+}
+html .rh-root .rh-folder:active {
+  background: rgba(255, 255, 255, 0.6) !important;
+  border-color: rgba(255, 255, 255, 0.8) !important;
+  transform: scale(0.98);
+}
+html .rh-root .rh-folder-name { color: rgba(12, 17, 22, 0.86) !important; font-weight: 600 !important; }
+html .rh-root .rh-folder-count { color: rgba(24, 31, 38, 0.5) !important; }
+
+/* ── 资源列表行 ── */
+html .rh-root .rh-entry {
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: transparent !important;
+  transition: background 160ms ease, transform 160ms ease;
+}
+html .rh-root .rh-entry:active {
+  background: rgba(255, 255, 255, 0.55) !important;
+  transform: scale(0.995);
+}
+html .rh-root .rh-entry-title { color: rgba(12, 17, 22, 0.9) !important; }
+html .rh-root .rh-entry-desc { color: rgba(24, 31, 38, 0.6) !important; }
+html .rh-root .rh-entry-meta { color: rgba(24, 31, 38, 0.42) !important; }
+html .rh-root .rh-entry-pending { opacity: 0.6 !important; }
+html .rh-root .rh-entry-pending .rh-entry-title { color: rgba(24, 31, 38, 0.5) !important; }
+html .rh-root .rh-entry-thumb,
+html .rh-root .rh-entry-thumb-blank {
+  border-radius: 10px !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 2px 6px rgba(24, 38, 62, 0.08);
+  overflow: hidden;
+}
+html .rh-root .rh-entry-thumb-blank { background: rgba(255, 255, 255, 0.4) !important; }
+html .rh-root .rh-entry-thumb { background: rgba(255, 255, 255, 0.34) !important; }
+
+/* ── 详情页 ── */
+html .rh-root .rh-detail2 {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+}
+html .rh-root .rh-detail2-title { color: rgba(12, 17, 22, 0.92) !important; border-bottom: 1px solid rgba(255, 255, 255, 0.55) !important; }
+html .rh-root .rh-detail2-author { color: rgba(24, 31, 38, 0.62) !important; }
+html .rh-root .rh-detail2-time { color: rgba(24, 31, 38, 0.42) !important; }
+html .rh-root .rh-detail2-desc,
+html .rh-root .rh-detail2-desc p { color: rgba(24, 31, 38, 0.78) !important; }
+html .rh-root .rh-detail2-desc-empty { color: rgba(24, 31, 38, 0.42) !important; }
+html .rh-root .rh-detail2-imgwrap {
+  border-radius: 14px !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(24, 38, 62, 0.1);
+}
+html .rh-root .rh-detail2-actions {
+  border-top: 1px solid rgba(255, 255, 255, 0.4) !important;
+  background: transparent !important;
+}
+html .rh-root .rh-flower-btn { padding: 8px 10px !important; }
+html .rh-root .rh-stall-flowers {
+  background: rgba(255, 236, 244, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: 12px !important;
+  color: rgba(150, 60, 95, 0.85) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ── 头像 ── */
+html .rh-root .rh-avatar {
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  box-shadow: 0 2px 8px rgba(24, 38, 62, 0.12);
+  overflow: hidden;
+}
+
+/* ── 摊主资料卡 / 密钥区 ── */
+html .rh-root .rh-profile-card {
+  background: rgba(255, 255, 255, 0.32) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 20px rgba(24, 38, 62, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+html .rh-root .rh-profile-nickname,
+html .rh-root .rh-profile-stats b { color: rgba(12, 17, 22, 0.88) !important; }
+html .rh-root .rh-profile-edit-hint,
+html .rh-root .rh-profile-avatar-hint { color: rgba(24, 31, 38, 0.5) !important; }
+html .rh-root .rh-profile-stats { color: rgba(24, 31, 38, 0.62) !important; }
+html .rh-root .rh-key-link { color: #3b7cf6 !important; }
+html .rh-root .rh-key-warning {
+  background: rgba(255, 246, 224, 0.66) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 12px !important;
+  color: rgba(120, 82, 12, 0.9) !important;
+}
+html .rh-root .rh-key-danger {
+  background: rgba(255, 236, 236, 0.66) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 12px !important;
+  color: #b93b3b !important;
+}
+html .rh-root .rh-key-text {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.62) !important;
+  border-radius: 12px !important;
+  color: rgba(24, 31, 38, 0.8) !important;
+}
+html .rh-root .rh-claim-file,
+html .rh-root .rh-picked {
+  background: rgba(255, 255, 255, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  border-radius: 10px !important;
+  color: rgba(24, 31, 38, 0.78) !important;
+}
+html .rh-root .rh-picked-name { color: rgba(12, 17, 22, 0.85) !important; }
+html .rh-root .rh-picked-size { color: rgba(24, 31, 38, 0.45) !important; }
+html .rh-root .rh-picked-x { color: #d24a4a !important; }
+html .rh-root .rh-edit-file {
+  background: rgba(255, 255, 255, 0.38) !important;
+  border: 1px solid rgba(255, 255, 255, 0.58) !important;
+  border-radius: 10px !important;
+  color: rgba(24, 31, 38, 0.78) !important;
+}
+html .rh-root .rh-edit-file[data-removed] {
+  background: rgba(255, 232, 232, 0.6) !important;
+  color: #b93b3b !important;
+  text-decoration: line-through;
+}
+
+/* ── 文件缩略行 ── */
+html .rh-root .rh-file-strip {
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 14px !important;
+  background: rgba(255, 255, 255, 0.22) !important;
+}
+html .rh-root .rh-file-tile {
+  background: rgba(255, 255, 255, 0.34) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 12px !important;
+  transition: background 160ms ease, transform 160ms ease;
+}
+html .rh-root .rh-file-tile:active { transform: scale(0.97); }
+html .rh-root .rh-file-tile[data-selected] {
+  background: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(96, 152, 255, 0.65) !important;
+  box-shadow: 0 0 0 2px rgba(96, 152, 255, 0.25) !important;
+}
+html .rh-root .rh-file-tile-ext { color: rgba(24, 31, 38, 0.75) !important; font-weight: 700 !important; }
+html .rh-root .rh-file-tile-name { color: rgba(24, 31, 38, 0.55) !important; }
+
+/* ── 输入框 ── */
+html .rh-root .rh-input {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.66) !important;
+  border-radius: 12px !important;
+  color: rgba(16, 22, 30, 0.9) !important;
+  padding: 7px 12px !important;
+  box-shadow: inset 0 1px 2px rgba(24, 38, 62, 0.06) !important;
+  outline: none !important;
+}
+html .rh-root .rh-input::placeholder { color: rgba(24, 31, 38, 0.38) !important; }
+html .rh-root .rh-input:focus {
+  border-color: rgba(96, 152, 255, 0.7) !important;
+  box-shadow: 0 0 0 3px rgba(96, 152, 255, 0.18), inset 0 1px 2px rgba(24, 38, 62, 0.05) !important;
+}
+html .rh-root .rh-input.rh-search-input {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.66) !important;
+  border-radius: 999px !important;
+}
+html .rh-root .rh-search-row { padding: 10px 12px 4px !important; }
+html .rh-root .rh-form label,
+html .rh-root .rh-form-field { color: rgba(24, 31, 38, 0.7) !important; }
+html .rh-root .rh-form-hint { color: rgba(24, 31, 38, 0.45) !important; }
+
+/* ── 编辑器 / 排版工具 ── */
+html .rh-root .rh-editor,
+html .rh-root .rh-editor-area {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border-radius: 12px !important;
+  color: rgba(16, 22, 30, 0.9) !important;
+}
+html .rh-root .rh-editor {
+  border: 1px solid rgba(255, 255, 255, 0.66) !important;
+  box-shadow: inset 0 1px 2px rgba(24, 38, 62, 0.06);
+}
+html .rh-root .rh-editor[data-empty]::before { color: rgba(24, 31, 38, 0.35) !important; }
+html .rh-root .rh-desc-preview {
+  background: rgba(255, 255, 255, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 12px !important;
+}
+html .rh-root .rh-preview-label { color: rgba(24, 31, 38, 0.45) !important; }
+html .rh-root .rh-preview-title { color: rgba(12, 17, 22, 0.88) !important; }
+html .rh-root .rh-sticker-panel {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.62) !important;
+  border-radius: 14px !important;
+}
+html .rh-root .rh-sticker-btn {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+}
+html .rh-root .rh-sticker-btn:active {
+  background: rgba(96, 152, 255, 0.16) !important;
+  border-color: rgba(96, 152, 255, 0.5) !important;
+}
+html .rh-root .rh-color-panel {
+  background: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.62) !important;
+  border-radius: 12px !important;
+}
+html .rh-root .rh-color-chip {
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  border-radius: 6px !important;
+  box-shadow: 0 1px 3px rgba(24, 38, 62, 0.15);
+}
+
+/* ── 图标按钮 ── */
+html .rh-root .rh-icon-btn {
+  background: rgba(255, 255, 255, 0.45) !important;
+  border: 1px solid rgba(255, 255, 255, 0.62) !important;
+  border-radius: 10px !important;
+  color: rgba(20, 26, 34, 0.8) !important;
+  box-shadow: 0 2px 6px rgba(24, 38, 62, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+  transition: background 160ms ease, transform 160ms ease;
+}
+html .rh-root .rh-icon-btn:active {
+  background: rgba(255, 255, 255, 0.78) !important;
+  transform: scale(0.95);
+}
+
+/* ── 状态栏 ── */
+html .rh-root .rh-statusbar {
+  border-top: 1px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: rgba(24, 31, 38, 0.45) !important;
+  padding: 5px 14px !important;
+}
+
+/* ── 弹窗 ── */
+html .rh-root .rh-dialog-overlay {
+  background: rgba(18, 26, 40, 0.2) !important;
+  backdrop-filter: blur(8px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(8px) saturate(130%) !important;
+}
+html .rh-root .rh-dialog {
+  background: rgba(255, 255, 255, 0.44) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+  border-radius: 24px !important;
+  box-shadow:
+    0 28px 64px rgba(18, 26, 40, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(30px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(170%) !important;
+  overflow: hidden;
+}
+html .rh-root .rh-dialog-body {
+  color: rgba(16, 22, 30, 0.8) !important;
+  padding: 16px 16px 12px !important;
+  /* flex 子项默认 min-height:auto，会长到把底部按钮挤出去；给 0 才能内部滚动 */
+  min-height: 0 !important;
+}
+html .rh-root .rh-notice-body p { color: rgba(24, 31, 38, 0.75) !important; }
+html .rh-root .rh-notice-no { color: rgba(12, 17, 22, 0.9) !important; }
+html .rh-root .rh-import-filename { color: rgba(12, 17, 22, 0.9) !important; }
+html .rh-root .rh-dialog-footer { padding: 4px 16px 16px !important; gap: 8px !important; }
+
+/* 目的地图标格 */
+html .rh-root .rh-dest-tile {
+  background: rgba(255, 255, 255, 0.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  border-radius: 14px !important;
+  transition: background 160ms ease, transform 160ms ease;
+}
+html .rh-root .rh-dest-tile:active {
+  background: rgba(255, 255, 255, 0.66) !important;
+  transform: scale(0.97);
+}
+html .rh-root .rh-dest-tile-label { color: rgba(24, 31, 38, 0.8) !important; }
+html .rh-root .rh-dest {
+  background: rgba(255, 255, 255, 0.38) !important;
+  border: 1px solid rgba(255, 255, 255, 0.56) !important;
+  border-radius: 12px !important;
+  transition: background 160ms ease, transform 160ms ease;
+}
+html .rh-root .rh-dest:active {
+  background: rgba(96, 152, 255, 0.9) !important;
+  transform: scale(0.98);
+}
+html .rh-root .rh-dest-label { color: rgba(12, 17, 22, 0.86) !important; }
+html .rh-root .rh-dest-hint { color: rgba(24, 31, 38, 0.45) !important; }
+html .rh-root .rh-dest:active .rh-dest-label,
+html .rh-root .rh-dest:active .rh-dest-hint { color: #fff !important; }
+
+/* ── 共建墙 ── */
+html .rh-root .rh-build-title,
+html .rh-root .rh-build-wall-title,
+html .rh-root .rh-build-card-name { color: rgba(12, 17, 22, 0.88) !important; }
+html .rh-root .rh-build-intro p { color: rgba(24, 31, 38, 0.7) !important; }
+html .rh-root .rh-build-intro p b { color: rgba(12, 17, 22, 0.9) !important; }
+html .rh-root .rh-build-intro p b.rh-build-hot { color: #d24a4a !important; }
+html .rh-root .rh-build-note,
+html .rh-root .rh-build-wall-sub { color: rgba(24, 31, 38, 0.45) !important; }
+html .rh-root .rh-build-wall-line {
+  border-top: 1px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: none !important;
+}
+html .rh-root .rh-build-card {
+  background: rgba(255, 255, 255, 0.32) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 6px 16px rgba(24, 38, 62, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+html .rh-root .rh-build-card-title { color: rgba(12, 17, 22, 0.88) !important; }
+html .rh-root .rh-build-card-date { color: rgba(24, 31, 38, 0.45) !important; }
+
+/* ── Toast ── */
+html .rh-root .rh-toast {
+  background: rgba(28, 34, 45, 0.72) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 10px 28px rgba(12, 20, 32, 0.28) !important;
+  backdrop-filter: blur(16px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(140%) !important;
+  padding: 8px 18px !important;
+  letter-spacing: 0.2px;
+}
