@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-16T05:05:04.335Z",
+  "generatedAt": "2026-12-16T05:20:22.770Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -69,7 +69,7 @@
     },
     {
       "name": "游戏",
-      "count": 13
+      "count": 14
     },
     {
       "name": "特调材料",
@@ -8458,6 +8458,22 @@
       "avatar": "资源/消息列表美化/草莓信箱[蝴蝶结]主页朋友圈聊天室美化/.avatar.png",
       "ownerHash": "9840628ff5f4d01a8a3aad435eade27791b624164c9cb2815513a424987ac5f7",
       "updatedAt": "2026-09-22T23:36:25+08:00"
+    },
+    {
+      "folder": "游戏",
+      "name": "meowdoku",
+      "dirName": "meowdoku",
+      "type": "dir",
+      "path": "资源/游戏/meowdoku",
+      "files": [
+        "资源/游戏/meowdoku/一色一猫.html"
+      ],
+      "images": [],
+      "description": "可以跟char互动的一个小游戏，当然互动消耗api\n\n\n用的是git开源的一个项目导入的\n\n\n好玩的话可以去真实手机应用商店下载meowdoku，或者微信小程序也有类似的叫每日方块或者什么高玩数独",
+      "author": "mimimiaomiao",
+      "avatar": "资源/游戏/meowdoku/.avatar.png",
+      "ownerHash": "799ce50b2c5e525d815f0eca02c54749a89e29cb21d1e61617a942a76b45229c",
+      "updatedAt": "2026-12-16T14:17:01+09:00"
     },
     {
       "folder": "游戏",
