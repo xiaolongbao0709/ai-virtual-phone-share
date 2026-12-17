@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T14:58:59.943Z",
+  "generatedAt": "2026-12-17T20:03:33.641Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -25,7 +25,7 @@
     },
     {
       "name": "全局主题",
-      "count": 28
+      "count": 29
     },
     {
       "name": "剧情预设及正则",
@@ -3535,6 +3535,25 @@
       "avatar": "资源/全局主题/水色/.avatar.png",
       "ownerHash": "039af75efda3b1a0ba536b59c77cc2e2603d5a91c80b5420ec4cdf75305d12d2",
       "updatedAt": "2026-09-04T19:43:58+08:00"
+    },
+    {
+      "folder": "全局主题",
+      "name": "海滨水雾玻璃",
+      "dirName": "海滨水雾玻璃",
+      "type": "dir",
+      "path": "资源/全局主题/海滨水雾玻璃",
+      "files": [
+        "资源/全局主题/海滨水雾玻璃/seashoremist.zip"
+      ],
+      "images": [
+        "资源/全局主题/海滨水雾玻璃/QQ_2026-12-18_03-58-56.png",
+        "资源/全局主题/海滨水雾玻璃/QQ_2026-12-18_03-59-07.png"
+      ],
+      "description": "海滨水雾玻璃全局主题。",
+      "author": "Nenar",
+      "avatar": "资源/全局主题/海滨水雾玻璃/.avatar.png",
+      "ownerHash": "156f9913752a7193f39ee6352ba1011cfd4388c2d6332d517fbf1819f503f9d8",
+      "updatedAt": "2026-12-18T05:00:28+09:00"
     },
     {
       "folder": "全局主题",
