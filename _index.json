@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-19T10:23:06.542Z",
+  "generatedAt": "2026-12-19T13:13:30.335Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -49,7 +49,7 @@
     },
     {
       "name": "应用反馈（与应用作者沟通渠道）",
-      "count": 11
+      "count": 12
     },
     {
       "name": "快捷指令模版",
@@ -7870,6 +7870,20 @@
       "avatar": "资源/应用反馈（与应用作者沟通渠道）/许愿可以选择线下生成内容的历史版本/.avatar.png",
       "ownerHash": "665326c02f148787908eaa0c808ee8a0cdac7f0d240b3d5e443bff7920683472",
       "updatedAt": "2026-10-11T15:08:26+08:00"
+    },
+    {
+      "folder": "应用反馈（与应用作者沟通渠道）",
+      "name": "许愿生图能上传user参考图",
+      "dirName": "许愿生图能上传user参考图",
+      "type": "dir",
+      "path": "资源/应用反馈（与应用作者沟通渠道）/许愿生图能上传user参考图",
+      "files": [],
+      "images": [],
+      "description": "",
+      "author": "",
+      "avatar": "",
+      "ownerHash": "7456f6be79f28efc8524849b2ba61bed37b61368adf52d1f435c942224bb3ca3",
+      "updatedAt": "2026-12-19T22:10:07+09:00"
     },
     {
       "folder": "应用反馈（与应用作者沟通渠道）",
