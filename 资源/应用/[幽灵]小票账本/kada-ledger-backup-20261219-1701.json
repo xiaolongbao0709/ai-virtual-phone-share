@@ -1,0 +1,219 @@
+{
+  "app": "kada-ledger",
+  "format": "kada-ledger-backup",
+  "version": 1,
+  "exportedAt": "2026-12-19T09:01:08.383Z",
+  "meta": {
+    "sound": true,
+    "theme": {
+      "preset": "cream",
+      "colors": {
+        "bg": "#efe5cf",
+        "panel": "#fffaf0",
+        "ink": "#24352c",
+        "accent": "#a94a20",
+        "mint": "#1b7a67",
+        "warn": "#8a5a00",
+        "danger": "#b33e2d",
+        "paper": "#fff8e3",
+        "paperInk": "#37251a"
+      }
+    },
+    "roleReceipts": {
+      "enabled": true,
+      "targetIds": [
+        "char_1797451744530_h5m8n"
+      ],
+      "askReply": true
+    }
+  },
+  "categories": [
+    {
+      "id": "exp-food",
+      "type": "expense",
+      "name": "餐饮",
+      "icon": "food",
+      "sort": 1,
+      "active": true
+    },
+    {
+      "id": "exp-transit",
+      "type": "expense",
+      "name": "交通",
+      "icon": "transit",
+      "sort": 2,
+      "active": true
+    },
+    {
+      "id": "exp-shop",
+      "type": "expense",
+      "name": "购物",
+      "icon": "shop",
+      "sort": 3,
+      "active": true
+    },
+    {
+      "id": "exp-home",
+      "type": "expense",
+      "name": "居家",
+      "icon": "home",
+      "sort": 4,
+      "active": true
+    },
+    {
+      "id": "exp-fun",
+      "type": "expense",
+      "name": "娱乐",
+      "icon": "fun",
+      "sort": 5,
+      "active": true
+    },
+    {
+      "id": "exp-health",
+      "type": "expense",
+      "name": "医疗",
+      "icon": "health",
+      "sort": 6,
+      "active": true
+    },
+    {
+      "id": "exp-study",
+      "type": "expense",
+      "name": "学习",
+      "icon": "study",
+      "sort": 7,
+      "active": true
+    },
+    {
+      "id": "exp-gift",
+      "type": "expense",
+      "name": "人情",
+      "icon": "gift",
+      "sort": 8,
+      "active": true
+    },
+    {
+      "id": "exp-phone",
+      "type": "expense",
+      "name": "通讯",
+      "icon": "phone",
+      "sort": 9,
+      "active": true
+    },
+    {
+      "id": "exp-other",
+      "type": "expense",
+      "name": "其他",
+      "icon": "other",
+      "sort": 10,
+      "active": true
+    },
+    {
+      "id": "inc-salary",
+      "type": "income",
+      "name": "工资",
+      "icon": "banknote",
+      "sort": 1,
+      "active": true
+    },
+    {
+      "id": "inc-bonus",
+      "type": "income",
+      "name": "奖金",
+      "icon": "star",
+      "sort": 2,
+      "active": true
+    },
+    {
+      "id": "inc-work",
+      "type": "income",
+      "name": "兼职",
+      "icon": "work",
+      "sort": 3,
+      "active": true
+    },
+    {
+      "id": "inc-invest",
+      "type": "income",
+      "name": "理财",
+      "icon": "invest",
+      "sort": 4,
+      "active": true
+    },
+    {
+      "id": "inc-reimburse",
+      "type": "income",
+      "name": "报销",
+      "icon": "reimburse",
+      "sort": 5,
+      "active": true
+    },
+    {
+      "id": "inc-redpacket",
+      "type": "income",
+      "name": "红包",
+      "icon": "envelope",
+      "sort": 6,
+      "active": true
+    },
+    {
+      "id": "inc-other",
+      "type": "income",
+      "name": "其他",
+      "icon": "other",
+      "sort": 7,
+      "active": true
+    }
+  ],
+  "transactions": [
+    {
+      "id": "tx-mxu6jp78-f96d7b1d68cb",
+      "type": "expense",
+      "amountCents": 1780,
+      "categoryId": "exp-food",
+      "note": "买杂粮米和酱油",
+      "occurredOn": "2026-12-19",
+      "receiptNo": "K261219-002",
+      "madeAt": "2026-12-19T08:53:29.300Z"
+    },
+    {
+      "id": "tx-mxu6is6j-baf2af38e45f",
+      "type": "expense",
+      "amountCents": 1605,
+      "categoryId": "exp-food",
+      "note": "买菜",
+      "occurredOn": "2026-12-19",
+      "receiptNo": "K261219-001",
+      "madeAt": "2026-12-19T08:52:46.507Z"
+    },
+    {
+      "id": "tx-mxszas9k-5109687d7fdd",
+      "type": "expense",
+      "amountCents": 1200,
+      "categoryId": "exp-food",
+      "note": "吃饭",
+      "occurredOn": "2026-12-18",
+      "receiptNo": "K261218-002",
+      "madeAt": "2026-12-18T12:42:49.880Z"
+    },
+    {
+      "id": "tx-mxsz38yu-6f35e083d033",
+      "type": "expense",
+      "amountCents": 1320,
+      "categoryId": "exp-transit",
+      "note": "打车回家",
+      "occurredOn": "2026-12-18",
+      "receiptNo": "K261218-001",
+      "madeAt": "2026-12-18T12:36:58.278Z"
+    }
+  ],
+  "budgets": [
+    {
+      "id": "budget-mxu6jy5c-38d6b597dc3f",
+      "month": "2026-12",
+      "kind": "total",
+      "categoryId": null,
+      "amountCents": 45000
+    }
+  ]
+}
