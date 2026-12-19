@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T20:03:33.641Z",
+  "generatedAt": "2026-12-19T10:23:06.542Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -41,7 +41,7 @@
     },
     {
       "name": "应用",
-      "count": 181
+      "count": 182
     },
     {
       "name": "应用bug改善",
@@ -4714,6 +4714,23 @@
       "avatar": "资源/应用/[幽灵]健康/.avatar.png",
       "ownerHash": "4c5a389c9b5a488af6c850b9573f167bd072aa6b1d5a4c2884f314e05e1ca5e5",
       "updatedAt": "2026-08-18T09:51:40+08:00"
+    },
+    {
+      "folder": "应用",
+      "name": "[幽灵]小票账本",
+      "dirName": "[幽灵]小票账本",
+      "type": "dir",
+      "path": "资源/应用/[幽灵]小票账本",
+      "files": [
+        "资源/应用/[幽灵]小票账本/kada-ledger-README.md",
+        "资源/应用/[幽灵]小票账本/kada-ledger-backup-20261219-1701.json"
+      ],
+      "images": [],
+      "description": "基本是为了撕小票票这个饺子醋而诞生的。像素风格。\n功能主要是围绕记账展开。\n包含记录，消费支出，规划预算，每周每月的消费总结，修改界面颜色，可以导入到聊天窗口，可以自选聊天对象。\n毫无人工痕迹。和dsh一起搓的\n可以先看一下README。",
+      "author": "土豆豆",
+      "avatar": "",
+      "ownerHash": "50f53e8f534eb36e10bb41e56e8ca924799ce1ced757e07b25ad8fb9ba478861",
+      "updatedAt": "2026-12-19T19:19:42+09:00"
     },
     {
       "folder": "应用",
