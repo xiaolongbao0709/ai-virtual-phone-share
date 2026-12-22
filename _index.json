@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T12:24:23.805Z",
+  "generatedAt": "2026-12-22T10:54:17.811Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -41,7 +41,7 @@
     },
     {
       "name": "应用",
-      "count": 183
+      "count": 184
     },
     {
       "name": "应用bug改善",
@@ -5816,6 +5816,22 @@
       "avatar": "资源/应用/和char一起听歌吧！/.avatar.png",
       "ownerHash": "1137a99526186e1662e0ab23a5d6d60d9d57fbff61b3e3a4b0cbac0e40eed3d0",
       "updatedAt": "2026-12-15T23:38:24+09:00"
+    },
+    {
+      "folder": "应用",
+      "name": "咔嚓大头贴",
+      "dirName": "咔嚓大头贴",
+      "type": "dir",
+      "path": "资源/应用/咔嚓大头贴",
+      "files": [
+        "资源/应用/咔嚓大头贴/咔嚓大头贴.zip"
+      ],
+      "images": [],
+      "description": "和char一起拍大头贴吧！\n吃到了便宜的生图api故搓之\n自测是没问题的，如有问题请反馈",
+      "author": "祁岚",
+      "avatar": "",
+      "ownerHash": "c36ba74c3ec240c06f2561ce242842dd2518e3ad42cf80af06d730d46f8a31ba",
+      "updatedAt": "2026-12-22T19:50:08+09:00"
     },
     {
       "folder": "应用",
