@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-22T10:54:17.811Z",
+  "generatedAt": "2026-12-22T12:40:22.827Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -21,7 +21,7 @@
     },
     {
       "name": "世界书",
-      "count": 20
+      "count": 21
     },
     {
       "name": "全局主题",
@@ -3077,6 +3077,22 @@
       "avatar": "资源/世界书/反催促与边界感——by琪琪/.avatar.png",
       "ownerHash": "cc2f898c09ee47f422d3ac18dbf3425f78e624dbc0c0032dc008f4b068c0373d",
       "updatedAt": "2026-11-28T00:09:10+09:00"
+    },
+    {
+      "folder": "世界书",
+      "name": "年下版本char的调情与sweet talk by物候期",
+      "dirName": "年下版本char的调情与sweet talk by物候期",
+      "type": "dir",
+      "path": "资源/世界书/年下版本char的调情与sweet talk by物候期",
+      "files": [
+        "资源/世界书/年下版本char的调情与sweet talk by物候期/【v2.0 · 年下版本char的调情与sweet talk】by物候期.docx"
+      ],
+      "images": [],
+      "description": "",
+      "author": "",
+      "avatar": "",
+      "ownerHash": "3444506ab32b3610988d52f001ccbabac10f5fff64d2a5bdd10a920aa5878f70",
+      "updatedAt": "2026-12-22T21:37:13+09:00"
     },
     {
       "folder": "世界书",
