@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T06:50:16.996Z",
+  "generatedAt": "2026-12-23T09:19:56.228Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -5824,12 +5824,14 @@
       "files": [
         "资源/应用/咔嚓大头贴/咔嚓大头贴.zip"
       ],
-      "images": [],
+      "images": [
+        "资源/应用/咔嚓大头贴/IMG_2507.png"
+      ],
       "description": "和char一起拍大头贴吧！\n吃到了便宜的生图api故搓之\n自测是没问题的，如有问题请反馈\n代码方面感谢小砚\n12.23添加竖格大头贴",
       "author": "祁岚",
       "avatar": "",
       "ownerHash": "c36ba74c3ec240c06f2561ce242842dd2518e3ad42cf80af06d730d46f8a31ba",
-      "updatedAt": "2026-12-23T10:31:19+09:00"
+      "updatedAt": "2026-12-23T18:16:32+09:00"
     },
     {
       "folder": "应用",
