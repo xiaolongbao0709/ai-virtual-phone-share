@@ -3,7 +3,7 @@ export default {
     id: "netease-listen-together",
     name: "仿网易云一起听 · 暗听/白噪",
     apiVersion: 1,
-    version: "5.6.0",
+    version: "5.9.0",
     author: "散遍温柔和Gemini",
     description: "网易云一起听全套聊天室美化，仅对勾选聊天室生效，支持暗听/白噪一键切换、头像尺寸与仅首条显示、点击语音秒数转文字、累计时长持久化与全部弹窗适配",
     permissions: ["chat.read"],
@@ -183,6 +183,11 @@ export default {
       if (typeof name !== "string") return "";
       return name
         .trim()
+        .replace(/^(?:[\[【(（]\s*线下\s*[\]】)）]|线下)[\s·•\-—:|：]*/, "")
+        .replace(
+          /(?:[\s·•\-—:|：]*[\[【(（]?\s*(?:对方正在输入中?|正在输入中?|输入中|对方正在打字|正在打字|对方正在讲话|正在讲话|对方正在说话|正在说话|对方正在回复|正在回复|对方正在思考|正在思考)[.。…·\s]*[\]】)）]?\s*)+$/,
+          ""
+        )
         .replace(/^(?:[\[【(（]\s*线下\s*[\]】)）]|线下)[\s·•\-—:|：]*/, "")
         .trim();
     }
@@ -430,7 +435,7 @@ export default {
         return { name, avatar, isGroup };
       }
 
-      return { sessions, resolveSession };
+      return { sessions, contacts, characters, contactById, charById, resolveSession };
     }
 
     ctx.ui.injectCSS(`
@@ -2193,6 +2198,29 @@ export default {
         height: 100% !important;
         background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'><circle cx='12' cy='12' r='8.5' stroke='rgba(36,38,44,0.84)' stroke-width='1.5'/><rect x='8.7' y='8.2' width='2.2' height='7.6' rx='1' fill='rgba(36,38,44,0.88)'/><rect x='13.1' y='8.2' width='2.2' height='7.6' rx='1' fill='rgba(36,38,44,0.88)'/></svg>") center / 23px 23px no-repeat !important;
       }
+     @keyframes ne-lt-stop-spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      .chat-room-wrapper.ne-lt-room-active .chat-input-bar[data-ne-composer="1"] [data-ne-act="reply"][data-ne-stop="1"]::after,
+      .chat-room-wrapper.ne-lt-room-active .chat-input-bar[data-ne-composer="1"][data-ne-offline="1"][data-ne-offline-stop="1"]:not([data-ne-typing="1"]) [data-ne-stop-btn="1"]::after {
+        content: "" !important;
+        position: absolute !important;
+        inset: 0 !important;
+        border-radius: 50% !important;
+        pointer-events: none !important;
+        will-change: transform !important;
+        animation: ne-lt-stop-spin 2.6s linear infinite !important;
+      }
+      .chat-room-wrapper.ne-lt-room-active[data-ne-theme="night"] .chat-input-bar[data-ne-composer="1"] [data-ne-act="reply"][data-ne-stop="1"]::after,
+      .chat-room-wrapper.ne-lt-room-active[data-ne-theme="night"] .chat-input-bar[data-ne-composer="1"][data-ne-offline="1"][data-ne-offline-stop="1"]:not([data-ne-typing="1"]) [data-ne-stop-btn="1"]::after {
+        background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' fill='none'><defs><linearGradient id='g' x1='19' y1='1.5' x2='30.25' y2='32.41' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='rgb(255,104,114)' stop-opacity='0'/><stop offset='0.52' stop-color='rgb(255,104,114)' stop-opacity='0.24'/><stop offset='1' stop-color='rgb(255,104,114)' stop-opacity='0.66'/></linearGradient></defs><circle cx='19' cy='19' r='17.5' stroke='rgb(255,104,114)' stroke-opacity='0.14' stroke-width='1.2'/><path d='M 19 1.5 A 17.5 17.5 0 0 1 30.25 32.41' stroke='url(%23g)' stroke-width='1.55' stroke-linecap='round'/></svg>") center / 100% 100% no-repeat !important;
+      }
+      .chat-room-wrapper.ne-lt-room-active[data-ne-theme="day"] .chat-input-bar[data-ne-composer="1"] [data-ne-act="reply"][data-ne-stop="1"]::after,
+      .chat-room-wrapper.ne-lt-room-active[data-ne-theme="day"] .chat-input-bar[data-ne-composer="1"][data-ne-offline="1"][data-ne-offline-stop="1"]:not([data-ne-typing="1"]) [data-ne-stop-btn="1"]::after {
+        background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38' fill='none'><defs><linearGradient id='g' x1='19' y1='1.5' x2='30.25' y2='32.41' gradientUnits='userSpaceOnUse'><stop offset='0' stop-color='rgb(228,84,96)' stop-opacity='0'/><stop offset='0.52' stop-color='rgb(228,84,96)' stop-opacity='0.2'/><stop offset='1' stop-color='rgb(228,84,96)' stop-opacity='0.56'/></linearGradient></defs><circle cx='19' cy='19' r='17.5' stroke='rgb(228,84,96)' stroke-opacity='0.13' stroke-width='1.2'/><path d='M 19 1.5 A 17.5 17.5 0 0 1 30.25 32.41' stroke='url(%23g)' stroke-width='1.55' stroke-linecap='round'/></svg>") center / 100% 100% no-repeat !important;
+      }
+
 
       .chat-room-wrapper.ne-lt-room-active .chat-input-bar[data-ne-composer="1"] [data-ne-act="plus"] {
         right: 2px !important;
@@ -2659,27 +2687,152 @@ export default {
       return { roomEl, domTitle, charAvatar, userAvatar };
     }
 
+    function isEntityDeletedOrHidden(obj) {
+      if (!obj || typeof obj !== "object") return false;
+      return Boolean(
+        obj.deleted === true ||
+          obj.isDeleted === true ||
+          obj.hidden === true ||
+          obj.isHidden === true ||
+          obj.hiddenInList === true ||
+          obj.archived === true ||
+          obj.isArchived === true ||
+          obj.removed === true ||
+          obj.isRemoved === true ||
+          obj.dissolved === true ||
+          obj.isDissolved === true ||
+          obj.visible === false ||
+          obj.showInList === false ||
+          obj.inMessageList === false ||
+          obj.deletedAt
+      );
+    }
+
+    function isOrphanedSession(session, isGroup, dir) {
+      if (!session || typeof session !== "object") return true;
+      if (isEntityDeletedOrHidden(session)) return true;
+      if (isGroup) return false;
+
+      const hasContacts = dir.contacts.length > 0;
+      const hasChars = dir.characters.length > 0;
+      if (!hasContacts && !hasChars) return false;
+
+      for (const k of ["contactId", "contact_id"]) {
+        const raw = session[k];
+        if (raw !== undefined && raw !== null && String(raw).trim()) {
+          const ref = String(raw).trim();
+          const ct = dir.contactById.get(ref);
+          if (ct) {
+            if (isEntityDeletedOrHidden(ct)) return true;
+            if (hasChars) {
+              const chFk =
+                ct.characterId || ct.charId || ct.cardId || ct.character_id || ct.char_id;
+              if (chFk !== undefined && chFk !== null && String(chFk).trim()) {
+                const ch = dir.charById.get(String(chFk).trim());
+                if (!ch || isEntityDeletedOrHidden(ch)) return true;
+              }
+            }
+          } else {
+            const chDirect = dir.charById.get(ref);
+            if (!chDirect || isEntityDeletedOrHidden(chDirect)) return true;
+          }
+        }
+      }
+
+      if (hasChars) {
+        for (const k of ["characterId", "charId", "cardId", "character_id", "char_id"]) {
+          const raw = session[k];
+          if (raw !== undefined && raw !== null && String(raw).trim()) {
+            const ch = dir.charById.get(String(raw).trim());
+            if (!ch || isEntityDeletedOrHidden(ch)) return true;
+          }
+        }
+      }
+
+      return false;
+    }
+
+    function hasSessionMessageActivity(session, msgCount) {
+      if (msgCount > 0) return true;
+      if (!session || typeof session !== "object") return false;
+      if (
+        session.pinned === true ||
+        session.isPinned === true ||
+        session.isTop === true ||
+        session.top === true ||
+        session.sticky === true
+      ) {
+        return true;
+      }
+      for (const k of ["messageCount", "msgCount", "unreadCount", "unread"]) {
+        if (Number(session[k]) > 0) return true;
+      }
+      for (const k of [
+        "lastMessage",
+        "lastMsg",
+        "lastMessageText",
+        "lastMessageContent",
+        "lastContent",
+        "lastText",
+        "preview",
+        "snippet",
+        "lastMessageId",
+      ]) {
+        const v = session[k];
+        if (typeof v === "string" && v.trim()) return true;
+        if (v && typeof v === "object" && (v.content || v.text || v.id || v.mediaType)) {
+          return true;
+        }
+      }
+      return msgCount < 0;
+    }
+
     async function getAllChatrooms() {
       const nameCache = await readStore(STORAGE_NAMES, {});
-      const { sessions, resolveSession } = await loadDirectory();
+      const dir = await loadDirectory();
+      const { sessions, resolveSession } = dir;
       const list = [];
       const seen = new Set();
+      const liveIds = new Set();
+      const canReadMsgs = Boolean(ctx.data.messages && typeof ctx.data.messages.list === "function");
 
       for (const s of sessions) {
         if (!s || !s.id) continue;
         const id = String(s.id);
+        liveIds.add(id);
         if (seen.has(id)) continue;
-        seen.add(id);
+
         const info = resolveSession(s, nameCache);
+        if (isOrphanedSession(s, info.isGroup, dir)) continue;
+
+        let msgCount = -1;
+        if (canReadMsgs) {
+          try {
+            const res = await Promise.resolve(ctx.data.messages.list(id));
+            if (Array.isArray(res)) msgCount = res.length;
+            else if (res && Array.isArray(res.items)) msgCount = res.items.length;
+            else if (res && Array.isArray(res.list)) msgCount = res.list.length;
+            else if (res && Array.isArray(res.data)) msgCount = res.data.length;
+          } catch {}
+        }
+        if (!hasSessionMessageActivity(s, msgCount)) continue;
+
+        seen.add(id);
         list.push({ id, name: info.name, isGroup: info.isGroup });
       }
-      for (const [id, cachedName] of Object.entries(nameCache || {})) {
-        const cleanCached = stripOfflinePrefix(cachedName);
-        if (!seen.has(id) && cleanCached) {
-          seen.add(id);
-          list.push({ id, name: cleanCached, isGroup: false });
+
+      if (liveIds.size > 0 && nameCache && typeof nameCache === "object") {
+        let dirty = false;
+        const cleaned = { ...nameCache };
+        for (const id of Object.keys(cleaned)) {
+          if (!liveIds.has(id)) {
+            delete cleaned[id];
+            dirty = true;
+          }
         }
+        if (dirty) writeStore(STORAGE_NAMES, cleaned);
       }
+
       return list;
     }
 
@@ -2756,7 +2909,8 @@ export default {
       };
 
       const renderList = () => {
-        countEl.textContent = `${selectedSet.size}/${rooms.length}`;
+        const activeSelectedCount = rooms.filter((r) => selectedSet.has(r.id)).length;
+        countEl.textContent = `${activeSelectedCount}/${rooms.length}`;
         clearBtn.style.display = keyword ? "inline-flex" : "none";
         listEl.innerHTML = "";
 
