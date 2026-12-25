@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T12:57:58.744Z",
+  "generatedAt": "2026-12-25T16:14:07.868Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -22,6 +22,10 @@
     {
       "name": "世界书",
       "count": 20
+    },
+    {
+      "name": "二改版",
+      "count": 1
     },
     {
       "name": "全局主题",
@@ -3262,6 +3266,22 @@
       "avatar": "资源/世界书/📓死亡笔记🍎（附带几个角色卡）/.avatar.png",
       "ownerHash": "59dd22e9f7840ae23fd44214fab087dab099af2cfe648e7efe3f0867f8fbb527",
       "updatedAt": "2026-09-24T15:34:02+08:00"
+    },
+    {
+      "folder": "二改版",
+      "name": "二改float",
+      "dirName": "二改float",
+      "type": "dir",
+      "path": "资源/二改版/二改float",
+      "files": [
+        "资源/二改版/二改float/链接.docx"
+      ],
+      "images": [],
+      "description": "主要功能\n- **社交聊天**：私聊、群聊、朋友圈、语音和视频通话、表情包、红包转账。角色有记忆、作息和关系变化。\n- **仿真应用**：小红书、Twitter、购物、音乐、阅读、日历、短信，还有可以翻看角色手机的“查手机”。这些是应用内的模拟版本，不是接入了真实平台。\n- **剧情玩法**：剧情模式、视觉小说（“漫卷”）、地图冒险、访谈杂志（“在场”）、交换日记、时光胶囊、便签墙等。\n- **创作与扩展**：角色卡、世界书、预设、正则、应用市场（可用 SDK 自己写 App）、小游戏、聊天插件、3D 场景搭建。\n- **个性化**：主题、壁纸、桌面组件、自定义 CSS，可以像 App 一样添加到手机主屏幕（PWA）。\n\n\n**技术与使用方式**\n\n\n- 用 Next.js 15、React 19 和 TypeScript 开发，3D 部分用 Three.js，云端功能依赖 Supabase。\n- 它**不内置 AI 模型**，需要你在设置里填自己的 API（支持 OpenAI 兼容接口、Anthropic、Gemini）。\n- 聊天记录、日记等默认存在浏览器本地，清缓存会丢，建议定期备份。聊天内容在生成回复时仍会发给你配置的 AI 服务商。\n- 可部署到 Vercel 或 Netlify。个人自用可开启单机模式（`NEXT_PUBLIC_SELF_HOSTED_MODE=true",
+      "author": "尾骨痣（bl属性用了倒霉18代",
+      "avatar": "资源/二改版/二改float/.avatar.png",
+      "ownerHash": "1d9cea70e311b630e92234fd8993a1076198434564b88f424df0aba8970847f4",
+      "updatedAt": "2026-12-26T01:11:05+09:00"
     },
     {
       "folder": "全局主题",
