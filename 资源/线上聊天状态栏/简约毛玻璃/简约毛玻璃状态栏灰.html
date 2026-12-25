@@ -1,0 +1,81 @@
+<style>
+  body{margin:0;background:transparent;font:14px/1.7 -apple-system,system-ui,sans-serif;color:#1a1a1a}
+  .card{
+    background:rgba(255,255,255,.42);
+    backdrop-filter:blur(18px) saturate(150%);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+    border:1px solid rgba(255,255,255,.6);
+    border-radius:16px;
+    box-shadow:0 4px 18px rgba(0,0,0,.06);
+    padding:14px 16px;
+    overflow:hidden;
+  }
+  .title{font-weight:700;font-size:14px;margin-bottom:10px;color:#1a1a1a}
+  .panel{
+    background:rgba(255,255,255,.35);
+    border:1px solid rgba(255,255,255,.55);
+    border-radius:12px;
+    padding:10px 12px;
+    margin-bottom:12px;
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+  }
+  .row{display:flex;align-items:center;gap:8px;font-size:13px;margin:5px 0;color:#1a1a1a}
+  .label{width:48px;flex:none;color:#1a1a1a}
+  .track{flex:1;height:7px;background:rgba(0,0,0,.08);border-radius:999px;overflow:hidden}
+  .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#c8c8c8,#8c8c8c)}
+  .val{width:28px;text-align:right;font-size:12px;color:#1a1a1a}
+  .body{font-size:14.5px;line-height:1.85;color:#1a1a1a;white-space:pre-wrap}
+  .sig{text-align:right;font-size:12px;color:#666;margin-top:8px}
+</style>
+
+<div class="card" id="app"></div>
+
+<script>
+(function(){
+  var raw = window.STATUS_RAW || "";
+  var d = {};
+  raw.split(/\r?\n/).forEach(function(line){
+    var i = line.indexOf("=");
+    if(i < 1) return;
+    var k = line.slice(0,i).trim();
+    var v = line.slice(i+1).trim();
+    d[k] = v;
+  });
+
+  var app = document.getElementById("app");
+  function el(tag, cls, txt){
+    var e = document.createElement(tag);
+    if(cls) e.className = cls;
+    if(txt != null) e.textContent = txt;
+    return e;
+  }
+
+  // 标题
+  app.appendChild(el("div","title","内心独白"));
+
+  // 数值面板
+  var panel = el("div","panel");
+  [["好感度",d["好感度"]],["占有欲",d["占有欲"]],["焦虑值",d["焦虑值"]],["心情值",d["心情值"]]]
+    .forEach(function(item){
+      var name = item[0], val = parseInt(item[1]||0,10);
+      if(isNaN(val)) val = 0;
+      var row = el("div","row");
+      row.appendChild(el("div","label",name));
+      var track = el("div","track");
+      var fill = el("div","fill");
+      fill.style.width = Math.max(0,Math.min(100,val)) + "%";
+      track.appendChild(fill);
+      row.appendChild(track);
+      row.appendChild(el("div","val",String(val)));
+      panel.appendChild(row);
+    });
+  app.appendChild(panel);
+
+  // 独白正文
+  app.appendChild(el("div","body", d["内心独白"]||""));
+
+  // 签名
+  if(d["签名"]) app.appendChild(el("div","sig","— " + d["签名"]));
+})();
+</script>
