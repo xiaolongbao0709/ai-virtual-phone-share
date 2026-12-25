@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-24T23:12:54.552Z",
+  "generatedAt": "2026-12-25T04:56:52.826Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -85,7 +85,7 @@
     },
     {
       "name": "线上聊天状态栏",
-      "count": 33
+      "count": 34
     },
     {
       "name": "线下正则",
@@ -11101,6 +11101,24 @@
       "avatar": "资源/线上聊天状态栏/病历状态栏/.avatar.png",
       "ownerHash": "2413d3f1b7ac7351a31a964e60b2669f07429fa3cdc45ba1fae1b99fb6efb32b",
       "updatedAt": "2026-08-26T11:24:34+08:00"
+    },
+    {
+      "folder": "线上聊天状态栏",
+      "name": "简约毛玻璃",
+      "dirName": "简约毛玻璃",
+      "type": "dir",
+      "path": "资源/线上聊天状态栏/简约毛玻璃",
+      "files": [
+        "资源/线上聊天状态栏/简约毛玻璃/简约毛玻璃状态栏灰.html"
+      ],
+      "images": [
+        "资源/线上聊天状态栏/简约毛玻璃/Screenshot_20261225_115809_app.floatphone.shell_edit_101.jpg"
+      ],
+      "description": "不喜欢太花哨又不喜欢原本的，所以做了一个，\n在聊天里更改\n\n\n\n输出契约：\n内心独白=<一句内心想法>\n好感度=<0-100的数字>\n占有欲=<0-100的数字>\n焦虑值=<0-100的数字>\n心情值=<0-100的数字>\n签名=<角色名或署名>",
+      "author": "拜托",
+      "avatar": "",
+      "ownerHash": "c425f7cbd5a74ef7c7a522e3137d1c57b8f9b62f98cfd93a7996ac3c28c5128c",
+      "updatedAt": "2026-12-25T13:53:02+09:00"
     },
     {
       "folder": "线上聊天状态栏",
