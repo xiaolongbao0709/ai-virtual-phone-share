@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T15:40:31.212Z",
+  "generatedAt": "2026-12-27T18:05:46.239Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -85,7 +85,7 @@
     },
     {
       "name": "线上美化",
-      "count": 73
+      "count": 74
     },
     {
       "name": "线上聊天状态栏",
@@ -10021,6 +10021,22 @@
       "avatar": "资源/线上美化/奶蓝芝士[星星]/.avatar.png",
       "ownerHash": "c76d001b2c70156ba8e7cd67192a641e1dc8a44e4c1472151374999d68b5c934",
       "updatedAt": "2026-10-05T00:02:55+08:00"
+    },
+    {
+      "folder": "线上美化",
+      "name": "捉鬼师后日谈小秦气泡",
+      "dirName": "捉鬼师后日谈小秦气泡",
+      "type": "dir",
+      "path": "资源/线上美化/捉鬼师后日谈小秦气泡",
+      "files": [],
+      "images": [
+        "资源/线上美化/捉鬼师后日谈小秦气泡/1000020413.jpg"
+      ],
+      "description": "小秦老师的专属聊天气泡，方便各位捉鬼妹更有代入感。",
+      "author": "粘糕主理人",
+      "avatar": "",
+      "ownerHash": "210f185b41054c4a95ea3d349e0af26090b1be791cced8ea69d64df236b0be69",
+      "updatedAt": "2026-12-28T03:02:58+09:00"
     },
     {
       "folder": "线上美化",
