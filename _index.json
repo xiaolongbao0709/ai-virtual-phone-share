@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-26T16:50:53.123Z",
+  "generatedAt": "2026-12-27T01:33:32.485Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -53,7 +53,7 @@
     },
     {
       "name": "应用反馈（与应用作者沟通渠道）",
-      "count": 13
+      "count": 14
     },
     {
       "name": "快捷指令模版",
@@ -7986,6 +7986,20 @@
       "avatar": "",
       "ownerHash": "781488aa822c6228f7d6d6913688772b4ecb9ae391d244084d727ab493344882",
       "updatedAt": "2026-12-24T19:55:12+09:00"
+    },
+    {
+      "folder": "应用反馈（与应用作者沟通渠道）",
+      "name": "番外只能保存100个",
+      "dirName": "番外只能保存100个",
+      "type": "dir",
+      "path": "资源/应用反馈（与应用作者沟通渠道）/番外只能保存100个",
+      "files": [],
+      "images": [],
+      "description": "番外怎么只能100条，多的会被顶掉😭请多加一些吧\n玩的停不下来",
+      "author": "K",
+      "avatar": "",
+      "ownerHash": "eb8629cf871874ba4aaa7dc48bf518ccbf95034b2a3b6bc7e62dc8b8be56a67c",
+      "updatedAt": "2026-12-27T10:30:03+09:00"
     },
     {
       "folder": "应用反馈（与应用作者沟通渠道）",
