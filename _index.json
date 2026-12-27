@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T18:05:46.239Z",
+  "generatedAt": "2026-12-27T18:13:21.340Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -85,11 +85,11 @@
     },
     {
       "name": "线上美化",
-      "count": 74
+      "count": 73
     },
     {
       "name": "线上聊天状态栏",
-      "count": 34
+      "count": 35
     },
     {
       "name": "线下正则",
@@ -10024,22 +10024,6 @@
     },
     {
       "folder": "线上美化",
-      "name": "捉鬼师后日谈小秦气泡",
-      "dirName": "捉鬼师后日谈小秦气泡",
-      "type": "dir",
-      "path": "资源/线上美化/捉鬼师后日谈小秦气泡",
-      "files": [],
-      "images": [
-        "资源/线上美化/捉鬼师后日谈小秦气泡/1000020413.jpg"
-      ],
-      "description": "小秦老师的专属聊天气泡，方便各位捉鬼妹更有代入感。",
-      "author": "粘糕主理人",
-      "avatar": "",
-      "ownerHash": "210f185b41054c4a95ea3d349e0af26090b1be791cced8ea69d64df236b0be69",
-      "updatedAt": "2026-12-28T03:02:58+09:00"
-    },
-    {
-      "folder": "线上美化",
       "name": "春日樱",
       "dirName": "春日樱",
       "type": "dir",
@@ -10600,6 +10584,24 @@
       "avatar": "资源/线上美化/黑白红/.avatar.png",
       "ownerHash": "399610b526381ffe701e1ef5470ffbbd23e0bdd78da58eed769f6ec26ac9895d",
       "updatedAt": "2026-09-21T14:05:30+08:00"
+    },
+    {
+      "folder": "线上聊天状态栏",
+      "name": "(秦梧属性)小秦气泡",
+      "dirName": "(秦梧属性)小秦气泡",
+      "type": "dir",
+      "path": "资源/线上聊天状态栏/(秦梧属性)小秦气泡",
+      "files": [
+        "资源/线上聊天状态栏/(秦梧属性)小秦气泡/小秦气泡.docx"
+      ],
+      "images": [
+        "资源/线上聊天状态栏/(秦梧属性)小秦气泡/1000020413.jpg"
+      ],
+      "description": "为了方便各位捉鬼妹代入，搓了一个小秦老师的气泡。",
+      "author": "粘糕主理人。",
+      "avatar": "",
+      "ownerHash": "210f185b41054c4a95ea3d349e0af26090b1be791cced8ea69d64df236b0be69",
+      "updatedAt": "2026-12-28T03:05:45+09:00"
     },
     {
       "folder": "线上聊天状态栏",
