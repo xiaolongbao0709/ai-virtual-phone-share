@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T00:42:41.368Z",
+  "generatedAt": "2026-12-28T12:19:37.143Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -97,7 +97,7 @@
     },
     {
       "name": "表情包",
-      "count": 17
+      "count": 18
     },
     {
       "name": "资源集市美化",
@@ -11481,6 +11481,22 @@
       "avatar": "",
       "ownerHash": "b4f8122c2c864ab59b9b44d3ac94bc675d36ed06adce337dbbaa28b94d488a99",
       "updatedAt": "2026-09-19T01:08:22+08:00"
+    },
+    {
+      "folder": "表情包",
+      "name": "呆猫八条",
+      "dirName": "呆猫八条",
+      "type": "dir",
+      "path": "资源/表情包/呆猫八条",
+      "files": [
+        "资源/表情包/呆猫八条/呆猫八条by澄.docx"
+      ],
+      "images": [],
+      "description": "",
+      "author": "小崔渡边伞",
+      "avatar": "资源/表情包/呆猫八条/.avatar.png",
+      "ownerHash": "187cb1af70738cdd2876d4d99f2ffb04d87907d3f8eb94384e3ee7389ce43b17",
+      "updatedAt": "2026-12-28T21:15:58+09:00"
     },
     {
       "folder": "表情包",
