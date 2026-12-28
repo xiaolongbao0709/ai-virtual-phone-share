@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T12:19:37.143Z",
+  "generatedAt": "2026-12-28T14:08:18.129Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -97,7 +97,7 @@
     },
     {
       "name": "表情包",
-      "count": 18
+      "count": 19
     },
     {
       "name": "资源集市美化",
@@ -11408,6 +11408,22 @@
       "avatar": "资源/表情包/jibi酱表情包/.avatar.png",
       "ownerHash": "cab08ff47709ab8ed6ccec9b5e31cfe380683e91334358926e59d42dcc0a47c9",
       "updatedAt": "2026-10-14T17:54:51+08:00"
+    },
+    {
+      "folder": "表情包",
+      "name": "kumo和kuro",
+      "dirName": "kumo和kuro",
+      "type": "dir",
+      "path": "资源/表情包/kumo和kuro",
+      "files": [
+        "资源/表情包/kumo和kuro/kumo和kuro by澄.txt"
+      ],
+      "images": [],
+      "description": "",
+      "author": "小崔渡边伞",
+      "avatar": "资源/表情包/kumo和kuro/.avatar.png",
+      "ownerHash": "187cb1af70738cdd2876d4d99f2ffb04d87907d3f8eb94384e3ee7389ce43b17",
+      "updatedAt": "2026-12-28T23:04:54+09:00"
     },
     {
       "folder": "表情包",
