@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T14:08:18.129Z",
+  "generatedAt": "2026-12-30T13:59:55.587Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -9,7 +9,7 @@
     },
     {
       "name": "Js插件",
-      "count": 106
+      "count": 107
     },
     {
       "name": "MCP",
@@ -1615,6 +1615,27 @@
       "avatar": "",
       "ownerHash": "e6c50f6be29a84651ff5172c1149b4f53c44b6f91d9e9de5cb2f6c09528e67d0",
       "updatedAt": "2026-09-20T19:16:37+08:00"
+    },
+    {
+      "folder": "Js插件",
+      "name": "网易云音乐 一起听[音符]",
+      "dirName": "网易云音乐 一起听[音符]",
+      "type": "dir",
+      "path": "资源/Js插件/网易云音乐 一起听[音符]",
+      "files": [
+        "资源/Js插件/网易云音乐 一起听[音符]/网易云音乐插件.js"
+      ],
+      "images": [
+        "资源/Js插件/网易云音乐 一起听[音符]/IMG_0424.png",
+        "资源/Js插件/网易云音乐 一起听[音符]/IMG_0425.png",
+        "资源/Js插件/网易云音乐 一起听[音符]/IMG_0426.png",
+        "资源/Js插件/网易云音乐 一起听[音符]/IMG_0427.png"
+      ],
+      "description": "和豆包老师搓了一个一起听歌的插件\n实现边听边聊 开保活退到后台不断连\n网易云地址填小笼包老师的地址就好\n一切按自己的喜好做的 不定时更新 敬请期待",
+      "author": "可丽饼",
+      "avatar": "",
+      "ownerHash": "9513e264a6366c34aac41042a44b4bf38aed76d4e7d2d64e098b3531e29e03c9",
+      "updatedAt": "2026-12-30T22:56:57+09:00"
     },
     {
       "folder": "Js插件",
