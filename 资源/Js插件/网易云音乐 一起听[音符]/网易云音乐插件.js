@@ -393,7 +393,7 @@ export default {
     id: "netease-music-apple",
     name: "网易云音乐",
     apiVersion: 1,
-    version: "1.4.1",
+    version: "1.5.0",
     author: "可丽饼",
     description: "仿 Apple Music 版面的网易云播放器：填地址扫码登录、看自己歌单、邀请角色一起听",
     permissions: ["chat.read", "ai"],
@@ -457,6 +457,7 @@ export default {
       cur: null,
       playing: false,
       loadingSong: false,
+      audioId: null, /* 音频元素里真正装着的歌 id，用来防止“显示 A 却在放 B” */
       lrc: [],
       lrcIdx: -1,
       room: null,
@@ -622,8 +623,37 @@ export default {
     }
 
     let playToken = 0;
+    let skipTries = 0;
+    let errTries = {};
 
-    async function playSong(song, list, index) {
+    /* 把音频元素彻底清空：避免“上一步的歌”留在 src 里，被误当成当前歌播放 */
+    function clearAudio() {
+      try {
+        audio.pause();
+      } catch (e) {}
+      try {
+        audio.removeAttribute("src");
+        audio.load();
+      } catch (e) {}
+      S.audioId = null;
+    }
+
+    /* 这首放不了就自动找下一首，最多连跳 3 首，防止一条坏队列无限转 */
+    function autoSkip(why) {
+      if (S.queue.length > 1 && skipTries < 3) {
+        skipTries++;
+        S.idx = (S.idx + 1) % S.queue.length;
+        toast(why + "，自动换下一首");
+        setTimeout(() => {
+          if (S.queue[S.idx]) playSong(S.queue[S.idx], null, -1);
+        }, 700);
+      } else {
+        skipTries = 0;
+        toast(why + "，先停在这儿，稍后点播放再试");
+      }
+    }
+
+    async function playSong(song, list, index, resumePos) {
       if (!song) return;
       const token = ++playToken;
       if (list) {
@@ -653,11 +683,24 @@ export default {
         const d = (r && r.data && r.data[0]) || null;
         S.loadingSong = false;
         if (!d || !d.url) {
-          toast("《" + song.name + "》没有可播的音源（VIP 或没版权），换一首");
+          clearAudio();
           renderAll();
+          autoSkip("《" + song.name + "》没有可播的音源（VIP 或没版权）");
           return;
         }
         audio.src = d.url;
+        S.audioId = String(song.id);
+        skipTries = 0;
+        if (resumePos > 2) {
+          const seekBack = () => {
+            try {
+              const dd = audio.duration || 0;
+              audio.currentTime = dd > 1 ? Math.min(resumePos, dd - 1) : resumePos;
+            } catch (e) {}
+          };
+          if (audio.readyState >= 1) seekBack();
+          else audio.addEventListener("loadedmetadata", seekBack, { once: true });
+        }
         try {
           await audio.play();
         } catch (e) {
@@ -667,7 +710,10 @@ export default {
       } catch (e) {
         if (token !== playToken) return;
         S.loadingSong = false;
-        toast(e.message || "播放失败");
+        clearAudio();
+        renderAll();
+        autoSkip(e.message || "播放失败");
+        return;
       }
       renderAll();
     }
@@ -749,6 +795,7 @@ export default {
         if (d && d.url) {
           pendingSeek = last.pos || 0;
           audio.src = d.url;
+          S.audioId = String(last.id);
           const seek = () => {
             try {
               const d = audio.duration || 0;
@@ -795,9 +842,17 @@ export default {
     }
 
     function togglePlay() {
-      if (!audio.src) {
-        if (S.queue.length) playSong(S.queue[Math.max(0, S.idx)], null, -1);
-        else toast("先去挑一首歌");
+      const curId = S.cur && S.cur.id ? String(S.cur.id) : "";
+      const loaded = !!audio.src && curId && String(S.audioId) === curId;
+      /* 音频里的歌和屏幕上显示的不是同一首（音源没取到/换歌失败过），一律重新加载当前这首 */
+      if (!loaded) {
+        if (!S.queue.length) {
+          if (S.cur && S.cur.id) playSong(S.cur, null, -1);
+          else toast("先去挑一首歌");
+          return;
+        }
+        const i = S.idx >= 0 ? S.idx : 0;
+        playSong(S.queue[i], null, -1);
         return;
       }
       if (audio.paused) audio.play().catch(() => {});
@@ -830,8 +885,46 @@ export default {
       next(true);
     });
     audio.addEventListener("error", () => {
-      if (audio.src) toast("这首歌播放出错，跳下一首");
+      if (!audio.src) return;
+      const id = S.cur && S.cur.id ? String(S.cur.id) : "";
+      const pos = audio.currentTime || 0;
+      /* 音源链接有有效期，放着放着会断：同一首只重取一次，接着原位置放 */
+      if (id && String(S.audioId) === id && (errTries[id] || 0) < 1) {
+        errTries[id] = 1;
+        clearAudio();
+        toast("音源断了，重新取一下");
+        playSong(S.cur, null, -1, pos);
+        return;
+      }
+      clearAudio();
+      renderAll();
+      autoSkip("这首歌的链接失效了");
     });
+    /* 网络卡住（连接断了但没报错）时，9 秒内没恢复就重连一次，接着原位置放 */
+    let stallT = null;
+    const killStall = () => {
+      if (!stallT) return;
+      try {
+        ctx.system.timers.clearTimeout(stallT);
+      } catch (e) {}
+      stallT = null;
+    };
+    audio.addEventListener("waiting", () => {
+      killStall();
+      stallT = ctx.system.timers.setTimeout(() => {
+        stallT = null;
+        if (!S.playing || !audio.src || audio.readyState >= 3) return;
+        const id = S.cur && S.cur.id ? String(S.cur.id) : "";
+        if (!id || String(S.audioId) !== id) return;
+        if ((errTries[id] || 0) >= 1) return;
+        errTries[id] = 1;
+        const pos = audio.currentTime || 0;
+        clearAudio();
+        toast("网络卡住了，重新连一下");
+        playSong(S.cur, null, -1, pos);
+      }, 9000);
+    });
+    audio.addEventListener("playing", killStall);
     audio.addEventListener("timeupdate", () => {
       const d = audio.duration || 0;
       const t = audio.currentTime || 0;
@@ -3387,8 +3480,9 @@ export default {
             return "";
           }
           if (/^播放|继续|放吧|play/i.test(b)) {
-            if (audio.src) audio.play().catch(() => {});
-            else if (S.queue.length) playSong(S.queue[Math.max(0, S.idx)], S.queue, Math.max(0, S.idx));
+            if (audio.src && audio.paused && S.cur && String(S.audioId) === String(S.cur.id)) audio.play().catch(() => {});
+            else if (S.queue.length) playSong(S.queue[Math.max(0, S.idx)], null, -1);
+            else if (S.cur && S.cur.id) playSong(S.cur, null, -1);
             return "";
           }
           if (/取消红心|取消喜欢/.test(b)) {
