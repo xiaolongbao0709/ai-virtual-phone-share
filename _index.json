@@ -1,7 +1,7 @@
 {
   "schema": "ai_phone_share_index",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T08:49:03.434Z",
+  "generatedAt": "2026-12-31T19:34:49.024Z",
   "folders": [
     {
       "name": "A 重要须知（自部署版请查看）",
@@ -29,7 +29,7 @@
     },
     {
       "name": "全局主题",
-      "count": 30
+      "count": 31
     },
     {
       "name": "剧情预设及正则",
@@ -3322,6 +3322,24 @@
       "avatar": "资源/二改版/二改float/.avatar.png",
       "ownerHash": "1d9cea70e311b630e92234fd8993a1076198434564b88f424df0aba8970847f4",
       "updatedAt": "2026-12-26T02:31:27+09:00"
+    },
+    {
+      "folder": "全局主题",
+      "name": "August[星星]TS[雪花]蓝",
+      "dirName": "August[星星]TS[雪花]蓝",
+      "type": "dir",
+      "path": "资源/全局主题/August[星星]TS[雪花]蓝",
+      "files": [
+        "资源/全局主题/August[星星]TS[雪花]蓝/蓝色.zip"
+      ],
+      "images": [
+        "资源/全局主题/August[星星]TS[雪花]蓝/1000069692.jpg"
+      ],
+      "description": "\"Wanting was enough. For me it was enough.\"\n部分图标仿IOS，只改了自己用得比较多的部分。纯自用存档，随意二改。",
+      "author": "甜虾",
+      "avatar": "资源/全局主题/August[星星]TS[雪花]蓝/.avatar.png",
+      "ownerHash": "52cb9bc250700e4473daaea108aa2237fe555c90ce07fd83d77a95ad8ec35288",
+      "updatedAt": "2027-01-01T04:31:42+09:00"
     },
     {
       "folder": "全局主题",
