@@ -300,6 +300,19 @@ const CSS = `
 .nm-achrow .pb{height:4px;border-radius:2px;background:rgba(255,255,255,.09);margin-top:7px;overflow:hidden}
 .nm-achrow .pb i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#fa233b,#ff7a8a)}
 .nm-achrow .v{font-size:11px;color:rgba(255,255,255,.42);white-space:nowrap}
+.nm-achgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.nm-achcard{position:relative;border-radius:16px;padding:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);overflow:hidden}
+.nm-achcard.on{background:linear-gradient(155deg,rgba(250,35,59,.22),rgba(250,35,59,.04));border-color:rgba(250,35,59,.42)}
+.nm-achcard .ic{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;opacity:.5}
+.nm-achcard.on .ic{background:rgba(250,35,59,.22);opacity:1}
+.nm-achcard .n{font-size:12.5px;font-weight:600;margin-top:9px;letter-spacing:.2px}
+.nm-achcard .s{font-size:10.5px;color:rgba(255,255,255,.42);margin-top:3px;line-height:1.45;min-height:28px}
+.nm-achcard .pb{height:3px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}
+.nm-achcard .pb i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#fa233b,#ff7a8a)}
+.nm-achcard .v{font-size:10px;color:rgba(255,255,255,.4);margin-top:5px}
+.nm-achcard .ok{position:absolute;right:10px;top:10px;width:18px;height:18px;border-radius:50%;background:linear-gradient(160deg,#ff3b5c,#e0133a);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.nm-achnext{margin:2px 0 12px;padding:12px 14px;border-radius:14px;background:rgba(250,35,59,.1);border:1px solid rgba(250,35,59,.2);font-size:11.5px;color:rgba(255,255,255,.68);line-height:1.5}
+.nm-achnext b{color:#ff5773}
 .nm-cmt{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.06)}
 .nm-cmt-u{display:flex;align-items:center;gap:9px}
 .nm-cmt-av{width:32px;height:32px;border-radius:50%;background:#3a3a40 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex:0 0 auto}
@@ -393,7 +406,7 @@ export default {
     id: "netease-music-apple",
     name: "网易云音乐",
     apiVersion: 1,
-    version: "1.5.0",
+    version: "1.6.0",
     author: "可丽饼",
     description: "仿 Apple Music 版面的网易云播放器：填地址扫码登录、看自己歌单、邀请角色一起听",
     permissions: ["chat.read", "ai"],
@@ -444,8 +457,11 @@ export default {
       } catch (e) {}
     })();
 
+    /* 全局单例：宿主如果把这个插件在同一页面里挂了两次，也只共用一份状态和一个音频对象，不会出现两份声音 */
+    const GS = typeof globalThis !== "undefined" ? globalThis : window;
+
     /* ----------------------------- 状态 ----------------------------- */
-    const S = {
+    const S = GS.__nmState || (GS.__nmState = {
       apiBase: "",
       cookie: "",
       profile: null,
@@ -469,7 +485,7 @@ export default {
       authFail: false,
       passMap: {}, // 每首歌完整播完的遍数
       passReady: false, // 当前歌已听满两遍，等 TA 来问
-    };
+    });
 
     const REG = new Map();
     let REGN = 0;
@@ -495,7 +511,8 @@ export default {
     /* 音频对象：宿主环境万一禁用 Audio，也不能让整个插件挂掉 */
     let audio;
     try {
-      audio = new Audio();
+      audio = GS.__nmAudio || new Audio();
+      GS.__nmAudio = audio;
       audio.preload = "auto";
       audio.volume = 1;
     } catch (e) {
@@ -625,6 +642,25 @@ export default {
     let playToken = 0;
     let skipTries = 0;
     let errTries = {};
+    /* 想不想放（用户意图）与“被浏览器拦了”——后台起播被拦时靠这两条自动接上 */
+    let wantPlay = false;
+    let blockedPlay = false;
+
+    /* 任何一次落到插件里的手势、或者切回前台，都把该放的歌接着放起来 */
+    function audioResume() {
+      if (!wantPlay || !S.cur || !S.cur.id) return;
+      const id = String(S.cur.id);
+      if (!audio.src || String(S.audioId) !== id) {
+        playSong(S.cur, null, -1);
+        return;
+      }
+      if (!audio.paused) return;
+      audio.play()
+        .then(() => {
+          blockedPlay = false;
+        })
+        .catch(() => {});
+    }
 
     /* 把音频元素彻底清空：避免“上一步的歌”留在 src 里，被误当成当前歌播放 */
     function clearAudio() {
@@ -663,6 +699,11 @@ export default {
       setCur(song);
       histPush(song);
       bumpStat("songs", 1);
+      try {
+        const hh = new Date().getHours();
+        if (hh < 5) bumpStat("night", 1);
+        else if (hh < 9) bumpStat("early", 1);
+      } catch (e) {}
       markDay();
       S.comments = [];
       if (S.cur && S.cur.id) {
@@ -691,6 +732,7 @@ export default {
         audio.src = d.url;
         S.audioId = String(song.id);
         skipTries = 0;
+        wantPlay = true;
         if (resumePos > 2) {
           const seekBack = () => {
             try {
@@ -703,8 +745,19 @@ export default {
         }
         try {
           await audio.play();
+          blockedPlay = false;
         } catch (e) {
-          toast("播放被系统拦了，点一下播放键");
+          /* 后台（聊天页里）起播常被浏览器拦掉：记下来，等你一碰插件就自动接上 */
+          blockedPlay = true;
+          toast("《" + song.name + "》已排好，打开插件会自动开始放");
+          [1200, 3000, 6000].forEach((ms) => {
+            ctx.system.timers.setTimeout(() => {
+              if (!blockedPlay || !wantPlay || audio.src !== d.url || !audio.paused) return;
+              audio.play().then(() => {
+                blockedPlay = false;
+              }).catch(() => {});
+            }, ms);
+          });
         }
         loadLyric(song.id);
       } catch (e) {
@@ -841,7 +894,12 @@ export default {
       playSong(S.queue[S.idx], null, -1);
     }
 
+    let lastToggleAt = 0;
     function togglePlay() {
+      /* 一次点击被宿主触发了两次时会“暂停又立刻播放”，这里挡掉 320ms 内的重复 */
+      const now = Date.now();
+      if (now - lastToggleAt < 320) return;
+      lastToggleAt = now;
       const curId = S.cur && S.cur.id ? String(S.cur.id) : "";
       const loaded = !!audio.src && curId && String(S.audioId) === curId;
       /* 音频里的歌和屏幕上显示的不是同一首（音源没取到/换歌失败过），一律重新加载当前这首 */
@@ -855,8 +913,22 @@ export default {
         playSong(S.queue[i], null, -1);
         return;
       }
-      if (audio.paused) audio.play().catch(() => {});
-      else audio.pause();
+      if (audio.paused) {
+        wantPlay = true;
+        audio.play().catch(() => {});
+      } else {
+        pauseNow();
+      }
+    }
+
+    /* 停下：同时作废还在路上的“取音源 + 自动播放”，避免刚点暂停又自己响起来 */
+    function pauseNow() {
+      wantPlay = false;
+      blockedPlay = false;
+      playToken++;
+      try {
+        audio.pause();
+      } catch (e) {}
     }
 
     audio.addEventListener("play", () => {
@@ -873,18 +945,28 @@ export default {
       S.playing = false;
       renderAll();
     });
-    audio.addEventListener("ended", () => {
+    audio.addEventListener("ended", (ev) => {
+      /* 同一个音频被挂了两份监听时，只让第一份处理 */
+      if (ev) {
+        if (ev.__nmSeen) return;
+        ev.__nmSeen = true;
+      }
       try {
         if (S.cur) {
           const id = String(S.cur.id);
           const n = (S.passMap[id] || 0) + 1;
           S.passMap[id] = n;
+          if (n === 2) bumpStat("dbl", 1);
           if (n >= 2) S.passReady = true;
         }
       } catch (e) {}
       next(true);
     });
-    audio.addEventListener("error", () => {
+    audio.addEventListener("error", (ev) => {
+      if (ev) {
+        if (ev.__nmSeen) return;
+        ev.__nmSeen = true;
+      }
       if (!audio.src) return;
       const id = S.cur && S.cur.id ? String(S.cur.id) : "";
       const pos = audio.currentTime || 0;
@@ -909,7 +991,11 @@ export default {
       } catch (e) {}
       stallT = null;
     };
-    audio.addEventListener("waiting", () => {
+    audio.addEventListener("waiting", (ev) => {
+      if (ev) {
+        if (ev.__nmSeen) return;
+        ev.__nmSeen = true;
+      }
       killStall();
       stallT = ctx.system.timers.setTimeout(() => {
         stallT = null;
@@ -925,6 +1011,41 @@ export default {
       }, 9000);
     });
     audio.addEventListener("playing", killStall);
+
+    /* ---------- 后台起播被拦的兜底：一有手势就解锁并接上 ---------- */
+    const SILENT_WAV = "data:audio/wav;base64,UklGRkQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
+    let unlocked = !!GS.__nmUnlocked;
+    try {
+      const un = GS.__nmUnlock || new Audio(SILENT_WAV);
+      GS.__nmUnlock = un;
+      un.volume = 0.02;
+      un.addEventListener("ended", () => {
+        try {
+          un.pause();
+        } catch (e) {}
+      });
+      const wake = () => {
+        if (!unlocked) {
+          unlocked = true;
+          try {
+            un.play().then(() => {
+              GS.__nmUnlocked = true;
+            }).catch(() => {
+              unlocked = false;
+            });
+          } catch (e) {
+            unlocked = false;
+          }
+        }
+        audioResume();
+      };
+      document.addEventListener("pointerdown", wake, true);
+      document.addEventListener("touchstart", wake, true);
+      document.addEventListener("keydown", wake, true);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) audioResume();
+      });
+    } catch (e) {}
     audio.addEventListener("timeupdate", () => {
       const d = audio.duration || 0;
       const t = audio.currentTime || 0;
@@ -1117,6 +1238,8 @@ export default {
       renderBody();
       renderAll();
       if (ball) updateBall();
+      /* 点开插件本身就算一次手势：被拦在后台的播放立刻接上，不用再点播放键 */
+      audioResume();
     }
 
     function closeRoot() {
@@ -1367,6 +1490,8 @@ export default {
       if (el > 5000) {
         const map = tjAll();
         const rec = map[S.room.sessionId] || { total: 0, last: 0, visits: 0 };
+        /* 一起听次数＝「场次」：中间断掉超过一小时，回来就算新的一场 */
+        if (!rec.last || now - rec.last > 60 * 60000) rec.visits = (rec.visits || 0) + 1;
         rec.total = (rec.total || 0) + el;
         rec.last = now;
         map[S.room.sessionId] = rec;
@@ -1468,6 +1593,7 @@ export default {
       if (song) {
         try {
           await playSong(song, list, 0);
+          bumpStat("plans", 1);
           toast("到点了，开始放《" + song.name + "》");
         } catch (e) {
           toast("到点了，但这首没放出来（检查音源）");
@@ -1638,14 +1764,22 @@ export default {
     }
 
     const ACH = [
-      { id: "h5", name: "五小时", desc: "一起听满 5 小时", v: () => sumTj(), t: 5 * 3600e3, unit: "ms" },
-      { id: "h20", name: "二十小时", desc: "一起听满 20 小时", v: () => sumTj(), t: 20 * 3600e3, unit: "ms" },
-      { id: "h50", name: "五十小时", desc: "一起听满 50 小时", v: () => sumTj(), t: 50 * 3600e3, unit: "ms" },
-      { id: "h100", name: "一百小时", desc: "一起听满 100 小时", v: () => sumTj(), t: 100 * 3600e3, unit: "ms" },
-      { id: "v10", name: "十个晚上", desc: "累计 10 次一起听", v: () => visitsTotal(), t: 10, unit: "n" },
-      { id: "s100", name: "一百首歌", desc: "一起听过 100 首", v: () => statGet().songs || 0, t: 100, unit: "n" },
-      { id: "d3", name: "连着三天", desc: "连续 3 天打开听歌", v: () => streakDays(), t: 3, unit: "n" },
-      { id: "lk20", name: "二十颗红心", desc: "点过 20 次红心", v: () => statGet().likes || 0, t: 20, unit: "n" },
+      { id: "first", icon: "🎧", name: "耳机分你一半", desc: "第一次和他一起听", unitText: "次", v: () => visitsTotal(), t: 1, unit: "n" },
+      { id: "h5", icon: "⏳", name: "五小时没摘", desc: "累计一起听满 5 小时", v: () => sumTj(), t: 5 * 3600e3, unit: "ms" },
+      { id: "h20", icon: "🌙", name: "一整夜都在放", desc: "累计满 20 小时", v: () => sumTj(), t: 20 * 3600e3, unit: "ms" },
+      { id: "h50", icon: "🔗", name: "耳机线缠一起", desc: "累计满 50 小时", v: () => sumTj(), t: 50 * 3600e3, unit: "ms" },
+      { id: "h100", icon: "🛏️", name: "双耳同居", desc: "累计满 100 小时", v: () => sumTj(), t: 100 * 3600e3, unit: "ms" },
+      { id: "dbl", icon: "🔁", name: "同一首听两遍", desc: "让一首歌完整听两遍 3 次", unitText: "次", v: () => statGet().dbl || 0, t: 3, unit: "n" },
+      { id: "no3", icon: "✋", name: "我说再听会儿", desc: "拦下他换歌 3 次", unitText: "次", v: () => statGet().no || 0, t: 3, unit: "n" },
+      { id: "pick5", icon: "🎼", name: "歌单被他翻烂", desc: "他主动点歌 5 次", unitText: "次", v: () => statGet().picks || 0, t: 5, unit: "n" },
+      { id: "talk10", icon: "💬", name: "耳机里聊十句", desc: "点「让 TA 说两句」10 次", unitText: "次", v: () => statGet().talks || 0, t: 10, unit: "n" },
+      { id: "night", icon: "🌃", name: "凌晨还醒着", desc: "凌晨 0–5 点听过 10 首", unitText: "首", v: () => statGet().night || 0, t: 10, unit: "n" },
+      { id: "early", icon: "🌅", name: "清晨第一首", desc: "早上 5–9 点听过 3 首", unitText: "首", v: () => statGet().early || 0, t: 3, unit: "n" },
+      { id: "sleep3", icon: "😴", name: "被哄睡三回", desc: "睡眠定时到点停了 3 次", unitText: "次", v: () => statGet().sleeps || 0, t: 3, unit: "n" },
+      { id: "plan3", icon: "📌", name: "守约三回", desc: "每天固定到点自动开听 3 次", unitText: "次", v: () => statGet().plans || 0, t: 3, unit: "n" },
+      { id: "lk20", icon: "❤️", name: "二十颗红心", desc: "给他点过 20 次红心", unitText: "次", v: () => statGet().likes || 0, t: 20, unit: "n" },
+      { id: "s100", icon: "🎵", name: "一百首一起听", desc: "一起听过 100 首", unitText: "首", v: () => statGet().songs || 0, t: 100, unit: "n" },
+      { id: "d7", icon: "📅", name: "连着七天", desc: "连续 7 天打开听歌", unitText: "天", v: () => streakDays(), t: 7, unit: "n" },
     ];
     function achGet() {
       try {
@@ -1715,9 +1849,10 @@ export default {
         }
       } catch (e) {}
       try {
-        audio.pause();
+        pauseNow();
         audio.volume = 1;
       } catch (e) {}
+      bumpStat("sleeps", 1);
       toast("该睡了，音乐停了");
       if (S.room && S.room.sessionId) {
         genLine(sessionOf(S.room.sessionId), "放歌放到了睡觉时间，音乐停了。用一句话道晚安，20 字左右。")
@@ -1897,7 +2032,10 @@ export default {
       }
       askT = null;
       renderAsk();
-      if (!yes) return;
+      if (!yes) {
+        bumpStat("no", 1);
+        return;
+      }
       const idx = S.queue.findIndex((x) => String(x.id) === String(picked.id));
       playSong(picked, S.queue, idx >= 0 ? idx : 0);
       if (S.room && S.room.sessionId) {
@@ -1940,6 +2078,7 @@ export default {
         }
         const pick = songs[Math.floor(Math.random() * Math.min(3, songs.length))];
         await playSong(pick, songs, songs.indexOf(pick));
+        bumpStat("picks", 1);
         const line = await genLine(sessionOf(S.room.sessionId), "你刚刚给对方挑了《" + pick.name + "》—" + artistOf(pick) + "。用一句话说说为什么挑这首，20 字左右，别解释怎么挑的。");
         if (line) ctx.data.messages.push({ sessionId: S.room.sessionId, role: "assistant", content: line });
       } catch (e) {
@@ -1980,7 +2119,7 @@ export default {
               <div class="nm-stats">
                 <div><b>${durText(live)}</b><span>累计</span></div>
                 <div><b id="nm-tw-live">${durText(nowMs)}</b><span>本次</span></div>
-                <div><b>${rec.visits || 1}</b><span>一起听次数</span></div>
+                <div><b>${Math.max(1, rec.visits || 0)}</b><span>一起听场次</span></div>
               </div>
               <div class="nm-np">
                 <div class="cv" style="${cov ? "background-image:url(" + cov + "?param=120y120)" : ""}"></div>
@@ -2464,24 +2603,43 @@ export default {
 
     function openAch() {
       const got = achGet();
-      const row = (a) => {
+      const card = (a) => {
         const v = Math.max(0, a.v() || 0);
         const pct = Math.min(100, Math.round((v / a.t) * 100));
         const val = a.unit === "ms" ? hoursText(v) + " / " + hoursText(a.t) : v + " / " + a.t;
         const on = !!got[a.id];
         return (
-          '<div class="nm-achrow' + (on ? " on" : "") + '">' +
-          '<div class="bd">' + (on ? "✓" : "") + "</div>" +
-          '<div style="flex:1;min-width:0"><div class="n">' + a.name + '</div><div class="s">' + a.desc + "</div>" +
-          '<div class="pb"><i style="width:' + pct + '%"></i></div></div>' +
+          '<div class="nm-achcard' + (on ? " on" : "") + '">' +
+          (on ? '<div class="ok">✓</div>' : "") +
+          '<div class="ic">' + a.icon + "</div>" +
+          '<div class="n">' + esc(a.name) + "</div>" +
+          '<div class="s">' + esc(a.desc) + "</div>" +
+          '<div class="pb"><i style="width:' + pct + '%"></i></div>' +
           '<div class="v">' + val + "</div></div>"
         );
       };
       const unlocked = ACH.filter((a) => got[a.id]).length;
+      let next = null;
+      let nextPct = -1;
+      ACH.forEach((a) => {
+        if (got[a.id]) return;
+        const r = a.t ? Math.max(0, a.v() || 0) / a.t : 0;
+        if (r > nextPct) {
+          nextPct = r;
+          next = a;
+        }
+      });
+      let tip = "";
+      if (next) {
+        const rest = Math.max(0, next.t - (next.v() || 0));
+        const restTxt = next.unit === "ms" ? hoursText(rest) : Math.max(1, Math.ceil(rest)) + (next.unitText || "次");
+        tip = '<div class="nm-achnext">离你最近的一个：<b>' + esc(next.name) + "</b>，还差 " + restTxt + "。</div>";
+      }
       openSheet(
         '<div class="nm-shd"><b>成就 · ' + unlocked + "/" + ACH.length + '</b><div class="nm-hx" data-act="sheet-close">关闭</div></div>' +
-          '<div class="nm-note">累计一起听 ' + hoursText(sumTj()) + "，一共 " + visitsTotal() + " 次，连着 " + streakDays() + " 天。</div>" +
-          ACH.map(row).join("")
+          '<div class="nm-note">累计一起听 ' + hoursText(sumTj()) + "，一共 " + visitsTotal() + " 场，连着 " + streakDays() + " 天。</div>" +
+          tip +
+          '<div class="nm-achgrid">' + ACH.map(card).join("") + "</div>"
       );
     }
 
@@ -2571,29 +2729,6 @@ export default {
               .join("") +
             (list.length < total ? '<div class="nm-btn ghost" style="margin:14px 0 4px" data-act="cmt-more">再看 20 条</div>' : '<div class="nm-note">到底了</div>')
           : '<div class="nm-empty">这首歌还没有评论，或者你的 API 没开 /comment/music</div>');
-    }
-
-    function openAch() {
-      const got = achGet();
-      const row = (a) => {
-        const v = Math.max(0, a.v() || 0);
-        const pct = Math.min(100, Math.round((v / a.t) * 100));
-        const val = a.unit === "ms" ? hoursText(v) + " / " + hoursText(a.t) : v + " / " + a.t;
-        const on = !!got[a.id];
-        return (
-          '<div class="nm-achrow' + (on ? " on" : "") + '">' +
-          '<div class="bd">' + (on ? "✓" : "") + "</div>" +
-          '<div style="flex:1;min-width:0"><div class="n">' + a.name + '</div><div class="s">' + a.desc + "</div>" +
-          '<div class="pb"><i style="width:' + pct + '%"></i></div></div>' +
-          '<div class="v">' + val + "</div></div>"
-        );
-      };
-      const unlocked = ACH.filter((a) => got[a.id]).length;
-      openSheet(
-        '<div class="nm-shd"><b>成就 · ' + unlocked + "/" + ACH.length + '</b><div class="nm-hx" data-act="sheet-close">关闭</div></div>' +
-          '<div class="nm-note">累计一起听 ' + hoursText(sumTj()) + "，一共 " + visitsTotal() + " 次，连着 " + streakDays() + " 天。</div>" +
-          ACH.map(row).join("")
-      );
     }
 
     function openHist() {
@@ -2950,6 +3085,7 @@ export default {
         const map = tjAll();
         const rec = map[sid] || { total: 0, last: 0, visits: 0 };
         rec.visits = (rec.visits || 0) + 1;
+        rec.last = now0;
         rec.name = name;
         map[sid] = rec;
         tjSave(map);
@@ -3001,8 +3137,10 @@ export default {
         "。对方没说话，只是等你开口。用一到两句话随口说说这首歌，别写成分析，也别问“你怎么看”。";
       try {
         const clean = await genLine(S.room, prompt);
-        if (clean) ctx.data.messages.push({ sessionId: S.room.sessionId, role: "assistant", content: clean });
-        else toast("TA 走神了，再说一次");
+        if (clean) {
+          bumpStat("talks", 1);
+          ctx.data.messages.push({ sessionId: S.room.sessionId, role: "assistant", content: clean });
+        } else toast("TA 走神了，再说一次");
       } catch (e) {
         toast("TA 走神了，再说一次");
       }
@@ -3476,10 +3614,11 @@ export default {
             return "";
           }
           if (/暂停|停一下|pause/i.test(b)) {
-            audio.pause();
+            pauseNow();
             return "";
           }
           if (/^播放|继续|放吧|play/i.test(b)) {
+            wantPlay = true;
             if (audio.src && audio.paused && S.cur && String(S.audioId) === String(S.cur.id)) audio.play().catch(() => {});
             else if (S.queue.length) playSong(S.queue[Math.max(0, S.idx)], null, -1);
             else if (S.cur && S.cur.id) playSong(S.cur, null, -1);
