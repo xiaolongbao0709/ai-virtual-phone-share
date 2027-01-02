@@ -1,6 +1,13 @@
-// 悬浮球收纳盒 · v3.0.0 · 可丽饼
+// 悬浮球收纳盒 · v3.0.6 · 可丽饼
 // 更新内容：
-// 1. 单击 = 打开悬浮球；双击 = 弹出改名 / 还原菜单（取消长按，长按在真机上容易失败）
+// 1. 单击 = 打开悬浮球；双击 = 弹出改名字菜单（取消长按，长按在真机上容易失败）
+// 1.1 还原改成页面上的按钮：点「还原」进入勾选，选中哪几个就只还原哪几个
+// 1.2 删除已识别：不想要的球可以直接删掉，删过的以后不再被识别（可一键恢复）
+// 1.3 双击更稳：双击判定状态放面板级（面板刷新不会吃掉第二下）、窗口放宽到 400ms、
+//     手指晃动 16px 内不算拖动
+// 1.4 图标直接取球自己的：封面图 / svg / 背景图 / 图标字 / shadow DOM 里的图标，
+//     图片类优先（网易云音乐这种封面球能取到封面），满铺的进度环等细线图形不算图标
+// 1.5 封面随歌变：每轮扫描比对封面地址，换歌后图标跟着换；球被藏着时用屏幕外副本量尺寸
 // 2. 已收纳的球可以直接按住拖动换位置，拖动顺序会保存，重开还在
 // 3. 收纳状态持久化：重新打开小手机后，已收纳的照旧藏在收纳盒里，还原过的不会再被自动收走
 // 4. 横向网格一行五个、可改名、未收纳清单可手动收纳 / 一键全收
@@ -10,6 +17,7 @@ const PANEL_ID = "__plugin_float_dock_panel__";
 const ATTR_CAPTURED = "data-dock-captured";
 const STORE_KEY = "dockItems.v6";
 const POS_KEY = "dockPos.v6";
+const IGNORE_KEY = "dockIgnore.v6"; // 已删除（不再识别）的球：{ key, sig }
 
 const KNOWN_BALL_NAMES = [
   { match: (el) => el.classList.contains("asw-ball"), name: "多任务切换" },
@@ -181,6 +189,7 @@ const CSS = `
   gap: 11px 5px;
 }
 .dk-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -201,6 +210,27 @@ const CSS = `
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(56, 189, 248, 0.65);
 }
 .dk-card.dk-drop { box-shadow: inset 0 0 0 1.5px rgba(56, 189, 248, 0.8); }
+.dk-chk {
+  position: absolute;
+  top: 1px;
+  right: 4px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1.2px solid rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.35);
+  color: transparent;
+  font-size: 9px;
+  line-height: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.dk-selecting .dk-chk { display: flex; }
+.dk-card.dk-sel .dk-chk { background: #38bdf8; border-color: #38bdf8; color: #06202e; }
+.dk-card.dk-sel { background: rgba(56, 189, 248, 0.12); box-shadow: inset 0 0 0 1.5px rgba(56, 189, 248, 0.7); }
+.dk-body.dk-lock { overflow: hidden; }
 .dk-body.dk-lock { overflow: hidden; }
 .dk-ic {
   width: 42px;
@@ -217,8 +247,17 @@ const CSS = `
   color: #fff;
   flex-shrink: 0;
 }
-.dk-ic svg { width: 22px; height: 22px; }
-.dk-ic img { width: 100%; height: 100%; object-fit: cover; border-radius: 13px; }
+.dk-ic svg { width: 24px; height: 24px; }
+.dk-ic img { width: 76%; height: 76%; object-fit: contain; display: block; }
+.dk-ic i {
+  display: block;
+  width: 68%;
+  height: 68%;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 50%;
+}
 .dk-nm {
   width: 100%;
   font-size: 9.5px;
@@ -275,6 +314,7 @@ const CSS = `
 }
 .dk-row .dk-ic { width: 30px; height: 30px; border-radius: 9px; font-size: 12px; }
 .dk-row .dk-ic svg { width: 16px; height: 16px; }
+.dk-row .dk-ic i { width: 60%; height: 60%; }
 .dk-row-nm {
   flex: 1;
   min-width: 0;
@@ -295,6 +335,48 @@ const CSS = `
   cursor: pointer;
 }
 .dk-add:active { background: rgba(56, 189, 248, 0.34); }
+.dk-del {
+  flex-shrink: 0;
+  background: rgba(255, 69, 58, 0.13);
+  color: #ff8079;
+  border: 1px solid rgba(255, 69, 58, 0.26);
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.dk-del:active { background: rgba(255, 69, 58, 0.3); }
+.dk-ign {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.42);
+}
+.dk-acts {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 2px 0 0;
+}
+.dk-abtn {
+  flex: 1;
+  border: none;
+  border-radius: 11px;
+  padding: 11px 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+}
+.dk-abtn.danger { background: rgba(255, 69, 58, 0.16); color: #ff8079; }
+.dk-abtn:active { filter: brightness(1.3); }
 
 .dk-foot {
   flex-shrink: 0;
@@ -395,7 +477,7 @@ export default {
     id: "floating-ball-dock",
     name: "悬浮球收纳盒",
     apiVersion: 1,
-    version: "3.0.0",
+    version: "3.0.6",
     author: "可丽饼",
     description: "把各个插件的悬浮球统一收进一个抽屉，一行五个、可改名、可拖动排序，重启后还记得你收过哪些球。",
     settings: [
@@ -417,13 +499,19 @@ export default {
     const elKey = new WeakMap();
 
     let store = [];             // 持久化：{ key, name, order, enabled }
+    let ignored = [];           // 持久化：删掉的球，{ key, sig }，以后不再识别
     let hadStore = false;
     let adoptUntil = 0;         // 升级首启的过渡期：把页面现有的球先认领进来
 
     let isOpen = false;
     let showUncap = false;
+    let selectMode = false;
+    const selected = new Set();
     let panelDirty = false;
     let menuOpen = false;
+    let lastTapKey = "";        // 上一次单击的球 + 时间，用来判定双击（放面板级，重渲染不丢）
+    let lastTapAt = 0;
+    let tapTimer = null;
     let side = "right";
     let topRatio = 0.42;
     let observer = null;
@@ -460,6 +548,32 @@ export default {
         store = [];
       }
       if (!hadStore) adoptUntil = Date.now() + 9000;
+
+      try {
+        const raw = ctx.system.storage.get(IGNORE_KEY);
+        const arr = typeof raw === "string" ? JSON.parse(raw) : raw;
+        if (Array.isArray(arr)) {
+          ignored = arr
+            .filter((x) => x && typeof x.key === "string")
+            .map((x) => ({ key: x.key, sig: typeof x.sig === "string" ? x.sig : "" }));
+        }
+      } catch (_) {
+        ignored = [];
+      }
+    }
+
+    function saveIgnore() {
+      try { ctx.system.storage.set(IGNORE_KEY, JSON.stringify(ignored)); } catch (_) {}
+    }
+
+    /* 删过的球：同 key 或同款型号（signature 相同、编号不同）都算删过 */
+    function isIgnoredKey(key) {
+      for (const ig of ignored) {
+        if (ig.key === key) return true;
+        if (ig.sig && (key === ig.sig || key.indexOf(ig.sig + "~") === 0)) return true;
+        if (!ig.sig && key.indexOf(ig.key + "~") === 0) return true;
+      }
+      return false;
     }
 
     function saveStore() {
@@ -611,18 +725,237 @@ export default {
       return key;
     }
 
+    function isVisibleNode(n) {
+      try {
+        const cs = getComputedStyle(n);
+        if (cs.display === "none" || cs.visibility === "hidden") return false;
+        const r = n.getBoundingClientRect();
+        return r.width > 1 && r.height > 1;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    /* 直接用要收纳那颗球自己的图标：
+       svg / img / 背景图 / 图标字，挑面积最大、最居中的那个；都没有就用球自己的底色 */
     function iconOf(el) {
       try {
-        const svg = el.querySelector("svg");
-        if (svg) return svg.outerHTML;
-        const img = el.querySelector("img");
-        if (img && img.src) return '<img src="' + esc(img.src) + '" alt="">';
-        const txt = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
+        const box = el.getBoundingClientRect();
+        const cx = box.left + box.width / 2;
+        const cy = box.top + box.height / 2;
+        let bestScore = 0;
+        let bestHTML = "";
+        let bestWeak = false;
+
+        const consider = (html, r, kind, node) => {
+          if (!html) return;
+          const w = r.width;
+          const hgt = r.height;
+          if (w < 10 || hgt < 10) return;
+          if (box.width && (w > box.width * 1.15 || hgt > box.height * 1.15)) return;
+
+          let weight = kind === "img" ? 2.3 : kind === "bg" ? 2 : 1;
+          let cs = null;
+          try { cs = getComputedStyle(node); } catch (_) {}
+          const op = cs ? parseFloat(cs.opacity) : 1;
+          if (op <= 0.02) {
+            // 封面的 <img> 常常先 opacity:0 再淡入，别因为透明就丢掉；
+            // 其它透明的都是遮罩层，直接不要
+            if (kind === "img" || kind === "bg") weight *= 0.9;
+            else return;
+          } else if (op < 0.5) {
+            weight *= 0.5;
+          }
+          // 满铺在球上的细线 svg（进度环、波纹之类）不是图标
+          const coversAll = box.width && w >= box.width * 0.8 && hgt >= box.height * 0.8;
+          let strokeOnly = !cs || cs.fill === "none" || cs.fill === "rgba(0, 0, 0, 0)" || cs.fill === "transparent";
+          if (!strokeOnly && node && node.querySelectorAll) {
+            const shapes = Array.from(node.querySelectorAll("path,circle,rect,line,polyline,polygon,ellipse"));
+            if (shapes.length) {
+              strokeOnly = shapes.every((sh) => {
+                try {
+                  const c = getComputedStyle(sh);
+                  return c.fill === "none" || c.fill === "rgba(0, 0, 0, 0)" || c.fill === "transparent";
+                } catch (_) { return false; }
+              });
+            }
+          }
+          if (kind === "svg" && coversAll && strokeOnly) weight *= 0.15;
+
+          const d = Math.hypot(r.left + w / 2 - cx, r.top + hgt / 2 - cy);
+          const weak = weight < 0.5; // 满铺的细线图形（进度环之类）
+          const base = Math.min(w, hgt) * 2 + Math.min(w * hgt, 900) / 30 - d * 0.6;
+          const score = base * weight;
+          if (score > bestScore) { bestScore = score; bestHTML = html; bestWeak = weak; }
+        };
+
+        // 有些球是自定义元素，图标藏在 shadow DOM 里，这里一起翻出来
+        const all = [];
+        const walk = (root, depth) => {
+          let kids = [];
+          try { kids = root.querySelectorAll("*"); } catch (_) { kids = []; }
+          for (const k of kids) {
+            if (all.length > 240) return;
+            all.push(k);
+            if (depth < 3 && k.shadowRoot) walk(k.shadowRoot, depth + 1);
+          }
+        };
+        if (el.shadowRoot) walk(el.shadowRoot, 1);
+        walk(el, 0);
+        const nodes = all.filter((n) => /^(svg|img|picture|canvas|i|b|span|div)$/i.test(n.tagName));
+
+        for (const n of nodes) {
+          if (n.getAttribute(ATTR_CAPTURED) === "hidden") continue;
+          if (!isVisibleNode(n)) continue;
+          const r = n.getBoundingClientRect();
+          const tag = n.tagName.toLowerCase();
+          if (tag === "svg") {
+            const clone = n.cloneNode(true);
+            clone.removeAttribute("id");
+            clone.removeAttribute("class");
+            clone.removeAttribute("style");
+            clone.removeAttribute("aria-hidden");
+            // 原本靠外层 CSS 上色的，挪走后会掉色，这里把算出来的颜色钉进去
+            try {
+              const cs = getComputedStyle(n);
+              clone.style.color = cs.color;
+              if (cs.fill && cs.fill !== "none") clone.style.fill = cs.fill;
+              if (cs.stroke && cs.stroke !== "none") {
+                clone.style.stroke = cs.stroke;
+                clone.style.strokeWidth = cs.strokeWidth;
+              }
+            } catch (_) {}
+            consider(clone.outerHTML, r, "svg", n);
+          } else if (tag === "img" || tag === "picture") {
+            const src = (tag === "img" ? (n.currentSrc || n.src) : (n.querySelector("img") ? (n.querySelector("img").currentSrc || n.querySelector("img").src) : ""));
+            if (src) consider('<img src="' + esc(src) + '" alt="">', r, "img", n);
+          } else if (tag === "canvas") {
+            try { consider('<img src="' + n.toDataURL() + '" alt="">', r, "img", n); } catch (_) {}
+          } else {
+            let bg = "";
+            try { bg = getComputedStyle(n).backgroundImage || ""; } catch (_) {}
+            const m = bg && bg !== "none" ? bg.match(/url\(["']?(.*?)["']?\)/) : null;
+            if (m && m[1]) consider('<i style="background-image:url(&quot;' + esc(m[1]) + '&quot;)"></i>', r, "bg", n);
+          }
+        }
+
+        // 只剩满铺的细线图形时宁可不显示，改用球自己的样子（小图标是正常的，别误杀）
+        if (bestWeak && bestScore < 40) bestHTML = "";
+        if (bestHTML) return bestHTML;
+
+        // 球自己就是一张背景图
+        let ownBg = "";
+        try { ownBg = getComputedStyle(el).backgroundImage || ""; } catch (_) {}
+        const om = ownBg && ownBg !== "none" ? ownBg.match(/url\(["']?(.*?)["']?\)/) : null;
+        if (om && om[1]) return '<i style="background-image:url(&quot;' + esc(om[1]) + '&quot;)"></i>';
+
+        // 图标字（iconfont 通常画在 ::before / ::after 上）
+        const targets = [el].concat(Array.from(el.querySelectorAll("*")).slice(0, 30));
+        for (const t of targets) {
+          for (const pseudo of ["::before", "::after"]) {
+            let content = "";
+            try { content = getComputedStyle(t, pseudo).content || ""; } catch (_) {}
+            content = String(content).replace(/^["']|["']$/g, "").trim();
+            if (content && content !== "none" && content !== "normal" && content !== "''") {
+              return esc(content.slice(0, 2));
+            }
+          }
+        }
+
+        // 角标上的数字（消息数、条数）不是图标，纯数字/纯符号一律跳过
+        const looksLikeIcon = (t) => {
+          if (!t) return false;
+          const v = String(t).replace(/\s+/g, "");
+          if (!v) return false;
+          if (!/[\p{L}\p{S}]/u.test(v)) return false;
+          return !/^[\d#+\-\*×…·.,:;!?/]+$/.test(v);
+        };
+        let txt = "";
+        const textNodes = all.filter((n) => /^(span|i|b|div|em|strong)$/i.test(n.tagName));
+        let bestTxtScore = -1;
+        for (const n of textNodes) {
+          if (n.getAttribute(ATTR_CAPTURED) === "hidden") continue;
+          if (!isVisibleNode(n)) continue;
+          const t = (n.textContent || "").replace(/\s+/g, " ").trim();
+          if (t.length > 2 || !looksLikeIcon(t)) continue;
+          const r = n.getBoundingClientRect();
+          if (r.width < 6 || r.height < 6) continue;
+          const d = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy);
+          const sc = Math.min(r.width, r.height) * 2 - d * 0.6;
+          if (sc > bestTxtScore) { bestTxtScore = sc; txt = t; }
+        }
+        if (!txt) {
+          const own = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
+          if (own.length <= 2 && looksLikeIcon(own)) txt = own;
+        }
+        if (!txt) {
+          for (const n of all) {
+            if (!n.shadowRoot) continue;
+            const t = (n.shadowRoot.textContent || "").replace(/\s+/g, " ").trim();
+            if (t.length <= 2 && looksLikeIcon(t)) { txt = t; break; }
+          }
+        }
         if (txt) return esc(txt.slice(0, 2));
+
+        // 真的什么都没有：用球自己的底色画个小块，视觉上跟那颗球一致
+        let color = "";
+        let grad = "";
+        try {
+          const cs = getComputedStyle(el);
+          color = cs.backgroundColor && cs.backgroundColor !== "rgba(0, 0, 0, 0)" ? cs.backgroundColor : "";
+          grad = cs.backgroundImage && cs.backgroundImage.indexOf("gradient") >= 0 ? cs.backgroundImage : "";
+        } catch (_) {}
+        if (grad) return '<i style="background-image:' + esc(grad) + '"></i>';
+        if (color) return '<i style="background-color:' + esc(color) + '"></i>';
         return "•";
       } catch (_) {
         return "•";
       }
+    }
+
+    /* 球被藏起来时量不到尺寸：克隆一份到屏幕外（保持原尺寸）再取图标 */
+    function probeIcon(el) {
+      let clone = null;
+      try {
+        const rect = el.getBoundingClientRect();
+        clone = el.cloneNode(true);
+        clone.removeAttribute(ATTR_CAPTURED);
+        clone.style.position = "fixed";
+        clone.style.left = "-9999px";
+        clone.style.top = "0px";
+        clone.style.opacity = "0";
+        clone.style.zIndex = "-1";
+        clone.style.pointerEvents = "none";
+        if (!clone.style.width && rect.width > 0) clone.style.width = rect.width + "px";
+        if (!clone.style.height && rect.height > 0) clone.style.height = rect.height + "px";
+        document.body.appendChild(clone);
+        return iconOf(clone);
+      } catch (_) {
+        return "";
+      } finally {
+        if (clone && clone.parentNode) clone.parentNode.removeChild(clone);
+      }
+    }
+
+    function isArtIcon(html) {
+      return /^<img |^<i style="background-image/.test(String(html || ""));
+    }
+
+    /* 轻量版：只读图片/背景图地址，用来跟随封面变化（球被藏着也读得到） */
+    function liveArtSrc(el) {
+      try {
+        for (const im of el.querySelectorAll("img")) {
+          const src = im.currentSrc || im.getAttribute("src") || "";
+          if (src && src.length > 8) return src;
+        }
+        for (const n of el.querySelectorAll("div,span,i")) {
+          let bg = "";
+          try { bg = getComputedStyle(n).backgroundImage || ""; } catch (_) {}
+          const m = bg && bg !== "none" ? bg.match(/url\(["']?(.*?)["']?\)/) : null;
+          if (m && m[1] && m[1].length > 8) return m[1];
+        }
+      } catch (_) {}
+      return "";
     }
 
     function autoName(el, index) {
@@ -632,7 +965,9 @@ export default {
       const label = el.getAttribute("title") || el.getAttribute("aria-label") || el.getAttribute("data-label");
       if (label && label.trim()) return label.trim().slice(0, 14);
       const raw = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim();
-      if (raw && raw.length <= 12) return raw;
+      // 角标数量（"12"、"99+"）不是名字
+      const onlyNum = raw && !/[\p{L}\p{S}]/u.test(raw.replace(/\s+/g, ""));
+      if (raw && raw.length <= 12 && !onlyNum) return raw;
       return "悬浮球 #" + (index || 1);
     }
 
@@ -640,8 +975,16 @@ export default {
     function capture(el, key, entry, fallbackName) {
       const name = (entry && entry.name) || fallbackName || autoName(el, captured.size + 1);
       const prev = detected.get(key);
-      const iconHTML = (prev && prev.iconHTML) || iconOf(el);
-      captured.set(key, { key, el, name, iconHTML, entry, suppressUntil: 0 });
+      const existing = captured.get(key);
+      const prevIcon = (prev && prev.iconHTML) || (existing && existing.iconHTML) || "";
+      const freshIcon = iconOf(el);
+      const weakIcon = !prevIcon || prevIcon === "•" || prevIcon.length <= 6; // 之前只是文字/圆点兜底
+      const iconHTML = weakIcon && freshIcon ? freshIcon : prevIcon || freshIcon;
+      // 只有「图标本来就是图片/背景图」的球才跟随封面变化，避免小图标盖住主图标
+      const nowArt = liveArtSrc(el);
+      const artSrc = isArtIcon(iconHTML) ? nowArt : ((existing && existing.artSrc) || "");
+      const artSig = (existing && existing.artSig) || nowArt;
+      captured.set(key, { key, el, name, iconHTML, artSrc, artSig, entry, suppressUntil: 0 });
       detected.delete(key);
       el.setAttribute(ATTR_CAPTURED, "hidden");
       panelDirty = true;
@@ -668,6 +1011,62 @@ export default {
       return true;
     }
 
+    /* ---------------- 删除已识别 ---------------- */
+    function deleteItem(key) {
+      adoptUntil = 0; // 用户开始手动管理了，就不再自动认领新球
+      const item = captured.get(key);
+      const d = detected.get(key);
+      const el = (item && item.el) || (d && d.el) || null;
+      // 只按有区分度的特征记型号，别用 tag 这种太泛的，免得把同类别的球全删了
+      const rawSig = el ? signatureOf(el) : "";
+      const sig = rawSig && rawSig.indexOf("tag:") !== 0 ? rawSig : "";
+
+      if (el && el.isConnected) el.removeAttribute(ATTR_CAPTURED);
+      captured.delete(key);
+      detected.delete(key);
+
+      const idx = store.findIndex((e) => e.key === key);
+      if (idx >= 0) store.splice(idx, 1);
+
+      if (!isIgnoredKey(key)) {
+        ignored.push({ key, sig: sig || "" });
+        saveIgnore();
+      }
+      saveStore();
+      selected.delete(key);
+      panelDirty = true;
+      return true;
+    }
+
+    function deleteSelected() {
+      const keys = Array.from(selected);
+      if (!keys.length) {
+        try { ctx.ui.toast("先点选要删掉的球"); } catch (_) {}
+        return;
+      }
+      const n = keys.length;
+      for (const key of keys) deleteItem(key);
+      selected.clear();
+      selectMode = false;
+      panel.classList.remove("dk-selecting");
+      panelDirty = true;
+      renderPanel();
+      try { ctx.ui.toast("已删除 " + n + " 个，以后不再识别"); } catch (_) {}
+    }
+
+    function unignoreAll() {
+      const n = ignored.length;
+      ignored = [];
+      saveIgnore();
+      // 恢复识别只是「重新能被发现」，不该顺手又抢回盒子里，所以关掉首启认领窗口
+      adoptUntil = 0;
+      panelDirty = true;
+      scanBalls();
+      showUncap = true;
+      renderPanel();
+      try { ctx.ui.toast("已恢复识别 " + n + " 个"); } catch (_) {}
+    }
+
     function adoptDetected(key) {
       const d = detected.get(key);
       if (!d) return;
@@ -683,8 +1082,21 @@ export default {
       panelDirty = true;
     }
 
-    function renameItem(key, newName) {
-      const name = String(newName || "").trim().slice(0, 20);
+    function restoreSelected() {
+      const keys = Array.from(selected);
+      if (!keys.length) {
+        try { ctx.ui.toast("先点选要放回的球"); } catch (_) {}
+        return;
+      }
+      for (const key of keys) restoreItem(key);
+      selected.clear();
+      selectMode = false;
+      panel.classList.remove("dk-selecting");
+      panelDirty = true;
+      renderPanel();
+    }
+
+    function renameItem(key, newName) {      const name = String(newName || "").trim().slice(0, 20);
       if (!name) return;
       const entry = ensureEntry(key, name);
       entry.name = name;
@@ -698,6 +1110,7 @@ export default {
 
     function handleFound(el) {
       const key = keyOf(el);
+      if (isIgnoredKey(key)) return; // 删过的球，不再识别、也不再收
 
       const existing = captured.get(key);
       if (existing) {
@@ -711,7 +1124,7 @@ export default {
         // 同名同款的球被宿主重建后编号可能变化，这里承接原来那条收纳记录
         const base = signatureOf(el);
         const orphan = store.filter(
-          (e) => e.enabled !== false && (e.key === base || e.key.indexOf(base + "~") === 0) && !captured.has(e.key)
+          (e) => e.enabled !== false && (e.key === base || e.key.indexOf(base + "~") === 0) && !captured.has(e.key) && !isIgnoredKey(e.key)
         )[0];
         if (orphan) {
           elKey.set(el, orphan.key);
@@ -763,6 +1176,28 @@ export default {
         try { el = findTriggerElement(r.node, r.abs); } catch (_) { el = null; }
         if (!el || el === dock || el === panel) continue;
         try { handleFound(el); } catch (_) {}
+      }
+
+      // 封面会随歌换，每轮扫描顺手比一下地址，变了就换图标
+      for (const it of captured.values()) {
+        if (!it.el || !it.el.isConnected) continue;
+        const art = liveArtSrc(it.el);
+        if (!art || art === it.artSig) continue;
+        it.artSig = art;
+        if (it.artSrc || isArtIcon(it.iconHTML)) {
+          // 本来就是封面图标：换地址就行
+          it.artSrc = art;
+          it.iconHTML = '<img src="' + esc(art) + '" alt="">';
+          panelDirty = true;
+          continue;
+        }
+        // 原来抓到的是装饰/进度环之类，量一次，真是封面就换过来
+        const html = probeIcon(it.el);
+        if (isArtIcon(html)) {
+          it.artSrc = art;
+          it.iconHTML = html;
+          panelDirty = true;
+        }
       }
 
       updateBadge();
@@ -909,6 +1344,11 @@ export default {
       nm.textContent = item.name;
       nm.title = item.name;
 
+      const chk = h("div", "dk-chk", "✓");
+
+      if (selectMode && selected.has(item.key)) card.classList.add("dk-sel");
+
+      card.appendChild(chk);
       card.appendChild(ic);
       card.appendChild(nm);
 
@@ -916,8 +1356,6 @@ export default {
       let sy = 0;
       let pid = null;
       let isDrag = false;
-      let tapTimer = null;
-      let lastTapAt = 0;
 
       const fire = () => {
         togglePanel(false);
@@ -934,8 +1372,9 @@ export default {
 
       card.addEventListener("pointermove", (e) => {
         if (pid === null || e.pointerId !== pid) return;
-        if (!isDrag) {
-          if (Math.hypot(e.clientX - sx, e.clientY - sy) > 8) {
+        if (!isDrag && !selectMode) {
+          // 双击时手指常带几像素晃动，阈值太小会被当成拖动，所以放宽到 16px
+          if (Math.hypot(e.clientX - sx, e.clientY - sy) > 16) {
             isDrag = true;
             startDrag(item, card, e);
           }
@@ -955,22 +1394,29 @@ export default {
           return;
         }
 
-        // 单击打开球；快速再来一下 = 双击，打开改名/还原菜单
+        if (selectMode) {
+          if (selected.has(item.key)) selected.delete(item.key);
+          else selected.add(item.key);
+          renderPanel();
+          return;
+        }
+
+        // 单击打开球；同一个球快速再来一下 = 双击，打开改名字菜单
         const now = Date.now();
-        if (tapTimer && now - lastTapAt < 300) {
-          clearTimeout(tapTimer);
-          tapTimer = null;
+        if (lastTapKey === item.key && now - lastTapAt < 400) {
+          if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; }
+          lastTapKey = "";
           lastTapAt = 0;
           openItemMenu(item);
           return;
         }
+        lastTapKey = item.key;
         lastTapAt = now;
         if (tapTimer) clearTimeout(tapTimer);
         tapTimer = setTimeout(() => {
           tapTimer = null;
-          lastTapAt = 0;
           fire();
-        }, 260);
+        }, 300);
       });
 
       card.addEventListener("pointercancel", () => {
@@ -996,8 +1442,17 @@ export default {
         adoptDetected(d.key);
         refreshPanel(true);
       };
+      const del = h("button", "dk-del", "删除");
+      del.title = "删掉，以后不再识别这个球";
+      del.onclick = (e) => {
+        e.stopPropagation();
+        deleteItem(d.key);
+        renderPanel();
+        try { ctx.ui.toast("已删除，以后不再识别"); } catch (_) {}
+      };
       row.appendChild(ic);
       row.appendChild(nm);
+      row.appendChild(del);
       row.appendChild(btn);
       return row;
     }
@@ -1011,7 +1466,7 @@ export default {
 
     function renderPanel() {
       panelDirty = false;
-      if (showUncap && detected.size === 0) showUncap = false;
+      if (showUncap && detected.size === 0 && ignored.length === 0) showUncap = false;
       const bodyScroll = panel.querySelector(".dk-body");
       const keepScroll = bodyScroll ? bodyScroll.scrollTop : 0;
 
@@ -1022,30 +1477,59 @@ export default {
       const title = h("div", "dk-title");
       title.textContent = String(getSetting("dockTitle", "收纳盒"));
       const em = document.createElement("em");
-      em.textContent = "· " + captured.size;
+      em.textContent = selectMode ? "· 已选 " + selected.size : "· " + captured.size;
       title.appendChild(em);
 
-      const uncapBtn = h("button", "dk-tbtn", "未收纳 " + detected.size);
-      if (detected.size === 0) uncapBtn.style.display = "none";
-      if (showUncap) uncapBtn.classList.add("on");
-      uncapBtn.onclick = (e) => {
-        e.stopPropagation();
-        showUncap = !showUncap;
-        renderPanel();
-      };
-
-      const rescanBtn = h("button", "dk-icon-btn", "↻");
-      rescanBtn.title = "重新扫描页面上的悬浮球";
-      rescanBtn.onclick = (e) => {
-        e.stopPropagation();
-        scanBalls();
-        renderPanel();
-      };
-
       head.appendChild(title);
-      head.appendChild(uncapBtn);
-      head.appendChild(rescanBtn);
-      sheet.appendChild(head);
+
+      if (selectMode) {
+        const cancelSel = h("button", "dk-icon-btn", "✕");
+        cancelSel.title = "退出勾选";
+        cancelSel.onclick = (e) => {
+          e.stopPropagation();
+          selectMode = false;
+          selected.clear();
+          panel.classList.remove("dk-selecting");
+          renderPanel();
+        };
+        head.appendChild(cancelSel);
+      } else {
+        const uncapBtn = h("button", "dk-tbtn", detected.size > 0 ? "未收纳 " + detected.size : "已删 " + ignored.length);
+        if (detected.size === 0 && ignored.length === 0) uncapBtn.style.display = "none";
+        if (showUncap) uncapBtn.classList.add("on");
+        uncapBtn.onclick = (e) => {
+          e.stopPropagation();
+          showUncap = !showUncap;
+          renderPanel();
+        };
+
+        const restoreBtn = h("button", "dk-tbtn", "还原");
+        if (captured.size === 0) restoreBtn.style.display = "none";
+        restoreBtn.title = "勾选后还原放回页面，或删除不再识别";
+        restoreBtn.onclick = (e) => {
+          e.stopPropagation();
+          selectMode = true;
+          selected.clear();
+          showUncap = false;
+          panel.classList.add("dk-selecting");
+          renderPanel();
+        };
+
+        const rescanBtn = h("button", "dk-icon-btn", "↻");
+        rescanBtn.title = "重新扫描页面上的悬浮球";
+        rescanBtn.onclick = (e) => {
+          e.stopPropagation();
+          scanBalls();
+          renderPanel();
+        };
+
+        if (detected.size > 0 || ignored.length > 0) head.appendChild(uncapBtn);
+        head.appendChild(restoreBtn);
+        head.appendChild(rescanBtn);
+      }      sheet.appendChild(head);
+
+      if (selectMode) panel.classList.add("dk-selecting");
+      else panel.classList.remove("dk-selecting");
 
       const body = h("div", "dk-body");
       const grid = h("div", "dk-grid");
@@ -1067,7 +1551,7 @@ export default {
         const sec = h("div", "dk-sec");
         const secH = h("div", "dk-sec-h");
         const st = document.createElement("span");
-        st.textContent = "未收纳 " + detected.size;
+        st.textContent = detected.size > 0 ? "未收纳 " + detected.size : "已删除的球";
         const allBtn = h("button", "dk-mini", "全部收纳");
         allBtn.onclick = (e) => {
           e.stopPropagation();
@@ -1081,19 +1565,59 @@ export default {
 
         const list = Array.from(detected.values());
         if (list.length === 0) {
-          const tip = h("div", "dk-empty");
-          tip.innerHTML = "页面上的球都被收进来了";
-          sec.appendChild(tip);
+          if (detected.size > 0) {
+            const tip = h("div", "dk-empty");
+            tip.innerHTML = "页面上的球都被收进来了";
+            sec.appendChild(tip);
+          }
         } else {
           for (const d of list) sec.appendChild(rowForDetected(d));
         }
+        if (ignored.length > 0) {
+          const ign = h("div", "dk-ign");
+          const txt = document.createElement("span");
+          txt.textContent = "已删除 " + ignored.length + " 个，不再识别";
+          const back = h("button", "dk-mini", "恢复识别");
+          back.onclick = (e) => {
+            e.stopPropagation();
+            unignoreAll();
+          };
+          ign.appendChild(txt);
+          ign.appendChild(back);
+          sec.appendChild(ign);
+        }
         body.appendChild(sec);
+      }
+
+      if (selectMode) {
+        const acts = h("div", "dk-acts");
+        const rBtn = h("button", "dk-abtn", selected.size ? "还原 " + selected.size : "还原");
+        rBtn.title = "把勾选的放回页面";
+        const dBtn = h("button", "dk-abtn danger", selected.size ? "删除 " + selected.size : "删除");
+        dBtn.title = "删掉勾选的，以后不再识别";
+        if (!selected.size) {
+          rBtn.style.opacity = "0.45";
+          dBtn.style.opacity = "0.45";
+        }
+        rBtn.onclick = (e) => {
+          e.stopPropagation();
+          restoreSelected();
+        };
+        dBtn.onclick = (e) => {
+          e.stopPropagation();
+          deleteSelected();
+        };
+        acts.appendChild(rBtn);
+        acts.appendChild(dBtn);
+        body.appendChild(acts);
       }
 
       sheet.appendChild(body);
 
       const foot = h("div", "dk-foot");
-      foot.textContent = "点一下打开 · 双击改名 / 还原 · 按住拖动排序";
+      foot.textContent = selectMode
+        ? "勾选后：还原 = 放回页面，删除 = 以后不再识别"
+        : "点一下打开 · 双击改名 · 按住拖动排序";
       sheet.appendChild(foot);
 
       panel.appendChild(sheet);
@@ -1128,14 +1652,16 @@ export default {
       };
       box.appendChild(renameBtn);
 
-      const restoreBtn = h("button", "dk-mbtn danger", "还原放回页面");
-      restoreBtn.onclick = (e) => {
+      const delBtn = h("button", "dk-mbtn danger", "删除");
+      delBtn.onclick = (e) => {
         e.stopPropagation();
-        restoreItem(item.key);
+        const key = item.key;
         closeMenu();
+        deleteItem(key);
         renderPanel();
+        try { ctx.ui.toast("已删除，以后不再识别"); } catch (_) {}
       };
-      box.appendChild(restoreBtn);
+      box.appendChild(delBtn);
 
       const cancelBtn = h("button", "dk-mbtn ghost", "取消");
       cancelBtn.onclick = (e) => {
@@ -1231,6 +1757,9 @@ export default {
         placePanel();
       } else {
         closeMenu();
+        selectMode = false;
+        selected.clear();
+        panel.classList.remove("dk-selecting");
         panel.classList.remove("dk-open");
       }
     }
