@@ -9,7 +9,7 @@
  * ===================================================================== */
 
 const DEF_API = "http://localhost:3000";
-const K = { cookie: "nm.cookie", profile: "nm.profile", uid: "nm.uid", room: "nm.room", last: "nm.last", tj: "nm.tj", plan: "nm.plan", daily: "nm.daily", like: "nm.like", hist: "nm.hist", ach: "nm.ach", sleep: "nm.sleep", stats: "nm.stats" };
+const K = { cookie: "nm.cookie", profile: "nm.profile", uid: "nm.uid", room: "nm.room", last: "nm.last", tj: "nm.tj", plan: "nm.plan", daily: "nm.daily", like: "nm.like", hist: "nm.hist", ach: "nm.ach", sleep: "nm.sleep", stats: "nm.stats", mode: "nm.mode", queue: "nm.queue", prize: "nm.prize" };
 
 /* ---------------------------- 通用小工具 ---------------------------- */
 
@@ -61,6 +61,11 @@ const ICON = {
   one: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 4h10a3 3 0 0 1 3 3v5h-2V7a1 1 0 0 0-1-1H7V4z"/><path d="M15.5 2.2 19 5.4l-3.5 3.2V2.2z"/><path d="M17 20H7a3 3 0 0 1-3-3v-5h2v5a1 1 0 0 0 1 1h10v2z"/><path d="M8.5 21.8 5 18.6l3.5-3.2v6.4z"/><path d="M11.4 9h1.7v6h-1.6v-4.2l-1.3.6-.3-1.3z"/></svg>',
   heart: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 1 1 19.4 13z"/></svg>',
   note: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9 18.2a2.6 2.6 0 1 1-1.4-2.3V4.5l10-2v3.3l-8.1 1.6v8.6c0 .9-.2 1.5-.5 2.2z"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9.3 3.6h5.4l.7 1.6h3.6v1.7H5v-1.7h3.6l.7-1.6zM6.6 8.2h10.8l-.8 11a1.8 1.8 0 0 1-1.8 1.6H9.2a1.8 1.8 0 0 1-1.8-1.6l-.8-11zm3 2.1.4 8.1h1.5l-.4-8.1H9.6zm4.8 0-.4 8.1h1.5l.4-8.1h-1.5z"/></svg>',
+  refresh:
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 4.5a7.5 7.5 0 0 1 6.6 3.9l1.4-2.1 1.2 1-2.6 4.2-4.5-1.9.5-1.6 2.4.9A5.7 5.7 0 0 0 12 6.2a5.8 5.8 0 1 0 5.2 8.4l1.6.8A7.5 7.5 0 1 1 12 4.5z"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M15.6 3.4 20.6 8.4 9 20H4v-5zM4.9 17.2v1.9h1.9l8.5-8.5-1.9-1.9z"/></svg>',
+  check: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9.5 18.2 3.8 12.5l1.4-1.4 4.3 4.3 9.3-9.3 1.4 1.4z"/></svg>',
 };
 
 /* -------------------------------- 样式 -------------------------------- */
@@ -150,6 +155,15 @@ const CSS = `
 .nm-dots{display:flex;justify-content:center;gap:6px;padding:2px 0 10px}
 .nm-dots i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.24);transition:.25s}
 .nm-dots i.on{width:16px;border-radius:3px;background:#fff}
+.nm-bigcv{display:none;width:min(74vw,300px);height:min(74vw,300px);border-radius:18px;background:#1c1c1f center/cover no-repeat;box-shadow:0 28px 60px rgba(0,0,0,.66),0 0 0 1px rgba(255,255,255,.08);margin:0 auto}
+.nm-player.min .nm-bigcv{display:block}
+.nm-player.min .nm-disc{display:none}
+.nm-player.min .nm-dots{display:none}
+.nm-player.min .nm-hint{display:none}
+.nm-player.min .cover{display:none}
+.nm-lock{font-size:11px;color:rgba(255,255,255,.35);text-align:right;flex:1}
+.nm-seg.wrap{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
+.nm-seg b.lock{opacity:.42}
 .nm-disc{width:min(80vw,318px);height:min(80vw,318px);border-radius:50%;position:relative;flex:0 0 auto;
  display:flex;align-items:center;justify-content:center;overflow:hidden;
  background:
@@ -161,7 +175,8 @@ const CSS = `
  box-shadow:0 0 0 5px rgba(0,0,0,.62),0 0 0 6px rgba(255,255,255,.08),0 10px 24px rgba(0,0,0,.5)}
 .disc-hole{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;
  background:#0a0a0c;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);z-index:2}
-.nm-ask{position:absolute;inset:0;z-index:14;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.nm-ask{position:absolute;inset:0;z-index:14;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.38);backdrop-filter:blur(3px);pointer-events:none}
+.nm-ask .card{pointer-events:auto}
 .nm-ask.on{display:flex}
 .nm-ask .card{width:min(78%,320px);border-radius:18px;padding:20px 18px;background:#1f1f22;border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 50px rgba(0,0,0,.6);text-align:center}
 .nm-ask .who{font-size:12px;letter-spacing:.06em;color:#ff6b7d}
@@ -170,6 +185,25 @@ const CSS = `
 .nm-ask .tip b{color:#fff}
 .nm-ask .row{display:flex;gap:10px;margin-top:16px}
 .nm-ask .row .nm-btn{flex:1}
+.nm-askf{position:fixed;z-index:2147483647;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 160px);width:min(88vw,340px);transform:translateX(-50%) translateY(10px);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;background:rgba(26,26,29,.97);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:13px 15px 12px;box-shadow:0 20px 46px rgba(0,0,0,.6);color:#fff;font-family:-apple-system,"PingFang SC",sans-serif}
+.nm-askf.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.nm-askf .t{font-size:11.5px;letter-spacing:.04em;color:#ff6b7d}
+.nm-askf .s{font-size:14.5px;font-weight:700;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm-askf .tip{font-size:11px;color:rgba(255,255,255,.52);margin-top:5px}
+.nm-askf .tip b{color:#fff}
+.nm-askf .r{display:flex;gap:8px;margin-top:11px}
+.nm-askf .r b{flex:1;text-align:center;font-size:13px;font-weight:600;padding:9px 0;border-radius:11px;background:rgba(255,255,255,.1);color:#fff}
+.nm-askf .r b.hot{background:linear-gradient(160deg,#ff3b5c,#d4122f)}
+.nm-hdig{font-size:12px;color:rgba(255,255,255,.5);margin:0 2px 9px;line-height:1.5}
+.nm-htip{display:inline-block;font-size:11.5px;color:#ff8a9a;background:rgba(250,35,59,.12);border:1px solid rgba(250,35,59,.22);border-radius:999px;padding:6px 12px;margin:0 2px 2px}
+.nm-hrank{margin:0 2px;background:rgba(255,255,255,.05);border-radius:14px;padding:1px 14px}
+.nm-hrank .r{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.nm-hrank .r:last-child{border-bottom:0}
+.nm-hrank .r>i{font-style:normal;width:14px;flex:0 0 14px;font-size:12px;font-weight:800;color:#ff5c74;text-align:center}
+.nm-hrank .m{flex:1;min-width:0}
+.nm-hrank .n{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm-hrank .a{font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nm-hrank .c{font-size:11.5px;color:rgba(255,255,255,.55);flex:0 0 auto}
 .nm-player .nm-meta{padding-top:30px}
 .nm-player .nm-hint{font-size:11px;color:rgba(255,255,255,.32);margin-top:14px;letter-spacing:.02em}
 .nm-player .pn{font-size:23px;font-weight:800;letter-spacing:-.3px;margin-top:0;padding-top:24px;line-height:1.3}
@@ -259,6 +293,8 @@ const CSS = `
 .nm-ball .badge svg{width:9px;height:9px;margin-left:1px}
 .nm-ball.paused .badge{display:flex}
 .nm-ball.hide{opacity:0;pointer-events:none;transform:scale(.6)}
+.nm-plus-entry .chat-plus-icon-box svg{width:24px;height:24px;display:block}
+.nm-plus-entry{display:flex;flex-direction:column;align-items:center;gap:6px;background:transparent;border:0;font:inherit;color:inherit;cursor:pointer}
 .nm-ball[data-style="vinyl"]{background:radial-gradient(circle at 50% 50%,#0d0d0f 29%,#27272b 30%,#121214 61%,#2d2d31 62%,#0e0e10 100%)}
 .nm-ball[data-style="vinyl"] .art{left:25%;top:25%;width:50%;height:50%}
 .nm-ball[data-style="vinyl"] .hole{display:block}
@@ -305,11 +341,31 @@ const CSS = `
 .nm-achcard.on{background:linear-gradient(155deg,rgba(250,35,59,.22),rgba(250,35,59,.04));border-color:rgba(250,35,59,.42)}
 .nm-achcard .ic{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1;opacity:.5}
 .nm-achcard.on .ic{background:rgba(250,35,59,.22);opacity:1}
-.nm-achcard .n{font-size:12.5px;font-weight:600;margin-top:9px;letter-spacing:.2px}
+.nm-achcard .n{font-size:12.5px;font-weight:600;margin-top:9px;letter-spacing:.2px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.nm-achcard .n .cyc{font-style:normal;font-size:9px;font-weight:500;padding:1px 5px;border-radius:6px;background:rgba(250,35,59,.28);color:#ffd7dd;letter-spacing:0}
 .nm-achcard .s{font-size:10.5px;color:rgba(255,255,255,.42);margin-top:3px;line-height:1.45;min-height:28px}
 .nm-achcard .pb{height:3px;border-radius:2px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}
 .nm-achcard .pb i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#fa233b,#ff7a8a)}
 .nm-achcard .v{font-size:10px;color:rgba(255,255,255,.4);margin-top:5px}
+.nm-achcard .rw{font-size:10px;color:#ffb4bf;margin-top:6px;line-height:1.4;padding-top:6px;border-top:1px dashed rgba(255,255,255,.12)}
+.nm-achcard .pips{display:flex;gap:5px;margin-top:9px}
+.nm-achcard .pips i{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-style:normal;background:rgba(255,255,255,.09);color:rgba(255,255,255,.45)}
+.nm-achcard .pips i.on{background:linear-gradient(160deg,#ff3b5c,#e0133a);color:#fff}
+.nm-achcard.done{border-color:rgba(255,212,121,.5)}
+.nm-achcard .rw.got{color:#ffd479}
+.nm-pzlist{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.nm-pz{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+.nm-pz.on{background:linear-gradient(140deg,rgba(250,35,59,.16),rgba(250,35,59,.03));border-color:rgba(250,35,59,.34)}
+.nm-pz .i{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;background:rgba(255,255,255,.07);flex:0 0 auto}
+.nm-pz.on .i{background:rgba(250,35,59,.2)}
+.nm-pz .tx{flex:1;min-width:0}
+.nm-pz .n{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.nm-pz .n em{font-style:normal;font-size:9px;color:#ffb4bf}
+.nm-pz .d{font-size:11px;color:rgba(255,255,255,.45);margin-top:3px;line-height:1.4}
+.nm-pz .f{font-size:10px;color:rgba(255,255,255,.3);margin-top:4px}
+.nm-pz .b{flex:0 0 auto;padding:7px 13px;border-radius:20px;background:linear-gradient(140deg,#ff3b5c,#e0133a);font-size:11.5px;font-weight:600;color:#fff}
+.nm-pz .b.used{background:rgba(255,255,255,.1);color:rgba(255,255,255,.45)}
+.nm-achcard.on .rw{color:#ffd9de}
 .nm-achcard .ok{position:absolute;right:10px;top:10px;width:18px;height:18px;border-radius:50%;background:linear-gradient(160deg,#ff3b5c,#e0133a);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .nm-achnext{margin:2px 0 12px;padding:12px 14px;border-radius:14px;background:rgba(250,35,59,.1);border:1px solid rgba(250,35,59,.2);font-size:11.5px;color:rgba(255,255,255,.68);line-height:1.5}
 .nm-achnext b{color:#ff5773}
@@ -322,11 +378,21 @@ const CSS = `
 .nm-cmt-l{font-size:11px;color:rgba(255,255,255,.34);flex:0 0 auto}
 .nm-cmt-c{font-size:13.5px;line-height:1.62;margin-top:7px;color:rgba(255,255,255,.9);padding-left:41px}
 .nm-cmt-head{font-size:12px;color:rgba(255,255,255,.45);margin:2px 0 4px}
+.nm-chk{width:25px;height:25px;flex:0 0 auto;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:13px;color:transparent}
+.nm-chk.on{background:#fa233b;border-color:#fa233b;color:#fff}
+.nm-addpl{display:flex;justify-content:center;margin-top:14px;margin-bottom:2px}
+.nm-addpl b{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;font-size:12px;font-weight:500;color:rgba(255,255,255,.5);letter-spacing:.2px}
 .nm-chips{display:flex;gap:7px;flex-wrap:wrap}
 .nm-chips b{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:12.5px;font-weight:500;color:rgba(255,255,255,.72)}
 .nm-chips b.on{background:rgba(250,35,59,.92);color:#fff;font-weight:600}
+.nm-ib{width:33px;height:33px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;
+ display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.nm-ib:active{transform:scale(.92)}
+.nm-ib.on{background:rgba(250,35,59,.94);color:#fff}
+.nm-ib.big{width:44px;height:44px;border-radius:12px}
 .nm-planwhen{margin-top:14px;font-size:12px;color:rgba(255,255,255,.5)}
 .nm-planwhen b{color:#fff}
+.nm-sub{display:block;font-style:normal;font-size:11px;color:rgba(255,255,255,.38);margin-top:3px}
 .nm-seg2{display:flex;gap:4px;background:rgba(255,255,255,.07);padding:4px;border-radius:12px;margin:10px 0 14px}
 .nm-seg2 b{flex:1;text-align:center;padding:8px 0;border-radius:9px;font-size:13px;font-weight:500;color:rgba(255,255,255,.6);transition:.2s}
 .nm-seg2 b.on{background:rgba(255,255,255,.92);color:#111;font-weight:600}
@@ -349,6 +415,7 @@ const CSS = `
 .nm-hero .av{width:54px;height:54px;border-radius:50%;background:#333 center/cover no-repeat;display:flex;align-items:center;justify-content:center;
  font-size:20px;font-weight:700;color:#fff;flex:0 0 auto;box-shadow:0 0 0 2px rgba(255,255,255,.2),0 8px 20px rgba(0,0,0,.45)}
 .nm-hero .nm{font-size:17.5px;font-weight:800;letter-spacing:-.2px}
+.nm-hero .nm-title{display:inline-block;font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.02em;margin-left:7px;padding:2px 7px;border-radius:20px;background:rgba(255,255,255,.2);color:#fff;vertical-align:1px}
 .nm-hero .st{display:flex;align-items:center;gap:6px;font-size:11.5px;color:rgba(255,255,255,.62);margin-top:5px}
 .nm-hero .sdot{width:5.5px;height:5.5px;border-radius:50%;background:#32d15c;box-shadow:0 0 7px rgba(50,209,92,.9)}
 .nm-hero .sdot.off{background:rgba(255,255,255,.32);box-shadow:none}
@@ -372,7 +439,7 @@ const CSS = `
 .nm-twrow span{display:block;font-size:10.5px;color:rgba(255,255,255,.46);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nm-twrow em{font-style:normal;color:rgba(255,255,255,.28);font-size:16px;line-height:1}
 .nm-twrow.off .ic{background:rgba(255,255,255,.07);color:rgba(255,255,255,.5)}
-.nm-twgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:12px}
+.nm-twgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}
 .nm-twgrid .c{padding:10px 1px 8px;border-radius:13px;background:rgba(255,255,255,.06);text-align:center;color:rgba(255,255,255,.84)}
 .nm-twgrid .c svg{width:18px;height:18px;margin:0 auto 5px;display:block;opacity:.92}
 .nm-twgrid .c span{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
@@ -383,6 +450,9 @@ const CSS = `
 .nm-cta .g{flex:1;text-align:center;padding:12px 0;border-radius:13px;background:rgba(255,255,255,.08);font-size:13.5px;color:rgba(255,255,255,.86)}
 .nm-twfoot{display:flex;align-items:center;justify-content:space-between;margin:14px 4px 2px;font-size:11.5px;color:rgba(255,255,255,.4)}
 .nm-twfoot .q{display:flex;align-items:center;gap:5px}
+.nm-endbtn{margin:16px 0 0;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+ background:rgba(255,255,255,.07);font-size:14px;font-weight:600;color:rgba(255,255,255,.72)}
+.nm-endbtn:active{transform:scale(.98);background:rgba(255,255,255,.12)}
 .nm-pickhero{margin:4px 2px 16px}
 .nm-pickhero b{display:block;font-size:23px;font-weight:800;letter-spacing:-.6px;line-height:1.28}
 .nm-pickhero span{display:block;font-size:11.5px;color:rgba(255,255,255,.45);margin-top:7px;line-height:1.5}
@@ -406,7 +476,7 @@ export default {
     id: "netease-music-apple",
     name: "网易云音乐",
     apiVersion: 1,
-    version: "1.6.0",
+    version: "1.21.0",
     author: "可丽饼",
     description: "仿 Apple Music 版面的网易云播放器：填地址扫码登录、看自己歌单、邀请角色一起听",
     permissions: ["chat.read", "ai"],
@@ -425,7 +495,7 @@ export default {
           { value: "lossless", label: "无损" },
         ],
       },
-      { key: "ball", label: "显示悬浮球", type: "boolean", default: true },
+      { key: "ball", label: "播放时显示悬浮球", type: "boolean", default: true },
       {
         key: "charLang",
         label: "一起听时角色用什么语言说话",
@@ -617,6 +687,44 @@ export default {
     }
 
     /* ---------------------------- 播放器 ---------------------------- */
+    /* 队列存档只留必要字段，几十上百首也不占多少地方 */
+    function slimSong(x) {
+      if (!x) return null;
+      const al = x.al || {};
+      return {
+        id: x.id,
+        name: x.name || "",
+        ar: x.ar || [],
+        al: { picUrl: al.picUrl || x.picUrl || "" },
+        dt: x.dt || 0,
+      };
+    }
+    function saveQueue() {
+      try {
+        if (!S.queue || !S.queue.length) return;
+        ctx.system.storage.set(K.queue, {
+          at: Date.now(),
+          idx: Math.max(0, S.idx || 0),
+          mode: S.mode,
+          list: S.queue.slice(0, 500).map(slimSong).filter(Boolean),
+        });
+      } catch (e) {}
+    }
+    function loadQueue() {
+      try {
+        const q = ctx.system.storage.get(K.queue);
+        if (!q || !Array.isArray(q.list) || !q.list.length) return null;
+        return q;
+      } catch (e) {
+        return null;
+      }
+    }
+    function saveMode() {
+      try {
+        ctx.system.storage.set(K.mode, S.mode);
+      } catch (e) {}
+    }
+
     function setCur(song) {
       S.cur = song;
       try {
@@ -645,9 +753,55 @@ export default {
     /* 想不想放（用户意图）与“被浏览器拦了”——后台起播被拦时靠这两条自动接上 */
     let wantPlay = false;
     let blockedPlay = false;
+    let userHold = 0; /* 用户手动按暂停的时刻 */
+    let pausedByUser = false; /* 用户主动暂停着，没按播放之前谁都不许放 */
+
+    /* ---------- 她在小手机里录音/录视频：先把歌让出来，录完自动接上 ---------- */
+    let recHold = false;
+    let recWasPlaying = false;
+    let recBusy = 0; /* 正在录的 MediaRecorder 个数 */
+    function recBegin() {
+      if (recHold) return;
+      recHold = true;
+      recWasPlaying = !!(S.cur && S.cur.id && audio && !audio.paused);
+      try {
+        audio.pause();
+      } catch (e) {}
+      S.playing = false;
+      try {
+        updateBall();
+      } catch (e) {}
+    }
+    function recEnd() {
+      if (!recHold) return;
+      if (recBusy > 0) return;
+      recHold = false;
+      const resume = recWasPlaying;
+      recWasPlaying = false;
+      if (resume && !pausedByUser && S.cur && S.cur.id) {
+        if (audio && audio.src) {
+          try {
+            audio
+              .play()
+              .then(() => {
+                S.playing = true;
+                try {
+                  updateBall();
+                } catch (e) {}
+              })
+              .catch(() => recoverPlay("rec"));
+          } catch (e) {}
+        } else playSong(S.cur, null, -1);
+      }
+      try {
+        updateBall();
+      } catch (e) {}
+      if (root) renderAll();
+    }
 
     /* 任何一次落到插件里的手势、或者切回前台，都把该放的歌接着放起来 */
     function audioResume() {
+      if (recHold) return;
       if (!wantPlay || !S.cur || !S.cur.id) return;
       const id = String(S.cur.id);
       if (!audio.src || String(S.audioId) !== id) {
@@ -660,6 +814,99 @@ export default {
           blockedPlay = false;
         })
         .catch(() => {});
+    }
+
+    /* ---------- 熄屏 / 后台放一会儿自己停：发现停了就原地接上 ---------- */
+    let audioUrl = ""; /* 当前这首的真实音源，用来原地重载 */
+    let recoverLock = false;
+    let recoverFails = 0;
+    let keepGiveUp = false;
+    let lastTickPos = 0;
+    let lastTickAt = 0;
+    let frozenCount = 0; /* 进度卡死连续几次了 */
+
+    function reloadInPlace(pos) {
+      if (!audioUrl || !wantPlay) return;
+      try {
+        audio.src = audioUrl;
+        audio.load();
+      } catch (e) {}
+      const seek = () => {
+        try {
+          const dd = audio.duration || 0;
+          audio.currentTime = dd > 1 ? Math.min(pos, dd - 0.9) : pos;
+        } catch (e) {}
+      };
+      if (audio.readyState >= 1) seek();
+      else audio.addEventListener("loadedmetadata", seek, { once: true });
+      try {
+        audio.play().catch(() => {});
+      } catch (e) {}
+    }
+
+    /* 不是用户按的暂停，就自己接上；连续接不上就原地重载，再不行才认输，等你回来再放 */
+    function recoverPlay(why) {
+      if (recHold) return;
+      if (!wantPlay || keepGiveUp || !S.cur || !S.cur.id || !audioUrl) return;
+      if (String(S.audioId) !== String(S.cur.id)) return;
+      if (recoverLock) return;
+      recoverLock = true;
+      const pos = audio.currentTime || 0;
+      const ok = () => {
+        recoverLock = false;
+        recoverFails = 0;
+      };
+      const fail = () => {
+        recoverLock = false;
+        recoverFails++;
+        if (recoverFails >= 2) reloadInPlace(pos);
+        if (recoverFails >= 8) {
+          recoverFails = 0;
+          keepGiveUp = true;
+          try {
+            audio.pause();
+          } catch (e) {}
+          S.playing = false;
+          renderAll();
+        }
+      };
+      try {
+        audio.play().then(ok).catch(fail);
+      } catch (e) {
+        fail();
+      }
+    }
+
+    /* 每 2 秒看一眼：该放却没在放、或者进度卡死了，都算它自己停了 */
+    function keepWatch() {
+      if (recHold) return;
+      if (keepGiveUp) return;
+      if (!wantPlay || !S.cur || !S.cur.id || !audioUrl) return;
+      if (String(S.audioId) !== String(S.cur.id)) return;
+      if (audio.ended) return;
+      if (audio.paused) {
+        lastTickAt = Date.now();
+        recoverPlay("paused");
+        return;
+      }
+      const t = audio.currentTime || 0;
+      if (Math.abs(t - lastTickPos) > 0.2) {
+        lastTickPos = t;
+        lastTickAt = Date.now();
+        frozenCount = 0;
+        return;
+      }
+      if (!lastTickAt) {
+        lastTickAt = Date.now();
+        return;
+      }
+      if (Date.now() - lastTickAt > 12000) {
+        lastTickAt = Date.now();
+        frozenCount++;
+        /* 卡了 24 秒还没动，就别硬 rescue 了，原地重载这段音源 */
+        if (frozenCount >= 2) reloadInPlace(t);
+        else recoverPlay("frozen");
+      }
     }
 
     /* 把音频元素彻底清空：避免“上一步的歌”留在 src 里，被误当成当前歌播放 */
@@ -696,6 +943,7 @@ export default {
         S.queue = list;
         S.idx = index >= 0 ? index : 0;
       }
+      saveQueue();
       setCur(song);
       histPush(song);
       bumpStat("songs", 1);
@@ -703,6 +951,7 @@ export default {
         const hh = new Date().getHours();
         if (hh < 5) bumpStat("night", 1);
         else if (hh < 9) bumpStat("early", 1);
+        bumpHour(hh);
       } catch (e) {}
       markDay();
       S.comments = [];
@@ -730,9 +979,11 @@ export default {
           return;
         }
         audio.src = d.url;
+        audioUrl = d.url;
         S.audioId = String(song.id);
         skipTries = 0;
         wantPlay = true;
+        pausedByUser = false;
         if (resumePos > 2) {
           const seekBack = () => {
             try {
@@ -836,10 +1087,45 @@ export default {
       try {
         last = ctx.system.storage.get(K.last);
       } catch (e) {}
-      if (!last || !last.id) return;
-      S.cur = { id: last.id, name: last.name, ar: last.ar || [], al: last.al || {}, dt: last.dt || 0 };
-      S.queue = [S.cur];
-      S.idx = 0;
+      /* 播放模式也照上次的来 */
+      try {
+        const m = ctx.system.storage.get(K.mode);
+        if (m === "loop" || m === "single" || m === "shuffle") S.mode = m;
+      } catch (e) {}
+      const q = loadQueue();
+      if (!(last && last.id) && !(q && q.list && q.list.length)) {
+        renderAll();
+        return;
+      }
+      let cur = null;
+      let list = null;
+      if (q && q.list && q.list.length) {
+        list = q.list.map(slimSong).filter(Boolean);
+        const i = last && last.id ? list.findIndex((x) => String(x.id) === String(last.id)) : -1;
+        if (i >= 0) {
+          cur = list[i];
+          S.idx = i;
+        } else if (last && last.id) {
+          cur = { id: last.id, name: last.name, ar: last.ar || [], al: last.al || {}, dt: last.dt || 0 };
+          list.unshift(cur);
+          S.idx = 0;
+        } else {
+          S.idx = Math.min(Math.max(0, q.idx || 0), list.length - 1);
+          cur = list[S.idx];
+        }
+        S.queue = list;
+      }
+      if (!cur && last && last.id) {
+        cur = { id: last.id, name: last.name, ar: last.ar || [], al: last.al || {}, dt: last.dt || 0 };
+        S.queue = [cur];
+        S.idx = 0;
+      }
+      if (!cur) {
+        renderAll();
+        return;
+      }
+      S.cur = cur;
+      last = last && String(last.id) === String(cur.id) ? last : { id: cur.id, pos: 0 };
       renderAll();
       loadLyric(last.id);
       try {
@@ -898,8 +1184,15 @@ export default {
     function togglePlay() {
       /* 一次点击被宿主触发了两次时会“暂停又立刻播放”，这里挡掉 320ms 内的重复 */
       const now = Date.now();
-      if (now - lastToggleAt < 320) return;
+      if (now - lastToggleAt < 900) return;
       lastToggleAt = now;
+      /* 只要现在是「该放」的状态，这一下就是暂停。
+         不能看 audio.paused：熄屏被系统掐停、后台重连过之后它可能已经悄悄 paused，
+         这时再按「播放键」反而会把它放起来，看着就像暂停失灵 */
+      if (wantPlay) {
+        pauseNow();
+        return;
+      }
       const curId = S.cur && S.cur.id ? String(S.cur.id) : "";
       const loaded = !!audio.src && curId && String(S.audioId) === curId;
       /* 音频里的歌和屏幕上显示的不是同一首（音源没取到/换歌失败过），一律重新加载当前这首 */
@@ -913,25 +1206,44 @@ export default {
         playSong(S.queue[i], null, -1);
         return;
       }
-      if (audio.paused) {
-        wantPlay = true;
-        audio.play().catch(() => {});
-      } else {
-        pauseNow();
-      }
+      wantPlay = true;
+      pausedByUser = false;
+      userHold = 0;
+      S.playing = true;
+      renderAll();
+      audio.play().catch(() => {});
     }
 
     /* 停下：同时作废还在路上的“取音源 + 自动播放”，避免刚点暂停又自己响起来 */
     function pauseNow() {
       wantPlay = false;
       blockedPlay = false;
+      pausedByUser = true;
+      userHold = Date.now();
       playToken++;
+      S.playing = false;
       try {
         audio.pause();
       } catch (e) {}
+      /* 暂停时把正在倒计时的换歌询问收掉，免得 15 秒一到它自己又放起来 */
+      try {
+        if (typeof askT !== "undefined" && askT) {
+          if (askT.timer) ctx.system.timers.clearInterval(askT.timer);
+          askT = null;
+          renderAsk();
+        }
+      } catch (e) {}
+      renderAll();
     }
 
     audio.addEventListener("play", () => {
+      /* 用户按过暂停、又没按播放：不管过多久，谁想放起来（宿主、保活、误触、补发事件）都按回去 */
+      if (!wantPlay && (pausedByUser || Date.now() - userHold < 2500)) {
+        try {
+          audio.pause();
+        } catch (e) {}
+        return;
+      }
       if (pendingSeek > 1 && (audio.duration || 0) > 1) {
         try {
           audio.currentTime = Math.min(pendingSeek, audio.duration - 0.8);
@@ -942,6 +1254,10 @@ export default {
       renderAll();
     });
     audio.addEventListener("pause", () => {
+      if (wantPlay && !audio.ended && S.cur && String(S.audioId) === String(S.cur.id) && audioUrl) {
+        recoverPlay("pause");
+        return;
+      }
       S.playing = false;
       renderAll();
     });
@@ -957,9 +1273,23 @@ export default {
           const n = (S.passMap[id] || 0) + 1;
           S.passMap[id] = n;
           if (n === 2) bumpStat("dbl", 1);
-          if (n >= 2) S.passReady = true;
+          if (n >= 2) {
+            S.passReady = true;
+            S.passReadyId = id; /* 记住是哪首听满了，等它第三遍响起再问 */
+          }
         }
       } catch (e) {}
+      if (sleepT && sleepT.endOfSong) {
+        sleepT = null;
+        sleepSave(null);
+        try {
+          pauseNow();
+        } catch (e) {}
+        bumpStat("sleeps", 1);
+        toast("该睡了，这首放完就停了");
+        if (root) renderMini();
+        return;
+      }
       next(true);
     });
     audio.addEventListener("error", (ev) => {
@@ -1010,7 +1340,13 @@ export default {
         playSong(S.cur, null, -1, pos);
       }, 9000);
     });
-    audio.addEventListener("playing", killStall);
+    audio.addEventListener("playing", () => {
+      killStall();
+      recoverFails = 0;
+      keepGiveUp = false;
+      frozenCount = 0;
+      lastTickAt = Date.now();
+    });
 
     /* ---------- 后台起播被拦的兜底：一有手势就解锁并接上 ---------- */
     const SILENT_WAV = "data:audio/wav;base64,UklGRkQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==";
@@ -1043,7 +1379,11 @@ export default {
       document.addEventListener("touchstart", wake, true);
       document.addEventListener("keydown", wake, true);
       document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) audioResume();
+        if (!document.hidden) {
+          keepGiveUp = false;
+          recoverFails = 0;
+          audioResume();
+        }
       });
     } catch (e) {}
     audio.addEventListener("timeupdate", () => {
@@ -1161,7 +1501,7 @@ export default {
       </div>
       <div class="nm-pager" id="nm-pager">
         <div class="nm-pane">
-          <div class="nm-artwrap"><div class="nm-disc"><div class="disc-cover" id="nm-pcv"></div><i class="disc-hole"></i></div></div>
+          <div class="nm-artwrap"><div class="nm-bigcv" id="nm-bigcv"></div><div class="nm-disc"><div class="disc-cover" id="nm-pcv"></div><i class="disc-hole"></i></div></div>
           <div class="nm-meta"><div class="pn" id="nm-pn">还没选歌</div><div class="pa" id="nm-pa">网易云音乐</div><div class="nm-hint">往左滑看歌词 · 底部能看评论</div></div>
           <div class="nm-spacer" style="flex:0 0 auto;height:4px"></div>
         </div>
@@ -1185,6 +1525,7 @@ export default {
           <div class="b" data-act="open-cmt" id="nm-cmt-btn">${ICON.comment}</div>
         </div>
       </div>
+      <div class="nm-addpl"><b data-act="open-addpl">＋ 加入歌单</b></div>
     </div>
   </div>
   <div class="nm-sheet" id="nm-sheet"><div class="panel" id="nm-panel"></div></div>
@@ -1223,21 +1564,52 @@ export default {
         });
       }
       requestAnimationFrame(() => root && root.classList.add("on"));
-      renderBody();
+      /* 往下拉一点就强制重读当前页（正常切页走缓存） */
+      const bodyEl = root.querySelector("#nm-body");
+      if (bodyEl) {
+        let py = 0;
+        let pulling = false;
+        bodyEl.addEventListener(
+          "touchstart",
+          (ev) => {
+            pulling = bodyEl.scrollTop <= 0;
+            py = ev.touches[0] ? ev.touches[0].clientY : 0;
+          },
+          { passive: true }
+        );
+        bodyEl.addEventListener(
+          "touchend",
+          (ev) => {
+            if (!pulling) return;
+            pulling = false;
+            const t = ev.changedTouches && ev.changedTouches[0];
+            if (!t || t.clientY - py < 80) return;
+            snapDrop(bodyKey());
+            toast("正在刷新…");
+            renderBody();
+          },
+          { passive: true }
+        );
+      }
+      renderBody(true);
       renderAll();
       return root;
     }
 
     function openRoot() {
+      try {
+        tjTouchVisit();
+      } catch (e) {}
       mountRoot();
       if (!root) return;
       root.style.display = "flex";
       requestAnimationFrame(() => {
         if (root) root.classList.add("on");
       });
-      renderBody();
+      renderBody(true);
       renderAll();
       if (ball) updateBall();
+      if (askT) renderAsk();
       /* 点开插件本身就算一次手势：被拦在后台的播放立刻接上，不用再点播放键 */
       audioResume();
     }
@@ -1335,6 +1707,10 @@ export default {
       if (a) a.textContent = c ? artistOf(c) : S.loadingSong ? "正在取音源…" : "网易云音乐";
       if (big) big.innerHTML = S.playing ? ICON.pause : ICON.play;
       if (pl) pl.classList.toggle("paused", !S.playing);
+      const min = ballOpt("player", "full") === "min";
+      if (pl) pl.classList.toggle("min", min);
+      const cv2 = root.querySelector("#nm-bigcv");
+      if (cv2) cv2.style.backgroundImage = c && coverOf(c) ? "url(" + coverOf(c) + "?param=800y800)" : "";
       const mode = root.querySelector("#nm-mode-btn");
       if (mode) mode.innerHTML = S.mode === "loop" ? ICON.repeat : S.mode === "single" ? ICON.one : ICON.shuffle;
       if (S.lrc.length) renderLrc();
@@ -1370,17 +1746,60 @@ export default {
     }
 
     function renderAll() {
+      updateBall();
       if (!root) return;
       renderMini();
       renderPlayer();
       renderTabState();
     }
 
-    function renderBody() {
+    /* --------- 页面快照：切页/重进插件直接用上次的画面，不重新联网 --------- */
+    const SNAP = {};
+    const SNAP_TTL = 15 * 60 * 1000; // 15 分钟内直接用缓存，下拉可强制刷新
+    let snapKey = "";
+
+    function bodyKey() {
+      if (S.view === "playlist") return "pl:" + String((S.viewData && S.viewData.id) || "");
+      if (S.view === "liked") return "liked";
+      return "tab:" + S.tab;
+    }
+    function snapDrop(pre) {
+      Object.keys(SNAP).forEach((k) => {
+        if (!pre || k.indexOf(pre) === 0) delete SNAP[k];
+      });
+    }
+    /* 离开前把当前画面存下来 */
+    function snapTake() {
+      if (!root || !snapKey) return;
+      const b = root.querySelector("#nm-body");
+      if (!b) return;
+      SNAP[snapKey] = { html: b.innerHTML, scroll: b.scrollTop, at: Date.now() };
+      const ks = Object.keys(SNAP);
+      if (ks.length > 12) {
+        ks.sort((x, y) => SNAP[x].at - SNAP[y].at);
+        ks.slice(0, ks.length - 12).forEach((k) => delete SNAP[k]);
+      }
+    }
+
+    function renderBody(useCache) {
       if (!root) return;
       const body = root.querySelector("#nm-body");
       if (!body) return;
+      const key = bodyKey();
+      const sn = SNAP[key];
+      if (snapKey && snapKey === key) delete SNAP[key];
+      else snapTake();
+      if (useCache && sn && Date.now() - sn.at < SNAP_TTL) {
+        snapKey = key;
+        body.innerHTML = sn.html;
+        renderTabState();
+        requestAnimationFrame(() => {
+          if (body) body.scrollTop = sn.scroll || 0;
+        });
+        return;
+      }
       body.scrollTop = 0;
+      snapKey = key;
       renderTabState();
       if (S.view === "playlist") return renderPlaylist(body);
       if (S.view === "liked") return renderLiked(body);
@@ -1480,6 +1899,24 @@ export default {
       } catch (e) {}
     }
 
+    /* 隔超过一小时再回来，立刻算新的一场，不用等下一段时长攒够 */
+    function tjTouchVisit() {
+      if (!S.room || !S.room.sessionId) return false;
+      const now = Date.now();
+      const map = tjAll();
+      const rec = map[S.room.sessionId] || { total: 0, last: 0, visits: 0 };
+      if (rec.last && now - rec.last <= 60 * 60000) return false;
+      rec.visits = (rec.visits || 0) + 1;
+      rec.last = now;
+      rec.name = rec.name || S.room.name || "";
+      map[S.room.sessionId] = rec;
+      tjSave(map);
+      try {
+        ctx.system.storage.set(K.room, S.room);
+      } catch (e) {}
+      return true;
+    }
+
     /* 把「从 since 到现在」这一段结算进累计，然后从现在重新计时 */
     function tjSettle(maxMs) {
       if (!S.room || !S.room.sessionId || !S.room.since) return;
@@ -1491,7 +1928,10 @@ export default {
         const map = tjAll();
         const rec = map[S.room.sessionId] || { total: 0, last: 0, visits: 0 };
         /* 一起听次数＝「场次」：中间断掉超过一小时，回来就算新的一场 */
-        if (!rec.last || now - rec.last > 60 * 60000) rec.visits = (rec.visits || 0) + 1;
+        if (!rec.last || now - rec.last > 60 * 60000) {
+          rec.visits = (rec.visits || 0) + 1;
+          if (S.room) S.room.startAt = now; /* 断过一小时，这次连着听重新计 */
+        }
         rec.total = (rec.total || 0) + el;
         rec.last = now;
         map[S.room.sessionId] = rec;
@@ -1678,6 +2118,38 @@ export default {
       return want;
     }
 
+    let sweeping = false;
+    async function likeSweep() {
+      if (sweeping) return;
+      if (!logged()) {
+        toast("登录后才能点红心");
+        return;
+      }
+      const hist = histLoad().slice(0, 50);
+      const todo = hist.filter((x) => x && x.id && !S.liked.has(String(x.id)));
+      if (!todo.length) {
+        toast("最近 50 首都已经点过了");
+        return;
+      }
+      sweeping = true;
+      toast("开始点红心，共 " + todo.length + " 首…");
+      let okN = 0;
+      for (const song of todo) {
+        try {
+          const r = await req("/like", { id: song.id, like: true, timestamp: Date.now() });
+          if (!r || !r.code || r.code === 200) {
+            S.liked.add(String(song.id));
+            okN++;
+          }
+        } catch (e) {}
+      }
+      sweeping = false;
+      likeSave(S.liked);
+      bumpStat("likes", okN);
+      toast("点好了 " + okN + " 首");
+      if (root) renderPlayer();
+    }
+
     function statGet() {
       const raw = (() => {
         try {
@@ -1714,6 +2186,56 @@ export default {
     function daysCount() {
       return Object.keys(statGet().days || {}).length;
     }
+    /* 听歌时段分布：只用来算「最常在几点听」，不进其他统计 */
+    function bumpHour(h) {
+      const o = statGet();
+      const hs = o.hours || {};
+      hs[h] = (hs[h] || 0) + 1;
+      o.hours = hs;
+      statSet(o);
+    }
+    function bestHour() {
+      const hs = (statGet().hours || {});
+      let total = 0;
+      Object.keys(hs).forEach((k) => {
+        total += hs[k] || 0;
+      });
+      if (total < 10) return null;
+      let best = -1;
+      let bestN = 0;
+      for (let h = 0; h < 24; h++) {
+        const n = (hs[h] || 0) + (hs[(h + 1) % 24] || 0) + (hs[(h + 2) % 24] || 0);
+        if (n > bestN) {
+          bestN = n;
+          best = h;
+        }
+      }
+      if (best < 0 || !bestN) return null;
+      const p2 = (n) => (n < 10 ? "0" + n : "" + n);
+      return p2(best) + ":00–" + p2((best + 3) % 24) + ":00";
+    }
+
+    /* 这一次「连着听」的时长（一次房间从开到现在的长度） */
+    function sessNow() {
+      if (!S.room || !S.room.sessionId) return 0;
+      return Math.max(0, Date.now() - (S.room.startAt || S.room.since || Date.now()));
+    }
+    function maxSess() {
+      return Math.max(0, statGet().maxSess || 0);
+    }
+    /* 记下最长的一次，给「一口气没摘」用 */
+    function sessWatch() {
+      try {
+        const cur = sessNow();
+        if (!cur) return;
+        const o = statGet();
+        if (cur > (o.maxSess || 0)) {
+          o.maxSess = cur;
+          statSet(o);
+        }
+      } catch (e) {}
+    }
+
     function streakDays() {
       const days = statGet().days || {};
       let n = 0;
@@ -1734,10 +2256,22 @@ export default {
     }
     function histPush(song) {
       if (!song) return;
-      const list = histLoad().filter((x) => String(x.id) !== String(song.id));
-      list.unshift({ id: song.id, name: song.name, ar: artistOf(song), cover: coverOf(song), at: Date.now() });
+      const old = histLoad();
+      const prev = old.find((x) => String(x.id) === String(song.id));
+      const list = old.filter((x) => String(x.id) !== String(song.id));
+      const now = Date.now();
+      /* 同一首 40 秒里被反复叫起来（缓冲重试、后台接回）只算一次，避免次数虚高 */
+      const again = prev && now - (prev.at || 0) > 40000;
+      list.unshift({
+        id: song.id,
+        name: song.name,
+        ar: artistOf(song),
+        cover: coverOf(song),
+        n: prev ? (prev.n || 1) + (again ? 1 : 0) : 1,
+        at: now,
+      });
       try {
-        ctx.system.storage.set(K.hist, list.slice(0, 80));
+        ctx.system.storage.set(K.hist, list.slice(0, 300));
       } catch (e) {}
     }
 
@@ -1759,28 +2293,85 @@ export default {
     }
     function hoursText(ms) {
       const h = (ms || 0) / 3600000;
-      if (h >= 1) return h.toFixed(h >= 10 ? 0 : 1) + " 小时";
+      if (h >= 1) {
+        if (h >= 10) return Math.round(h) + " 小时";
+        const r = Math.round(h * 10) / 10;
+        return (Number.isInteger(r) ? String(r) : r.toFixed(1)) + " 小时";
+      }
       return Math.max(1, Math.round((ms || 0) / 60000)) + " 分钟";
     }
 
+    /* 每个成就分三段，越往后越难，奖品也越好；奖品全是恋爱兑换券，一人一张，兑了就作废 */
+    const PRIZES = {
+      /* 轻的：撒娇、亲亲、哄一哄 */
+      p_visit_1: { n: "额头亲亲券", i: "😚", t: 1, d: "让对方亲一下你的额头，轻轻的，不许敷衍" },
+      p_hour_1: { n: "抱抱券", i: "🤗", t: 1, d: "让对方抱你一会儿，别松太快" },
+      p_pick_1: { n: "夸夸券", i: "🥰", t: 1, d: "让对方认真夸你，够三点，每点都要具体，不许空话" },
+      p_talk_1: { n: "撒娇券", i: "🥺", t: 1, d: "让对方用撒娇的语气说一句，越不像他平常越好" },
+      p_early_1: { n: "早安吻券", i: "☀️", t: 1, d: "醒来第一个吻归你，让对方说得像真的一样" },
+      p_no_1: { n: "今天听你的券", i: "🎧", t: 1, d: "今天听什么你定，对方不许改、不许劝" },
+      p_like_1: { n: "心跳券", i: "💓", t: 1, d: "让对方说一句让你心跳的话，直白一点" },
+      p_dbl_1: { n: "为你点一首券", i: "🎵", t: 1, d: "让对方挑一首，专门放给你听，再说一句为什么挑这首" },
+
+      /* 中间的：更近、更黏、带点情绪 */
+      p_hour_2: { n: "长抱券", i: "🫂", t: 2, d: "抱满三分钟，先松手的算输" },
+      p_visit_2: { n: "唇上亲亲券", i: "💋", t: 2, d: "十秒不放开的那种，你自己数着" },
+      p_talk_2: { n: "十句情话券", i: "💌", t: 2, d: "让对方说十句情话，一句都不许重复" },
+      p_like_2: { n: "吃醋券", i: "🍋", t: 2, d: "让对方认真吃一次醋，酸得有来由，不许假演" },
+      p_song_1: { n: "专属称呼券", i: "🏷️", t: 2, d: "让对方给你起一个只有他能叫的称呼，之后就这么叫你" },
+      p_night_1: { n: "晚安故事券", i: "📖", t: 2, d: "让对方讲个故事哄你睡，讲到你困为止" },
+      p_night_2: { n: "夜里的悄悄话券", i: "🤫", t: 2, d: "让对方说点只在天黑才肯说的话" },
+      p_sleep_1: { n: "睡前语音券", i: "🎙️", t: 2, d: "睡前来一段，只给你一个人听" },
+      p_plan_1: { n: "和好券", i: "🤝", t: 2, d: "吵起来了就抽这张：不管谁有理，先说一句「我们和好吧」，再把话说完" },
+
+      /* 狠一点的：真的越界一步 */
+      p_talk_3: { n: "告白券", i: "💍", t: 3, d: "让对方认真说一次喜欢，不许含糊过去" },
+      p_song_2: { n: "秘密交换券", i: "🔐", t: 3, d: "一人说一个秘密，谁都不许保留" },
+      p_dbl_3: { n: "只写给你的歌单券", i: "📼", t: 3, d: "用掉这张，对方就能真的给你建一张歌单（最多 50 首，名字你起、歌他挑）；没这张他建不了，建完就作废" },
+      p_streak_3: { n: "无条件答应一件券", i: "🎟️", t: 3, d: "你说一件，对方不能拒绝、不能讨价" },
+      p_call_1: { n: "语音券", i: "📞", t: 3, d: "让对方现在主动打一次语音通话过来，别只发文字" },
+      p_mess_1: { n: "捣蛋豁免券", i: "😈", t: 3, d: "用掉这张，今天你可以随便欺负对方一天，对方不能拒绝、不能翻脸、不能记仇" },
+      p_cyc_1: { n: "免生气券", i: "😌", t: 3, d: "自己惹对方生气了用这张：这次对方不许发作，先听你把话说完" },
+      p_cyc_2: { n: "免追问券", i: "🤐", t: 3, d: "有件事不想解释就用这张：对方不许再问，就此打住" },
+
+      /* 最稀有的几张 */
+      p_cyc_3: { n: "秘密券", i: "🔓", t: 4, d: "用这张，让对方交代一件一直瞒着你的事，不许打岔、不许含糊" },
+      p_meet_1: { n: "见面券", i: "🚪", t: 4, d: "现在切线下：对方得马上出门来找你，把见面这段演出来，别再隔着屏幕" },
+      p_sex_1: { n: "涩涩券", i: "🔞", t: 4, d: "自己开口申请一次和对方酿酿酱酱🤫，对方不许推托，气氛对的时候用" },
+      p_any: { n: "万能券", i: "🃏", t: 4, d: "能顶上面任何一张券用，唯独不能顶另一张万能券" },
+    };
+
     const ACH = [
-      { id: "first", icon: "🎧", name: "耳机分你一半", desc: "第一次和他一起听", unitText: "次", v: () => visitsTotal(), t: 1, unit: "n" },
-      { id: "h5", icon: "⏳", name: "五小时没摘", desc: "累计一起听满 5 小时", v: () => sumTj(), t: 5 * 3600e3, unit: "ms" },
-      { id: "h20", icon: "🌙", name: "一整夜都在放", desc: "累计满 20 小时", v: () => sumTj(), t: 20 * 3600e3, unit: "ms" },
-      { id: "h50", icon: "🔗", name: "耳机线缠一起", desc: "累计满 50 小时", v: () => sumTj(), t: 50 * 3600e3, unit: "ms" },
-      { id: "h100", icon: "🛏️", name: "双耳同居", desc: "累计满 100 小时", v: () => sumTj(), t: 100 * 3600e3, unit: "ms" },
-      { id: "dbl", icon: "🔁", name: "同一首听两遍", desc: "让一首歌完整听两遍 3 次", unitText: "次", v: () => statGet().dbl || 0, t: 3, unit: "n" },
-      { id: "no3", icon: "✋", name: "我说再听会儿", desc: "拦下他换歌 3 次", unitText: "次", v: () => statGet().no || 0, t: 3, unit: "n" },
-      { id: "pick5", icon: "🎼", name: "歌单被他翻烂", desc: "他主动点歌 5 次", unitText: "次", v: () => statGet().picks || 0, t: 5, unit: "n" },
-      { id: "talk10", icon: "💬", name: "耳机里聊十句", desc: "点「让 TA 说两句」10 次", unitText: "次", v: () => statGet().talks || 0, t: 10, unit: "n" },
-      { id: "night", icon: "🌃", name: "凌晨还醒着", desc: "凌晨 0–5 点听过 10 首", unitText: "首", v: () => statGet().night || 0, t: 10, unit: "n" },
-      { id: "early", icon: "🌅", name: "清晨第一首", desc: "早上 5–9 点听过 3 首", unitText: "首", v: () => statGet().early || 0, t: 3, unit: "n" },
-      { id: "sleep3", icon: "😴", name: "被哄睡三回", desc: "睡眠定时到点停了 3 次", unitText: "次", v: () => statGet().sleeps || 0, t: 3, unit: "n" },
-      { id: "plan3", icon: "📌", name: "守约三回", desc: "每天固定到点自动开听 3 次", unitText: "次", v: () => statGet().plans || 0, t: 3, unit: "n" },
-      { id: "lk20", icon: "❤️", name: "二十颗红心", desc: "给他点过 20 次红心", unitText: "次", v: () => statGet().likes || 0, t: 20, unit: "n" },
-      { id: "s100", icon: "🎵", name: "一百首一起听", desc: "一起听过 100 首", unitText: "首", v: () => statGet().songs || 0, t: 100, unit: "n" },
-      { id: "d7", icon: "📅", name: "连着七天", desc: "连续 7 天打开听歌", unitText: "天", v: () => streakDays(), t: 7, unit: "n" },
+      { id: "visits", icon: "🎧", name: "耳机分你一半", desc: "和他一起听的场次", unitText: "场", v: () => visitsTotal(), unit: "n",
+        stages: [5, 30, 100, 300], prizes: ["p_visit_1", "p_visit_2", "p_plan_1", "p_cyc_1"] },
+      { id: "hours", icon: "⏳", name: "十小时没摘", desc: "累计一起听的时长", v: () => sumTj(), unit: "ms",
+        stages: [30 * 3600e3, 120 * 3600e3, 400 * 3600e3], prizes: ["p_hour_1", "p_hour_2", "p_night_1"] },
+      { id: "dbl", icon: "🔁", name: "同一首听两遍", desc: "让一首歌完整听两遍", unitText: "次", v: () => statGet().dbl || 0, unit: "n",
+        stages: [10, 40, 120], prizes: ["p_dbl_1", "p_song_1", "p_dbl_3"] },
+      { id: "no", icon: "✋", name: "我说再听会儿", desc: "拦下他换歌", unitText: "次", v: () => statGet().no || 0, unit: "n",
+        stages: [8, 30, 80], prizes: ["p_no_1", "p_talk_2", "p_streak_3"] },
+      { id: "pick", icon: "🎼", name: "歌单被他翻烂", desc: "他主动点歌", unitText: "次", v: () => statGet().picks || 0, unit: "n",
+        stages: [20, 80, 200], prizes: ["p_pick_1", "p_like_2", "p_song_2"] },
+      { id: "talk", icon: "💬", name: "耳机里聊两句", desc: "一边听一边在聊天里跟他说话", unitText: "次", v: () => statGet().talks || 0, unit: "n",
+        stages: [50, 200, 500, 1000], prizes: ["p_talk_1", "p_talk_3", "p_call_1", "p_cyc_2"] },
+      { id: "night", icon: "🌃", name: "凌晨还醒着", desc: "凌晨 0–5 点听过的歌", unitText: "首", v: () => statGet().night || 0, unit: "n",
+        stages: [40, 150, 400], prizes: ["p_night_2", "p_night_1", "p_sex_1"] },
+      { id: "early", icon: "🌅", name: "清晨第一首", desc: "早上 5–9 点听过的歌", unitText: "首", v: () => statGet().early || 0, unit: "n",
+        stages: [20, 80, 200], prizes: ["p_early_1", "p_like_1", "p_meet_1"] },
+      { id: "sleep", icon: "😴", name: "被哄睡", desc: "睡眠定时到点停下", unitText: "次", v: () => statGet().sleeps || 0, unit: "n",
+        stages: [10, 40, 100], prizes: ["p_sleep_1", "p_visit_2", "p_mess_1"] },
+      { id: "plan", icon: "📌", name: "守约", desc: "每天固定到点自动开听", unitText: "次", v: () => statGet().plans || 0, unit: "n",
+        stages: [15, 60, 150], prizes: ["p_plan_1", "p_talk_2", "p_call_1"] },
+      { id: "like", icon: "❤️", name: "给他的红心", desc: "点过的红心", unitText: "次", v: () => statGet().likes || 0, unit: "n",
+        stages: [100, 400, 1000], prizes: ["p_like_1", "p_like_2", "p_talk_3"] },
+      { id: "songs", icon: "🎵", name: "一起听歌曲数", desc: "一起听过的歌", unitText: "首", v: () => statGet().songs || 0, unit: "n",
+        stages: [500, 2000, 5000, 12000], prizes: ["p_song_1", "p_song_2", "p_mess_1", "p_cyc_3"] },
+      { id: "marathon", icon: "🔋", name: "一口气没摘", desc: "一次连着听多久，中途没断", v: () => maxSess(), unit: "ms",
+        stages: [3 * 3600e3], prizes: ["p_any"] },
+      { id: "streak", icon: "📅", name: "连着听", desc: "连续打开听歌", unitText: "天", v: () => streakDays(), unit: "n",
+        stages: [15, 60, 180], prizes: ["p_hour_1", "p_pick_1", "p_streak_3"] },
     ];
+
     function achGet() {
       try {
         return ctx.system.storage.get(K.ach) || {};
@@ -1793,26 +2384,169 @@ export default {
         ctx.system.storage.set(K.ach, o);
       } catch (e) {}
     }
+    /* 进度存成 {s: 到第几段, b: 本轮从哪个值起算, c: 已走完几轮}，老数据（纯数字）自动迁过来 */
+    function achNorm(v) {
+      if (v && typeof v === "object") return { s: Number(v.s) || 0, b: Number(v.b) || 0, c: Number(v.c) || 0, at: Number(v.at) || 0 };
+      if (typeof v === "number") return { s: Math.max(0, Math.min(3, v)), b: 0, c: 0, at: 0 };
+      return null;
+    }
+    function achRec(id) {
+      return achNorm(achGet()[id]) || { s: 0, b: 0, c: 0, at: 0 };
+    }
+    /* 本轮已累计的量（减掉起算点） */
+    function achProg(a) {
+      const raw = Math.max(0, a.v() || 0);
+      return Math.max(0, raw - achRec(a.id).b);
+    }
+    function achStage(id) {
+      const a = ACH.find((x) => x.id === id);
+      return a ? (achNorm(achGet()[id]) || {}).s || 0 : 0;
+    }
+    /* 券分你我两份：{mine:{pid:rec}, his:{pid:rec}}，老数据（平铺）算作我的 */
+    function prizeGet() {
+      try {
+        const raw = ctx.system.storage.get(K.prize) || {};
+        if (raw && (raw.mine || raw.his)) return { mine: raw.mine || {}, his: raw.his || {} };
+        return { mine: raw || {}, his: {} };
+      } catch (e) {
+        return { mine: {}, his: {} };
+      }
+    }
+    function prizeSave(o) {
+      try {
+        ctx.system.storage.set(K.prize, { mine: (o && o.mine) || {}, his: (o && o.his) || {} });
+      } catch (e) {}
+    }
+    function prizeCount(owner) {
+      const p = prizeGet();
+      return Object.keys((p[owner || "mine"]) || {}).length;
+    }
+    function prizeStageOf(ach) {
+      const v = Math.max(0, ach.v() || 0) - achRec(ach.id).b;
+      let n = 0;
+      for (let i = 0; i < ach.stages.length; i++) if (v >= ach.stages[i]) n = i + 1;
+      return n;
+    }
+    /* 发券：两个人各得一张；谁手里已经有没用的那张，就不给他重复发 */
+    function grantPrize(pri, pid, from, stage) {
+      if (!pid || !PRIZES[pid]) return null;
+      let got = false;
+      ["mine", "his"].forEach((k) => {
+        if (!pri[k]) pri[k] = {};
+        const old = pri[k][pid];
+        if (old && !old.used) return;
+        pri[k][pid] = { at: Date.now(), used: 0, from: from || "", stage: stage || 0 };
+        got = true;
+      });
+      return got ? pid : null;
+    }
     function achCheck() {
       const got = achGet();
-      let fresh = null;
+      const pri = prizeGet();
+      let changed = false;
+      const gained = [];
       ACH.forEach((a) => {
-        if (got[a.id]) return;
-        if ((a.v() || 0) >= a.t) {
-          got[a.id] = Date.now();
-          fresh = a;
+        const rec = achNorm(got[a.id]) || { s: 0, b: 0, c: 0, at: 0 };
+        const raw = Math.max(0, a.v() || 0);
+        const p = Math.max(0, raw - rec.b);
+        let s = 0;
+        for (let i = 0; i < a.stages.length; i++) if (p >= a.stages[i]) s = i + 1;
+        if (s > rec.s) {
+          for (let k = rec.s + 1; k <= s; k++) {
+            const pid = grantPrize(pri, a.prizes[k - 1], a.name, k);
+            if (pid) gained.push({ pid, stage: k, ach: a });
+          }
+          rec.s = s;
+          changed = true;
+        }
+        /* 这一轮所有段都拿到 → 清空重算，进入下一轮轮回 */
+        if (rec.s >= a.stages.length) {
+          rec.c = (rec.c || 0) + 1;
+          rec.b = raw;
+          rec.s = 0;
+          rec.at = Date.now();
+          changed = true;
+        }
+        got[a.id] = rec;
+      });
+      /* 老数据只有我这边的券：补给他一份同样的（已经达成的段位） */
+      ACH.forEach((a) => {
+        const rec = achNorm(got[a.id]) || { s: 0 };
+        for (let k = 1; k <= (rec.s || 0); k++) {
+          const pid = a.prizes[k - 1];
+          if (!pid) continue;
+          const mineRec = (pri.mine || {})[pid];
+          if (!mineRec) continue;
+          if (!pri.his[pid]) {
+            pri.his[pid] = { at: mineRec.at || Date.now(), used: 0, from: a.name, stage: k };
+            changed = true;
+          }
         }
       });
-      if (fresh) {
+      if (changed) {
         achSave(got);
-        toast("解锁成就 · " + fresh.name);
-        if (S.room && S.room.sessionId) {
-          genLine(sessionOf(S.room.sessionId), "你们刚解锁一个一起听成就：" + fresh.name + "（" + fresh.desc + "）。用一句话提一下，别夸张，20 字左右。")
+        prizeSave(pri);
+      }
+      if (gained.length) {
+        const best = gained[gained.length - 1];
+        const pz = PRIZES[best.pid];
+        toast(gained.length > 1 ? "一口气拿到 " + gained.length + " 张券 · 最新一张「" + (pz ? pz.n : "券") + "」" : "拿到奖品 · " + (pz ? pz.n : "恋爱兑换券"));
+        try {
+          refreshPrizePrompt();
+        } catch (e) {}
+        if (S.room && S.room.sessionId && best.stage >= 2) {
+          genLine(sessionOf(S.room.sessionId), "你刚挣到一张「" + (pz ? pz.n : "券") + "」。用一句话说一句，语气别夸张，20 字左右。")
             .then((t) => {
               if (t) ctx.data.messages.push({ sessionId: S.room.sessionId, role: "assistant", content: t });
             })
             .catch(() => {});
         }
+      }
+    }
+
+    /* 按名字找券（他说的名字要对得上手里那张） */
+    function findPrizeByName(name, owner) {
+      const q = String(name || "").replace(/[「」""\s券]/g, "");
+      if (!q) return "";
+      const pri = prizeGet()[owner || "his"] || {};
+      let hit = "";
+      Object.keys(pri).forEach((id) => {
+        const pz = PRIZES[id];
+        const rec = pri[id];
+        if (!pz || !rec || rec.used) return;
+        const full = String(pz.n).replace(/券$/, "");
+        if (full.indexOf(q) >= 0 || q.indexOf(full) >= 0) hit = id;
+      });
+      return hit;
+    }
+
+    /* 兑奖：一张券只能用一次，用完在聊天里让他回应一句 */
+    async function usePrize(pid, owner, opt) {
+      const who = owner === "his" ? "his" : "mine";
+      const pri = prizeGet();
+      const rec = (pri[who] || {})[pid];
+      const pz = PRIZES[pid];
+      if (!rec || !pz) return;
+      if (rec.used) {
+        toast("这张已经用过了");
+        return;
+      }
+      rec.used = Date.now();
+      pri[who][pid] = rec;
+      prizeSave(pri);
+      refreshPrizePrompt();
+      toast((who === "his" ? "他用掉了一张「" : "「") + pz.n + "」，等下次重新挣");
+      if (S.room && S.room.sessionId && !(opt && opt.silent) && who === "mine") {
+        genLine(sessionOf(S.room.sessionId), "她刚当着你的面兑现了一张「" + pz.n + "」（" + pz.d + "）。用一句话接住，中文口语，别超过 25 字。")
+          .then((t) => {
+            if (t) ctx.data.messages.push({ sessionId: S.room.sessionId, role: "assistant", content: t });
+          })
+          .catch(() => {});
+      }
+      if (root) {
+        const sh = root.querySelector("#nm-sheet");
+        if (sh && sh.classList.contains("on")) openPrize(who);
+        else renderBody();
       }
     }
 
@@ -1833,6 +2567,7 @@ export default {
     }
     function sleepLabel() {
       if (!sleepT) return "";
+      if (sleepT.endOfSong) return "这首放完就停";
       const m = Math.round((sleepT.at - Date.now()) / 60000);
       return m > 0 ? m + " 分钟后停" : "马上停";
     }
@@ -1843,8 +2578,9 @@ export default {
       if (!t) return;
       try {
         const v0 = audio.volume;
-        for (let i = 0; i < 12; i++) {
-          audio.volume = Math.max(0, v0 * (1 - i / 12));
+        const steps = 12;
+        for (let i = 0; i < steps; i++) {
+          audio.volume = Math.max(0, v0 * (1 - (i + 1) / steps));
           await new Promise((r) => setTimeout(r, 800));
         }
       } catch (e) {}
@@ -1985,12 +2721,14 @@ export default {
       return "这首歌底下有人留言：" + arr.join("、") + "。聊到的时候可以自然提一句别人的留言，别整段复述。";
     }
 
-    /* TA 主动切歌：先弹窗问，超时自动同意 */
+    let qExp = false; /* 队列是否展开全部 */
+
+    /* TA 主动切歌：先问一句，超时自动同意；播放器没开也会在聊天页浮一张小卡 */
     let askT = null;
+    let askFloat = null;
     function askSwitch() {
       if (askT) return;
       if (!S.room || !S.cur || !S.playing) return;
-      if (!root || !root.classList.contains("on")) return;
       if (setting("taSwitch", true) === false) return;
       const pool = S.queue.filter((x) => String(x.id) !== String(S.cur.id));
       const pick = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
@@ -2002,25 +2740,78 @@ export default {
         askT.left -= 1;
         const n = root && root.querySelector("#nm-ask-n");
         if (n) n.textContent = askT.left + "s";
+        const fn = document.getElementById("nm-askf-n");
+        if (fn) fn.textContent = askT.left + "s";
         if (askT.left <= 0) answerAsk(true, true);
       }, 1000);
     }
-    function renderAsk() {
-      if (!root) return;
-      const box = root.querySelector("#nm-ask");
-      if (!box) return;
-      if (!askT) {
-        box.classList.remove("on");
-        return;
+
+    /* 聊天页也能看见的换歌小卡：挂在 body 上，跟播放器开不开无关 */
+    /* 宿主页面可能套了 transform / overflow 容器，挂在 body 里会被裁掉或被挡；
+       直接挂到 documentElement 并每次显示时提到最后一个子节点，任何页面都在最上层 */
+    function floatHost() {
+      return document.documentElement || document.body;
+    }
+    function floatToTop() {
+      const h = floatHost();
+      if (!h || !askFloat) return;
+      if (askFloat.parentNode !== h || h.lastElementChild !== askFloat) h.appendChild(askFloat);
+    }
+    function ensureAskFloat() {
+      if (askFloat && document.getElementById("nm-askf")) return askFloat;
+      askFloat = document.createElement("div");
+      askFloat.id = "nm-askf";
+      askFloat.className = "nm-askf";
+      floatHost().appendChild(askFloat);
+      askFloat.addEventListener("click", (ev) => {
+        const b = ev.target && ev.target.closest ? ev.target.closest("[data-k]") : null;
+        if (!b) return;
+        ev.stopPropagation();
+        ev.preventDefault();
+        if (b.dataset.k === "yes") answerAsk(true, false);
+        else noThanks();
+      });
+      return askFloat;
+    }
+
+    function noThanks() {
+      if (!askT) return;
+      answerAsk(false, false);
+      if (S.room && S.room.sessionId) {
+        ctx.data.messages.push({ sessionId: S.room.sessionId, role: "assistant", content: "行，那这首再听会儿。" });
       }
-      const nm = (S.room && S.room.name) || "TA";
-      box.innerHTML =
-        '<div class="card">' +
-        '<div class="who">' + esc(nm) + " 想换一首</div>" +
-        '<div class="song">《' + esc(askT.song.name) + "》 · " + esc(artistOf(askT.song)) + "</div>" +
-        '<div class="tip">这首听腻了，换不换？<b id="nm-ask-n">' + askT.left + "s</b> 后自动换</div>" +
-        '<div class="row"><div class="nm-btn ghost" data-act="ask-no">再听会儿</div><div class="nm-btn red" data-act="ask-yes">换</div></div></div>';
-      box.classList.add("on");
+    }
+
+    function renderAsk() {
+      const opened = !!(root && root.classList.contains("on"));
+      if (root) {
+        const box = root.querySelector("#nm-ask");
+        if (box) {
+          if (askT) {
+            const nm = (S.room && S.room.name) || "TA";
+            box.innerHTML =
+              '<div class="card">' +
+              '<div class="who">' + esc(nm) + " 想换一首</div>" +
+              '<div class="song">《' + esc(askT.song.name) + "》 · " + esc(artistOf(askT.song)) + "</div>" +
+              '<div class="tip">这首听腻了，换不换？<b id="nm-ask-n">' + askT.left + "s</b> 后自动换</div>" +
+              '<div class="row"><div class="nm-btn ghost" data-act="ask-no">再听会儿</div><div class="nm-btn red" data-act="ask-yes">换</div></div></div>';
+            box.classList.add("on");
+          } else box.classList.remove("on");
+        }
+      }
+      if (askT && !opened) {
+        const f = ensureAskFloat();
+        floatToTop();
+        const nm = (S.room && S.room.name) || "TA";
+        f.innerHTML =
+          '<div class="t">' + esc(nm) + " 想换一首</div>" +
+          '<div class="s">《' + esc(askT.song.name) + "》 · " + esc(artistOf(askT.song)) + "</div>" +
+          '<div class="tip">听腻了，换不换？<b id="nm-askf-n">' + askT.left + "s</b> 后自动换</div>" +
+          '<div class="r"><b data-k="no">再听会儿</b><b data-k="yes" class="hot">换</b></div>';
+        f.classList.add("on");
+      } else if (askFloat) {
+        askFloat.classList.remove("on");
+      }
     }
     function answerAsk(yes, auto) {
       if (!askT) return;
@@ -2086,6 +2877,295 @@ export default {
       }
     }
 
+    /* ------------------------- 建歌单（真的建在他的网易云里） ------------------------- */
+    const PL_MAX = 50;
+    const PL_COUPON = "p_dbl_3"; /* 只写给你的歌单券：他不拿这张，就建不了歌单 */
+
+    async function searchOneSong(name) {
+      const kw = String(name || "").trim();
+      if (!kw) return null;
+      try {
+        const r = await req("/search", { keywords: kw, limit: 5, type: 1 });
+        const arr = (r && r.result && r.result.songs) || [];
+        if (!arr.length) return null;
+        const flat = (x) => String(x || "").replace(/\s+/g, "").toLowerCase();
+        const exact = arr.find((x) => flat(x.name) === flat(kw));
+        return exact || arr[0];
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function createPl(name) {
+      if (!logged()) throw new Error("先在「我的」里扫码登录");
+      const nm = String(name || "").trim().slice(0, 30) || "新的歌单";
+      const cr = await req("/playlist/create", { name: nm });
+      const pid = cr && cr.playlist && cr.playlist.id ? cr.playlist.id : cr && cr.id;
+      if (!pid) throw new Error((cr && (cr.message || cr.msg || cr.error)) || "建歌单失败，先重新登录一下");
+      snapDrop("tab:mine");
+      return { pid: String(pid), name: nm };
+    }
+
+    async function addTracks(pid, ids) {
+      if (!ids || !ids.length) return;
+      await req("/playlist/tracks", { op: "add", pid: pid, tracks: ids.join(",") });
+      snapDrop("pl:"); /* 歌单内容变了，旧画面作废 */
+    }
+
+    /* 他建歌单：拿着「只写给你的歌单券」才建得成，建完这张就作废 */
+    async function makePlaylist(name, songNames) {
+      const nm = String(name || "").trim().slice(0, 30) || "只写给你的歌单";
+      const list = (songNames || []).map((x) => String(x || "").trim()).filter(Boolean).slice(0, PL_MAX);
+      if (!list.length) throw new Error("歌单里还没有歌");
+      const pl = await createPl(nm);
+      const ids = [];
+      const miss = [];
+      for (let i = 0; i < list.length; i++) {
+        const one = await searchOneSong(list[i]);
+        if (one && one.id) ids.push(one.id);
+        else miss.push(list[i]);
+      }
+      await addTracks(pl.pid, ids);
+      return { pid: pl.pid, name: pl.name, added: ids.length, total: list.length, miss: miss };
+    }
+
+    /* 谁手里有这张歌单券（先看他的，再看她的） */
+    function plCouponOwner() {
+      const pri = prizeGet();
+      const h = (pri.his || {})[PL_COUPON];
+      if (h && !h.used) return "his";
+      const m = (pri.mine || {})[PL_COUPON];
+      if (m && !m.used) return "mine";
+      return "";
+    }
+
+    /* 第一步：只起名字，建好再进去挑歌 */
+    let plAddCur = false;
+    function openPlNew(addCur) {
+      plAddCur = !!addCur;
+      openSheet(
+        '<div class="nm-shd"><b>新建歌单</b><div class="nm-hx" data-act="sheet-close">关闭</div></div>' +
+          '<div class="nm-note">会真的建在你的网易云账号里，回 App 刷新一下就能看到。先起名，建好再一首一首挑进去' +
+          (plAddCur ? "；正在听的这首会先放进去。" : "。") +
+          "</div>" +
+          '<input class="nm-input" id="nm-pl-name" placeholder="歌单名，比如「只写给你的」" style="margin-top:10px" />' +
+          '<div class="nm-btn" style="margin-top:12px" data-act="pl-create">确定，添加歌曲</div>'
+      );
+    }
+
+    /* 第二步：搜歌，或者从别的歌单里多选，最多 50 首 */
+    let plCur = null;
+    let plCount = 0;
+    let plSel = {};
+    let plList = [];
+    let plEdit = false;
+    let plDelArm = "";
+    let plMineCache = [];
+
+    /* 只拉歌单列表本身（不碰整页，点管理/删都不联网） */
+    async function fetchMinePl() {
+      const r = await req("/user/playlist", { uid: S.uid, limit: 100 });
+      return ((r && r.playlist) || []).filter((p) => !/我喜欢的音乐/.test(p.name || ""));
+    }
+
+    /* 只重画「我的歌单」这一块 */
+    function paintMinePl(box) {
+      const el = box || (root && root.querySelector("#nm-mine-pl"));
+      if (!el) return;
+      const list = plMineCache || [];
+      el.innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin:18px 2px 8px">' +
+        '<div class="nm-h2" style="margin:0">我的歌单</div>' +
+        '<div style="display:flex;gap:8px"><div class="nm-ib" data-act="pl-refresh">' + ICON.refresh + '</div>' +
+        '<div class="nm-ib' + (plEdit ? " on" : "") + '" data-act="pl-manage">' + (plEdit ? ICON.check : ICON.edit) + "</div></div></div>" +
+        (list.length
+          ? list
+              .map((p) => {
+                const key = reg({ type: "playlist", id: String(p.id), name: p.name });
+                const cv = p.coverImgUrl || p.picUrl || "";
+                const arm = plEdit && plDelArm === String(p.id);
+                return (
+                  '<div class="nm-song" data-act="playlist" data-k="' + key + '">' +
+                  '<div class="cv" style="' + (cv ? "background-image:url(" + cv + "?param=120y120)" : "") + '"></div>' +
+                  '<div class="info"><div class="n">' + esc(p.name) + '</div><div class="a">' + (p.trackCount || 0) + " 首 · 播放 " + fNum(p.playCount) + "</div></div>" +
+                  (plEdit
+                    ? '<div class="nm-ib' + (arm ? " on" : "") + '" data-act="pl-del" data-v="' + p.id + '" data-n="' + esc(p.name) + '">' + ICON.trash + "</div>"
+                    : "") +
+                  "</div>"
+                );
+              })
+              .join("")
+          : '<div class="nm-empty">还没有自建歌单</div>');
+    }
+
+    function openPlAdd() {
+      plSel = {};
+      plList = [];
+      openSheet(
+        '<div class="nm-shd"><b>添加歌曲</b><div class="nm-hx" data-act="pl-done">完成</div></div>' +
+          '<div class="nm-note">《' +
+          esc(plCur.name) +
+          '》<span id="nm-pl-cnt">已经 ' +
+          plCount +
+          " 首</span>，最多 " +
+          PL_MAX +
+          ' 首。搜歌名点＋直接加，也可以从别的歌单里勾一批。</div>' +
+          '<div style="display:flex;gap:8px;align-items:center;margin-top:10px">' +
+          '<input class="nm-input" id="nm-pl-q" placeholder="搜歌名，比如 水泼落地难收回" style="flex:1" />' +
+          '<div class="nm-ib big" data-act="pl-search">' + ICON.search + "</div></div>" +
+          '<div class="nm-h2">从我的歌单里挑</div>' +
+          '<div class="nm-chips" id="nm-pl-src"><b>读取中…</b></div>' +
+          '<div id="nm-pl-res"></div>'
+      );
+      loadPlSources();
+    }
+
+    /* 歌单来源：我喜欢的音乐 + 我的自建歌单 */
+    async function loadPlSources() {
+      const box = root && root.querySelector("#nm-pl-src");
+      if (!box) return;
+      const chips = [{ k: "liked:0", n: "我喜欢的音乐" }];
+      try {
+        const r = await req("/user/playlist", { uid: S.uid, limit: 100 });
+        ((r && r.playlist) || []).forEach((p) => {
+          if (/我喜欢的音乐/.test(p.name || "")) return;
+          chips.push({ k: "pl:" + p.id, n: p.name });
+        });
+      } catch (e) {}
+      if (!box.isConnected) return;
+      box.innerHTML = chips
+        .slice(0, 14)
+        .map((c) => '<b data-act="pl-src" data-v="' + c.k + '">' + esc(c.n) + "</b>")
+        .join("");
+    }
+
+    async function loadPlSrc(key) {
+      const box = root && root.querySelector("#nm-pl-res");
+      if (box) box.innerHTML = '<div class="nm-loading">正在读歌单…</div>';
+      let list = [];
+      try {
+        if (String(key).indexOf("liked") === 0) {
+          let ids = [];
+          try {
+            const lk = await req("/likelist", { uid: S.uid });
+            ids = ((lk && lk.ids) || []).slice(0, 200);
+          } catch (e) {}
+          if (!ids.length) ids = (REG.get("liked") || []).slice(0, 200);
+          if (ids.length) {
+            const r = await req("/song/detail", { ids: ids.join(",") });
+            list = (r && r.songs) || [];
+          }
+        } else {
+          const pid = String(key).split(":")[1];
+          const r = await req("/playlist/track/all", { id: pid, limit: 200, offset: 0 });
+          list = (r && r.songs) || [];
+        }
+      } catch (e) {
+        if (box) box.innerHTML = '<div class="nm-empty">' + esc((e && e.message) || "读不到这个歌单") + "</div>";
+        return;
+      }
+      paintPlPick(list);
+    }
+
+    function paintPlPick(list) {
+      const box = root && root.querySelector("#nm-pl-res");
+      if (!box) return;
+      plSel = {};
+      plList = list || [];
+      if (!plList.length) {
+        box.innerHTML = '<div class="nm-empty">这个歌单里没歌</div>';
+        return;
+      }
+      box.innerHTML =
+        '<div class="nm-h2">点一首勾一首 · 共 ' + plList.length + ' 首' + (plList.length >= 200 ? "（只读前 200 首）" : "") + "</div>" +
+        plList
+          .map((x, i) => {
+            const cv = coverOf(x);
+            return (
+              '<div class="nm-song" data-act="pl-toggle" data-v="' + i + '">' +
+              '<div class="cv" style="' + (cv ? "background-image:url(" + cv + "?param=120y120)" : "") + '"></div>' +
+              '<div class="info"><div class="n">' + esc(x.name) + '</div><div class="a">' + esc(artistOf(x)) + "</div></div>" +
+              '<div class="nm-chk" id="nm-pk-' + i + '">✓</div></div>'
+            );
+          })
+          .join("") +
+        '<div class="nm-btn" style="margin:14px 0 6px;width:100%" data-act="pl-add-sel" id="nm-pl-selbtn">加入所选</div>';
+    }
+
+    function plSelN() {
+      return Object.keys(plSel).length;
+    }
+
+    function paintSelBtn() {
+      const b = root && root.querySelector("#nm-pl-selbtn");
+      if (!b) return;
+      const n = plSelN();
+      b.textContent = n ? "加入所选 · " + n + " 首" : "加入所选";
+      b.style.opacity = n ? "1" : ".4";
+    }
+
+    function paintPlRes(list) {
+      const box = root && root.querySelector("#nm-pl-res");
+      if (!box) return;
+      plSel = {};
+      plList = [];
+      if (!list || !list.length) {
+        box.innerHTML = '<div class="nm-empty">没搜到，换个写法试试（歌名＋歌手更容易中）</div>';
+        return;
+      }
+      REG.set("plres", list);
+      box.innerHTML =
+        '<div class="nm-h2">搜索结果 · ' + list.length + " 首</div>" +
+        list
+          .map((x, i) => {
+            const cv = coverOf(x);
+            return (
+              '<div class="nm-song"><div class="cv" style="' + (cv ? "background-image:url(" + cv + "?param=120y120)" : "") + '"></div>' +
+              '<div class="info"><div class="n">' + esc(x.name) + '</div><div class="a">' + esc(artistOf(x)) + "</div></div>" +
+              '<div class="nm-btn ghost" style="width:36px;height:36px;padding:0;border-radius:50%;font-size:19px;font-weight:500;line-height:1" data-act="pl-add" data-v="' + i + '">＋</div></div>'
+            );
+          })
+          .join("");
+    }
+
+    /* 正在听的这首，加到已有歌单或新建的歌单里 */
+    async function openAddPl() {
+      if (!S.cur) {
+        toast("先放一首歌");
+        return;
+      }
+      const name = S.cur.name;
+      openSheet(
+        '<div class="nm-shd"><b>加入歌单</b><div class="nm-hx" data-act="sheet-close">关闭</div></div>' +
+          '<div class="nm-note">把《' + esc(name) + '》加到哪张歌单里？</div>' +
+          '<div class="nm-btn" style="margin-top:10px" data-act="addpl-new">＋ 新建一张歌单</div>' +
+          '<div id="nm-addpl-list"><div class="nm-loading">正在读歌单…</div></div>'
+      );
+      const box = root && root.querySelector("#nm-addpl-list");
+      try {
+        const r = await req("/user/playlist", { uid: S.uid, limit: 100 });
+        const list = ((r && r.playlist) || []).filter((p) => !/我喜欢的音乐/.test(p.name || ""));
+        if (!box || !box.isConnected) return;
+        box.innerHTML =
+          '<div class="nm-h2">我的歌单</div>' +
+          (list.length
+            ? list
+                .map((p) => {
+                  const cv = p.coverImgUrl || p.picUrl || "";
+                  return (
+                    '<div class="nm-song" data-act="addpl-to" data-v="' + p.id + '" data-n="' + esc(p.name) + '">' +
+                    '<div class="cv" style="' + (cv ? "background-image:url(" + cv + "?param=120y120)" : "") + '"></div>' +
+                    '<div class="info"><div class="n">' + esc(p.name) + '</div><div class="a">' + (p.trackCount || 0) + " 首</div></div>" +
+                    '<div class="nm-btn ghost" style="padding:7px 13px;font-size:12.5px">加入</div></div>'
+                  );
+                })
+                .join("")
+            : '<div class="nm-empty">还没有自建歌单，上面新建一张</div>');
+      } catch (e) {
+        if (box && box.isConnected) box.innerHTML = '<div class="nm-empty">' + esc((e && e.message) || "读不到歌单") + "</div>";
+      }
+    }
+
     const TW_ICON = {
       users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9.2" cy="9" r="3.3"/><circle cx="16.4" cy="15" r="2.6"/><path d="M3.6 19.2c0-2.8 2.4-4.7 5.4-4.7"/></svg>',
       note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9.4 17.4V6.6l8.2-1.8v10.6"/><circle cx="7.2" cy="17.8" r="2.3"/><circle cx="15.4" cy="15.8" r="2.3"/></svg>',
@@ -2094,6 +3174,7 @@ export default {
       star: '<svg viewBox="0 0 24 24"><path d="M12 2.9l2.9 6.1 6.7.9-4.9 4.7 1.2 6.7-5.9-3.2-5.9 3.2 1.2-6.7L2.4 9.9l6.7-.9z" fill="currentColor"/></svg>',
       alarm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.4" r="6.8"/><path d="M12 10.2v3.2l2.2 1.3"/><path d="M5.2 5 7.6 3.2M18.8 5 16.4 3.2"/></svg>',
       cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="5" width="16.8" height="15.4" rx="3"/><path d="M3.6 9.8h16.8M8.4 3.2v3.2M15.6 3.2v3.2"/></svg>',
+      gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="8.8" width="17.2" height="11.6" rx="2.4"/><path d="M3.4 12.6h17.2M12 8.8v11.6"/><path d="M12 8.8C10.4 5.4 8.8 4.2 7.5 5c-1.3.8-.6 2.6 1.4 3.2.7.2 1.9.6 3.1.6zm0 0c1.6-3.4 3.2-4.6 4.5-3.8 1.3.8.6 2.6-1.4 3.2-.7.2-1.9.6-3.1.6z"/></svg>',
     };
 
     async function renderTogether(body) {
@@ -2150,21 +3231,19 @@ export default {
               <div class="c" data-act="open-sleep">${TW_ICON.moon}<span>睡眠</span></div>
               <div class="c" data-act="open-hist">${TW_ICON.hist}<span>记录</span></div>
               <div class="c" data-act="open-ach">${TW_ICON.star}<span>成就</span></div>
+              <div class="c" data-act="open-prize">${TW_ICON.gift}<span>奖品</span></div>
             </div>
 
-            <div class="nm-cta">
-              <div class="m" data-act="room-talk">让 TA 说两句</div>
-              <div class="g" data-act="room-next">换一首</div>
-            </div>
+            <div class="nm-endbtn" data-act="room-leave">结束一起听</div>
 
-            <div class="nm-twfoot">
-              <span data-act="room-leave">结束一起听</span>
+            <div class="nm-twfoot" style="justify-content:flex-end">
               <span class="q">队列 ${S.queue.length} 首</span>
             </div>
           </div>
 
           <div class="nm-h3">一起听的队列</div>
-          <div>${S.queue.length ? S.queue.slice(0, 40).map((s, i) => songRow(s, { list: S.queue, index: i })).join("") : `<div class="nm-empty">队列是空的，先去推荐里挑几首</div>`}</div>`;
+          <div>${S.queue.length ? (qExp ? S.queue : S.queue.slice(0, 40)).map((s, i) => songRow(s, { list: S.queue, index: i })).join("") : `<div class="nm-empty">队列是空的，先去推荐里挑几首</div>`}</div>
+          ${S.queue.length > 40 ? (qExp ? '<div class="nm-btn ghost" style="margin:14px 0 4px" data-act="q-less">收起</div>' : '<div class="nm-btn ghost" style="margin:14px 0 4px" data-act="q-all">展开全部 ' + S.queue.length + ' 首</div>') : ''}`;
         return;
       }
 
@@ -2217,6 +3296,7 @@ export default {
             <div style="flex:1"><div class="t">还没登录</div><div class="s">扫码登录后能看到你的歌单、喜欢的歌，播放也更完整</div></div>
             <div class="nm-btn" data-act="login">扫码登录</div>
           </div>
+          <div class="nm-btn ghost" style="margin-top:14px" data-act="open-prize">我的奖品 · ${prizeCount("mine")}/${Object.keys(PRIZES).length} 张券</div>
           <div class="nm-note">也可以在插件设置里填自己的网易云主页链接（形如 https://music.163.com/#/user/home?id=123456），不登录也能看公开歌单。</div>
           <div id="nm-mine-pl"></div>`;
         if (uid) {
@@ -2243,12 +3323,10 @@ export default {
           <div class="av" style="${avatarUrl() ? "background-image:url(" + avatarUrl() + "?param=200y200)" : ""}"></div>
           <div><div class="nm">${esc(nickname())}</div><div class="id">UID ${esc(S.uid)} · 网易云音乐</div></div>
         </div>
+        <div class="nm-btn ghost" style="margin-top:14px" data-act="open-prize">我的奖品 · ${prizeCount("mine")}/${Object.keys(PRIZES).length} 张券</div>
+        <div class="nm-btn ghost" style="margin-top:10px" data-act="pl-new">＋ 新建歌单（同步到网易云）</div>
         <div id="nm-liked-card" style="margin-top:16px"><div class="nm-loading">正在读收藏…</div></div>
-        <div id="nm-mine-pl"><div class="nm-loading">正在读歌单…</div></div>
-        <div class="nm-prow" style="margin-top:22px">
-          <div class="nm-btn ghost" data-act="settings">插件设置</div>
-          <div class="nm-btn ghost" data-act="logout">退出登录</div>
-        </div>`;
+        <div id="nm-mine-pl"><div class="nm-loading">正在读歌单…</div></div>`;
 
       try {
         const like = await req("/likelist", { uid: S.uid });
@@ -2264,21 +3342,9 @@ export default {
       }
 
       try {
-        const r = await req("/user/playlist", { uid: S.uid, limit: 100 });
-        const list = ((r && r.playlist) || []).filter((p) => !/我喜欢的音乐/.test(p.name || ""));
+        plMineCache = await fetchMinePl();
         const box = body.querySelector("#nm-mine-pl");
-        if (box) {
-          box.innerHTML =
-            `<div class="nm-h2">我的歌单</div>` +
-            (list.length
-              ? list.map((p) => {
-                  const key = reg({ type: "playlist", id: String(p.id), name: p.name });
-                  return `<div class="nm-song" data-act="playlist" data-k="${key}">
-                    <div class="cv" style="${p.coverImgUrl || p.picUrl ? "background-image:url(" + (p.coverImgUrl || p.picUrl) + "?param=120y120)" : ""}"></div>
-                    <div class="info"><div class="n">${esc(p.name)}</div><div class="a">${p.trackCount || 0} 首 · 播放 ${fNum(p.playCount)}</div></div></div>`;
-                }).join("")
-              : `<div class="nm-empty">还没有自建歌单</div>`);
-        }
+        if (box) paintMinePl(box);
       } catch (e) {
         const box = body.querySelector("#nm-mine-pl");
         if (box) box.innerHTML = `<div class="nm-empty">${esc(e.message || "歌单加载失败")}</div>`;
@@ -2286,10 +3352,48 @@ export default {
     }
 
     /* ----------------------------- 歌单详情 ----------------------------- */
+    /* 歌单有多少首就取多少首：按 offset 分批要，直到取完 */
+    async function allTracks(id) {
+      const step = 500;
+      const seen = new Set();
+      let out = [];
+      for (let off = 0; off < 20000; off += step) {
+        let r = null;
+        try {
+          r = await req("/playlist/track/all", { id, limit: step, offset: off });
+        } catch (e) {
+          break;
+        }
+        const arr = (r && r.songs) || [];
+        const fresh = arr.filter((x) => x && x.id != null && !seen.has(String(x.id)));
+        fresh.forEach((x) => seen.add(String(x.id)));
+        out = out.concat(fresh);
+        if (fresh.length < step || arr.length > step) break;
+      }
+      if (!out.length) {
+        /* 老版本接口不给全：拿 detail 里的 trackIds 补齐缺的那部分 */
+        const d = await req("/playlist/detail", { id });
+        const pl = (d && d.playlist) || {};
+        out = pl.tracks || [];
+        const have = new Set(out.map((x) => String(x.id)));
+        const miss = (pl.trackIds || []).map((t) => t && t.id).filter((x) => x != null && !have.has(String(x)));
+        for (let i = 0; i < miss.length; i += 500) {
+          try {
+            const det = await req("/song/detail", { ids: miss.slice(i, i + 500).join(",") });
+            out = out.concat((det && det.songs) || []);
+          } catch (e) {}
+        }
+        const pos = {};
+        (pl.trackIds || []).forEach((t, i) => { if (t) pos[String(t.id)] = i; });
+        out.sort((a, b) => (pos[String(a.id)] ?? 1e9) - (pos[String(b.id)] ?? 1e9));
+      }
+      return out;
+    }
+
     async function openPlaylist(id, name) {
       S.view = "playlist";
       S.viewData = { id, name };
-      renderBody();
+      renderBody(true);
     }
 
     async function renderPlaylist(body) {
@@ -2298,13 +3402,7 @@ export default {
         <div style="font-size:18px;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(vd.name || "歌单")}</div></div>
         <div class="nm-loading">正在加载歌曲…</div>`;
       try {
-        let songs = [];
-        const r = await req("/playlist/track/all", { id: vd.id, limit: 600 });
-        songs = (r && r.songs) || [];
-        if (!songs.length) {
-          const d = await req("/playlist/detail", { id: vd.id });
-          songs = (d && d.playlist && d.playlist.tracks) || [];
-        }
+        const songs = await allTracks(vd.id);
         REG.set("pl_" + vd.id, songs);
         body.innerHTML = `<div class="nm-list-head"><div class="nm-back" data-act="back">${ICON.down}</div>
             <div style="font-size:18px;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(vd.name || "歌单")}</div></div>
@@ -2324,14 +3422,20 @@ export default {
         <div style="font-size:18px;font-weight:800">我喜欢的音乐</div></div><div class="nm-loading">正在读取…</div>`;
       try {
         const like = await req("/likelist", { uid: S.uid });
-        const ids = ((like && like.ids) || []).slice(0, 300);
+        const ids = (like && like.ids) || [];
         if (!ids.length) {
           body.innerHTML = `<div class="nm-list-head"><div class="nm-back" data-act="back">${ICON.down}</div>
             <div style="font-size:18px;font-weight:800">我喜欢的音乐</div></div><div class="nm-empty">还没有收藏的歌</div>`;
           return;
         }
-        const det = await req("/song/detail", { ids: ids.join(",") });
-        const songs = (det && det.songs) || [];
+        let songs = [];
+        for (let i = 0; i < ids.length; i += 500) {
+          const det = await req("/song/detail", { ids: ids.slice(i, i + 500).join(",") });
+          songs = songs.concat((det && det.songs) || []);
+        }
+        const pos = {};
+        ids.forEach((x, i) => { pos[String(x)] = i; });
+        songs.sort((a, b) => (pos[String(a.id)] ?? 1e9) - (pos[String(b.id)] ?? 1e9));
         REG.set("likedSongs", songs);
         body.innerHTML = `<div class="nm-list-head"><div class="nm-back" data-act="back">${ICON.down}</div>
             <div style="font-size:18px;font-weight:800">我喜欢的音乐</div></div>
@@ -2388,11 +3492,34 @@ export default {
           { v: "left", t: "左下" },
         ])}</div>
         <div class="nm-set-row"><span>中间图案</span>${segHtml("icon", BALL_ICON_LIST)}</div>
+        <div class="nm-set-row"><span>播放页</span>${segHtml("player", [
+          { v: "full", t: "胶片" },
+          { v: "min", t: "极简" },
+        ])}</div>
         <div class="nm-set-row" style="border:0"><span>播放进度环</span>${segHtml("prog", [
           { v: true, t: "显示" },
           { v: false, t: "隐藏" },
         ])}</div>
         <div class="nm-note">球可以直接拖动，拖到哪就停在哪；手指按住上下滑不会误触，松手才算点击。</div>`;
+    }
+
+    const yn = (on) =>
+      '<div class="nm-seg"><b class="' + (on ? "on" : "") + '" data-act="%A%" data-v="1">开</b>' +
+      '<b class="' + (on ? "" : "on") + '" data-act="%A%" data-v="0">关</b></div>';
+
+    function charPaneHtml() {
+      const ta = setting("taSwitch", true) !== false;
+      const cc = setting("charControl", true) !== false;
+      return `
+        <div class="nm-set-row">
+          <span>TA 主动问换歌<em class="nm-sub">听满两遍，第三遍 20 秒来问</em></span>
+          ${yn(ta).replace(/%A%/g, "toggle-taswitch")}
+        </div>
+        <div class="nm-set-row" style="border:0">
+          <span>TA 自己切歌 / 暂停</span>
+          ${yn(cc).replace(/%A%/g, "toggle-charc")}
+        </div>
+        <div class="nm-note">关掉「主动问换歌」他就不会再弹卡问你，歌会一直按队列放；关掉「自己切歌」他就只能用聊天里的话指挥，不能自己在插件里动。</div>`;
     }
 
     function acctPaneHtml() {
@@ -2432,9 +3559,10 @@ export default {
         <div class="nm-shd"><b>插件设置</b><div class="nm-hx" data-act="sheet-close">完成</div></div>
         <div class="nm-seg2">
           <b class="${setTab === "ball" ? "on" : ""}" data-act="set-tab" data-v="ball">悬浮球</b>
+          <b class="${setTab === "charc" ? "on" : ""}" data-act="set-tab" data-v="charc">TA 的权限</b>
           <b class="${setTab === "acct" ? "on" : ""}" data-act="set-tab" data-v="acct">接口与账号</b>
         </div>
-        ${setTab === "ball" ? ballPaneHtml() : acctPaneHtml()}
+        ${setTab === "ball" ? ballPaneHtml() : setTab === "charc" ? charPaneHtml() : acctPaneHtml()}
       `);
       if (setTab === "ball") renderBallPreview();
     }
@@ -2589,100 +3717,210 @@ export default {
       const opts = [15, 30, 45, 60, 90];
       openSheet(
         '<div class="nm-shd"><b>睡眠定时</b><div class="nm-hx" data-act="sheet-close">关闭</div></div>' +
-          '<div class="nm-note">到点会先把音量慢慢降下来再暂停，不会一刀切。</div>' +
+          '<div class="nm-note">到点会先把音量慢慢降下来再暂停，慢降 10 秒。</div>' +
           '<div class="nm-chips">' +
           opts.map((m) => '<b data-act="sleep-set" data-v="' + m + '">' + m + " 分钟</b>").join("") +
           "</div>" +
           '<div style="display:flex;gap:8px;align-items:center;margin-top:10px">' +
           '<input class="nm-input" id="nm-sleep-n" placeholder="自己写分钟数，例如 25" style="flex:1" />' +
           '<div class="nm-btn ghost" style="padding:11px 14px" data-act="sleep-custom">开始</div></div>' +
-          '<div class="nm-planwhen">' + (sleepT ? "还剩 <b>" + Math.max(0, Math.round((sleepT.at - Date.now()) / 60000)) + " 分钟</b>" : "现在没设") + "</div>" +
+          '<div class="nm-chips" style="margin-top:10px"><b data-act="sleep-settle">播完这首就停</b></div>' +
+          '<div class="nm-planwhen">' +
+          (sleepT ? (sleepT.endOfSong ? "现在是<b>这首放完就停</b>" : "还剩 <b>" + Math.max(0, Math.round((sleepT.at - Date.now()) / 60000)) + " 分钟</b>") : "现在没设") +
+          "</div>" +
           (sleepT ? '<div class="nm-btn ghost" style="margin-top:12px" data-act="sleep-off">取消定时</div>' : "")
       );
     }
 
+    function vTxt(a, v) {
+      return a.unit === "ms" ? hoursText(v) : Math.max(0, Math.floor(v)) + (a.unitText || "");
+    }
+
     function openAch() {
-      const got = achGet();
       const card = (a) => {
-        const v = Math.max(0, a.v() || 0);
-        const pct = Math.min(100, Math.round((v / a.t) * 100));
-        const val = a.unit === "ms" ? hoursText(v) + " / " + hoursText(a.t) : v + " / " + a.t;
-        const on = !!got[a.id];
+        const rec = achRec(a.id);
+        const now = Math.max(0, achProg(a));
+        const st = prizeStageOf(a);
+        const nowT = st < 3 ? a.stages[st] : a.stages[2];
+        const base = st === 0 ? 0 : a.stages[st - 1];
+        const pct = nowT > base ? Math.min(100, Math.round(((now - base) / (nowT - base)) * 100)) : 100;
+        const cyc = Number(rec.c) || 0;
+        const val = (cyc ? "第 " + (cyc + 1) + " 轮 · " : "") + vTxt(a, now) + " / " + vTxt(a, nowT);
+        const pips = a.stages
+          .map((t2, i) => '<i class="' + (st > i ? "on" : "") + '" title="' + vTxt(a, t2) + '">' + (st > i ? "✓" : i + 1) + "</i>")
+          .join("");
+        const nextPz = st < 3 ? PRIZES[a.prizes[st]] : null;
         return (
-          '<div class="nm-achcard' + (on ? " on" : "") + '">' +
-          (on ? '<div class="ok">✓</div>' : "") +
+          '<div class="nm-achcard' + (st ? " on" : "") + (cyc ? " done" : "") + '" data-act="ach-one" data-v="' + a.id + '">' +
           '<div class="ic">' + a.icon + "</div>" +
-          '<div class="n">' + esc(a.name) + "</div>" +
+          '<div class="n">' + esc(a.name) + (cyc ? '<em class="cyc">轮回 ' + cyc + "</em>" : "") + "</div>" +
           '<div class="s">' + esc(a.desc) + "</div>" +
+          '<div class="pips">' + pips + "</div>" +
           '<div class="pb"><i style="width:' + pct + '%"></i></div>' +
-          '<div class="v">' + val + "</div></div>"
+          '<div class="v">' + val + "</div>" +
+          (nextPz
+            ? '<div class="rw">下一张 · ' + nextPz.i + " " + esc(nextPz.n) + "</div>"
+            : '<div class="rw got">这一轮的三张都拿到了</div>') +
+          "</div>"
         );
       };
-      const unlocked = ACH.filter((a) => got[a.id]).length;
       let next = null;
-      let nextPct = -1;
+      let nextR = -1;
       ACH.forEach((a) => {
-        if (got[a.id]) return;
-        const r = a.t ? Math.max(0, a.v() || 0) / a.t : 0;
-        if (r > nextPct) {
-          nextPct = r;
+        const st = prizeStageOf(a);
+        if (st >= 3) return;
+        const now = Math.max(0, achProg(a));
+        const base = st === 0 ? 0 : a.stages[st - 1];
+        const r = (now - base) / (a.stages[st] - base);
+        if (r > nextR) {
+          nextR = r;
           next = a;
         }
       });
       let tip = "";
       if (next) {
-        const rest = Math.max(0, next.t - (next.v() || 0));
-        const restTxt = next.unit === "ms" ? hoursText(rest) : Math.max(1, Math.ceil(rest)) + (next.unitText || "次");
-        tip = '<div class="nm-achnext">离你最近的一个：<b>' + esc(next.name) + "</b>，还差 " + restTxt + "。</div>";
+        const st = prizeStageOf(next);
+        const rest = Math.max(0, next.stages[st] - Math.max(0, achProg(next)));
+        tip =
+          '<div class="nm-achnext">离你最近的一张：<b>' +
+          esc(PRIZES[next.prizes[st]].n) +
+          "</b>，还差 " +
+          vTxt(next, rest) +
+          "（" +
+          esc(next.name) +
+          " 第 " +
+          (st + 1) +
+          " 段）。</div>";
       }
+      const cycAll = ACH.reduce((n, a) => n + (Number(achRec(a.id).c) || 0), 0);
       openSheet(
-        '<div class="nm-shd"><b>成就 · ' + unlocked + "/" + ACH.length + '</b><div class="nm-hx" data-act="sheet-close">关闭</div></div>' +
-          '<div class="nm-note">累计一起听 ' + hoursText(sumTj()) + "，一共 " + visitsTotal() + " 场，连着 " + streakDays() + " 天。</div>" +
+        '<div class="nm-shd"><b>成就 · 你 ' + prizeCount("mine") + " · TA " + prizeCount("his") + " / " + Object.keys(PRIZES).length + ' 张</b><div class="nm-hx" data-act="sheet-close">关闭</div></div>' +
+          '<div class="nm-note">一起听 ' + hoursText(sumTj()) + "，共 " + visitsTotal() + " 场，连着 " + streakDays() + ' 天。每个成就分几段，每段一张券，你和他各得一张；所有段都拿到就清空重来一轮，已经轮回 ' + cycAll + ' 次。</div>' +
+          '<div class="nm-btn" style="margin:10px 0 4px" data-act="open-prize">去看奖品 · 你 ' + prizeCount("mine") + " · TA " + prizeCount("his") + "</div>" +
           tip +
           '<div class="nm-achgrid">' + ACH.map(card).join("") + "</div>"
       );
     }
 
-    function openHist() {
-      const hist = histLoad();
-      const week = Date.now() - 7 * 24 * 3600e3;
-      const cnt = {};
-      const name = {};
-      hist.filter((x) => (x.at || 0) > week).forEach((x) => {
-        cnt[x.ar || "未知"] = (cnt[x.ar || "未知"] || 0) + 1;
-        name[x.name] = (name[x.name] || 0) + 1;
-      });
-      const topA = Object.keys(cnt)
-        .sort((a, b) => cnt[b] - cnt[a])
-        .slice(0, 3)
-        .map((k) => k + " · " + cnt[k] + " 次")
-        .join("、");
-      const topS = Object.keys(name)
-        .sort((a, b) => name[b] - name[a])
-        .slice(0, 3)
-        .map((k) => "《" + k + "》")
-        .join("、");
+    /* 单个成就的详情：进度、每段目标、每段那张券在谁手里 */
+    function openAchOne(id) {
+      const a = ACH.find((x) => x.id === id);
+      if (!a) return;
+      const rec = achRec(a.id);
+      const now = Math.max(0, achProg(a));
+      const st = prizeStageOf(a);
+      const cyc = Number(rec.c) || 0;
+      const total = a.stages.length;
+      const nextT = st < total ? a.stages[st] : null;
+      const base = st === 0 ? 0 : a.stages[st - 1];
+      const pct = nextT ? Math.min(100, Math.round(((now - base) / (nextT - base)) * 100)) : 100;
+      const pri = prizeGet();
+      const own = (who, pid) => {
+        const r = (pri[who] || {})[pid];
+        if (!r) return "没拿到";
+        return r.used ? "已用掉" : "在你手里";
+      };
+      const rows = a.stages
+        .map((t2, i) => {
+          const pid = a.prizes[i];
+          const pz = PRIZES[pid] || { n: "券", i: "" };
+          const done = st > i;
+          const sub = done ? "已达成 · " + own("mine", pid) + " / TA " + own("his", pid) : "还差 " + vTxt(a, Math.max(0, t2 - now));
+          return (
+            '<div style="display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.07)">' +
+            '<i style="font-style:normal;width:16px;flex:0 0 16px;font-size:12px;font-weight:800;color:' + (done ? "#ff5c74" : "rgba(255,255,255,.35)") + ';text-align:center">' + (done ? "✓" : i + 1) + "</i>" +
+            '<div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:600">第 ' + (i + 1) + " 段 · " + vTxt(a, t2) + "</div>" +
+            '<div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:2px">' + esc(sub) + "</div></div>" +
+            '<div style="font-size:11.5px;color:' + (done ? "#ffb4bf" : "rgba(255,255,255,.5)") + ';flex:0 0 auto;max-width:42%;text-align:right">' + (pz.i || "") + " " + esc(pz.n) + "</div></div>"
+          );
+        })
+        .join("");
+      const rw = nextT
+        ? "下一张：" + (PRIZES[a.prizes[st]] || {}).n + "，还差 " + vTxt(a, Math.max(0, nextT - now))
+        : "这 " + total + " 段都拿到了" + (cyc ? "，本轮已重来 " + cyc + " 次" : "");
       openSheet(
-        '<div class="nm-shd"><b>听歌记录</b><div class="nm-hx" data-act="sheet-close">关闭</div></div>' +
-          '<div class="nm-note">' +
-          (topA ? "这周听最多的是 " + esc(topA) + (topS ? "；循环最多 " + esc(topS) : "") : "这周还没听歌") +
-          "。一共听过 " + (statGet().songs || 0) + " 首。</div>" +
-          (hist.length
-            ? hist
-                .slice(0, 40)
-                .map((x) => {
-                  const song = { id: x.id, name: x.name, ar: [{ name: x.ar }], al: { picUrl: x.cover }, dt: 0 };
-                  const k = reg({ song, list: [song], index: 0 });
-                  const t = new Date(x.at || Date.now());
-                  const p2 = (n) => (n < 10 ? "0" + n : "" + n);
-                  return (
-                    '<div class="nm-song" data-act="song" data-k="' + k + '">' +
-                    '<div class="cv" style="background-image:url(' + (x.cover || "") + '"></div>' +
-                    '<div class="info"><div class="n">' + esc(x.name) + '</div><div class="a">' + esc(x.ar || "") + " · " + p2(t.getMonth() + 1) + "/" + p2(t.getDate()) + " " + p2(t.getHours()) + ":" + p2(t.getMinutes()) + "</div></div></div>"
-                  );
-                })
-                .join("")
-            : '<div class="nm-empty">还没有播放记录</div>')
+        '<div class="nm-shd"><b>' + esc(a.name) + '</b><div class="nm-hx" data-act="sheet-close">关闭</div></div>' +
+          '<div style="display:flex;align-items:center;gap:12px;margin:2px 2px 10px">' +
+          '<div style="width:46px;height:46px;border-radius:14px;background:rgba(250,35,59,.18);display:flex;align-items:center;justify-content:center;font-size:22px">' + a.icon + "</div>" +
+          '<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:700">' + vTxt(a, now) + (nextT ? " / " + vTxt(a, nextT) : "") + "</div>" +
+          '<div style="font-size:11.5px;color:rgba(255,255,255,.5);margin-top:2px">' + esc(a.desc) + (cyc ? " · 第 " + (cyc + 1) + " 轮" : "") + "</div></div></div>" +
+          '<div style="height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin:0 2px">' +
+          '<i style="display:block;height:100%;width:' + pct + '%;border-radius:3px;background:linear-gradient(90deg,#fa233b,#ff7a8a)"></i></div>' +
+          '<div style="font-size:11.5px;color:#ffb4bf;margin:9px 2px 0">' + esc(rw) + "</div>" +
+          '<div class="nm-h3">每一段</div>' +
+          '<div style="background:rgba(255,255,255,.05);border-radius:14px;padding:1px 14px">' + rows + "</div>" +
+          '<div class="nm-note">每达成一段，你和他各得一张对应的券；同一个人手里有没用的那张时不会再重复发。</div>' +
+          (cyc ? '<div class="nm-note">全部 ' + total + " 段都走完会自动清空重来，已经轮回 " + cyc + " 次。</div>" : "")
+      );
+    }
+
+    /* 奖品区：你一张他一张，谁拿谁用 */
+    function starsOf(t) {
+      const n = Math.max(1, Math.min(4, Number(t) || 1));
+      return "★★★★".slice(0, n);
+    }
+    let prizeTab = "mine";
+    function openPrize(owner) {
+      if (owner === "his" || owner === "mine") prizeTab = owner;
+      const all = prizeGet();
+      const pri = all[prizeTab] || {};
+      const other = all[prizeTab === "his" ? "mine" : "his"] || {};
+      const who = prizeTab === "his" ? "他的奖品" : "我的奖品";
+      const mine = [];
+      const locked = [];
+      const rowMine = (pid, pz, rec, from) =>
+        '<div class="nm-pz on">' +
+        '<div class="i">' + pz.i + "</div>" +
+        '<div class="tx"><div class="n">' + esc(pz.n) + "<em>" + starsOf(pz.t) + "</em></div>" +
+        '<div class="d">' + esc(pz.d) + "</div>" +
+        '<div class="f">' + esc(from || rec.from || "") + "</div></div>" +
+        (rec.used
+          ? '<div class="b used">已用掉</div>'
+          : '<div class="b" data-act="prize-use" data-v="' + pid + '" data-o="' + prizeTab + '">兑现</div>') +
+        "</div>";
+      const rowLocked = (pz, cond) =>
+        '<div class="nm-pz">' +
+        '<div class="i">🔒</div>' +
+        '<div class="tx"><div class="n">' + esc(pz.n) + "<em>" + starsOf(pz.t) + "</em></div>" +
+        '<div class="d">' + esc(pz.d) + "</div>" +
+        '<div class="f">' + esc(cond) + "</div></div>" +
+        "</div>";
+      /* 同一张券可能挂在几个段位上，列表里只出现一次，出处取最早那一处 */
+      const seen = {};
+      const order = [];
+      ACH.forEach((a) => {
+        a.prizes.forEach((pid, i) => {
+          const pz = PRIZES[pid];
+          if (!pz || seen[pid]) return;
+          seen[pid] = { pz: pz, from: a.name + " 第 " + (i + 1) + " 段", cond: a.name + " 第 " + (i + 1) + " 段 · " + vTxt(a, a.stages[i]), t: pz.t };
+          order.push(pid);
+        });
+      });
+      order.forEach((pid) => {
+        const info = seen[pid];
+        const rec = pri[pid];
+        if (rec) mine.push({ at: rec.at || 0, html: rowMine(pid, info.pz, rec, rec.from ? "" : info.from) });
+        else locked.push({ s: info.t, html: rowLocked(info.pz, info.cond) });
+      });
+      mine.sort((x, y) => y.at - x.at);
+      locked.sort((x, y) => x.s - y.s);
+      const got = Object.keys(pri).length;
+      const allN = Object.keys(PRIZES).length;
+      const mineN = Object.keys(all.mine || {}).length;
+      const hisN = Object.keys(all.his || {}).length;
+      openSheet(
+        '<div class="nm-shd"><b>' + who + " · " + got + "/" + allN + ' </b><div class="nm-hx" data-act="sheet-close">关闭</div></div>' +
+          '<div class="nm-chips" style="margin:2px 0 8px">' +
+          '<b class="' + (prizeTab === "mine" ? "on" : "") + '" data-act="prize-tab" data-v="mine">我 · ' + mineN + "/" + allN + "</b>" +
+          '<b class="' + (prizeTab === "his" ? "on" : "") + '" data-act="prize-tab" data-v="his">TA · ' + hisN + "/" + allN + "</b>" +
+          "</div>" +
+          '<div class="nm-note">每达成一个段位，你和他各得一张同样的券；一人一份，用一次就作废，想再用得重新挣。</div>' +
+          '<div class="nm-note">谁拿着谁用，方向都对着另一个人。想用就在聊天里说「用一张某某券」，说出口就作废；他也会自己挑时候用。</div>' +
+          (got
+            ? '<div class="nm-h2">已拿到</div><div class="nm-pzlist">' + mine.map((x) => x.html).join("") + "</div>"
+            : '<div class="nm-empty">这一边还没有奖品，先去成就那边攒</div>') +
+          '<div class="nm-h2">还没解锁 · ' + (allN - got) + "</div>" +
+          '<div class="nm-pzlist">' + locked.map((x) => x.html).join("") + "</div>"
       );
     }
 
@@ -2731,46 +3969,81 @@ export default {
           : '<div class="nm-empty">这首歌还没有评论，或者你的 API 没开 /comment/music</div>');
     }
 
+    /* 听歌记录：只留榜单和最近几首，不铺整张播放历史 */
     function openHist() {
       const hist = histLoad();
-      const week = Date.now() - 7 * 24 * 3600e3;
-      const cnt = {};
-      const name = {};
-      hist.filter((x) => (x.at || 0) > week).forEach((x) => {
-        cnt[x.ar || "未知"] = (cnt[x.ar || "未知"] || 0) + 1;
-        name[x.name] = (name[x.name] || 0) + 1;
+      if (!hist.length) {
+        openSheet(
+          '<div class="nm-shd"><b>听歌记录</b><div class="nm-hx" data-act="sheet-close">关闭</div></div>' +
+            '<div class="nm-empty">还没放过歌，放几首这里就慢慢有了</div>'
+        );
+        return;
+      }
+      const byAr = {};
+      const bySong = {};
+      let playN = 0;
+      hist.forEach((x) => {
+        const n = x.n || 1;
+        playN += n;
+        /* 合作曲只算第一顺位那个人，不然合唱一两遍就被算到别人头上 */
+        const ar = String(x.ar || "未知").split(/\s*[\/、,&，]\s*/)[0] || "未知";
+        byAr[ar] = (byAr[ar] || 0) + n;
+        const key = String(x.id);
+        if (!bySong[key]) bySong[key] = { id: x.id, name: x.name, ar, cover: x.cover, n: 0 };
+        bySong[key].n += n;
       });
-      const topA = Object.keys(cnt)
-        .sort((a, b) => cnt[b] - cnt[a])
+      const weekAgo = Date.now() - 7 * 24 * 3600e3;
+      const recentN = hist.filter((x) => (x.at || 0) > weekAgo).length;
+      const bh = bestHour();
+      const rankAr = Object.keys(byAr)
+        .sort((a, b) => byAr[b] - byAr[a])
+        .slice(0, 3);
+      const rankS = Object.values(bySong)
+        .sort((a, b) => b.n - a.n)
+        .slice(0, 3);
+      const rowAr = rankAr
+        .map(
+          (k, i) =>
+            '<div class="r"><i>' + (i + 1) + '</i><div class="m"><div class="n">' + esc(k) + "</div></div>" +
+            '<div class="c">' + byAr[k] + " 次</div></div>"
+        )
+        .join("");
+      const rowS = rankS
+        .map((x, i) => {
+          const song = { id: x.id, name: x.name, ar: [{ name: x.ar }], al: { picUrl: x.cover }, dt: 0 };
+          const k = reg({ song, list: [song], index: 0 });
+          return (
+            '<div class="r" data-act="song" data-k="' + k + '"><i>' + (i + 1) + '</i>' +
+            '<div class="m"><div class="n">《' + esc(x.name) + '》</div><div class="a">' + esc(x.ar) + "</div></div>" +
+            '<div class="c">' + x.n + " 次</div></div>"
+          );
+        })
+        .join("");
+      const rowRecent = hist
         .slice(0, 3)
-        .map((k) => k + " · " + cnt[k] + " 次")
-        .join("、");
-      const topS = Object.keys(name)
-        .sort((a, b) => name[b] - name[a])
-        .slice(0, 3)
-        .map((k) => "《" + k + "》")
-        .join("、");
+        .map((x) => {
+          const song = { id: x.id, name: x.name, ar: [{ name: x.ar }], al: { picUrl: x.cover }, dt: 0 };
+          const k = reg({ song, list: [song], index: 0 });
+          const t = new Date(x.at || Date.now());
+          const p2 = (n) => (n < 10 ? "0" + n : "" + n);
+          return (
+            '<div class="nm-song" data-act="song" data-k="' + k + '">' +
+            '<div class="cv" style="background-image:url(' + (x.cover || "") + ')"></div>' +
+            '<div class="info"><div class="n">' + esc(x.name) + "</div>" +
+            '<div class="a">' + esc(x.ar || "") + " · " + p2(t.getMonth() + 1) + "/" + p2(t.getDate()) + " " + p2(t.getHours()) + ":" + p2(t.getMinutes()) + "</div></div></div>"
+          );
+        })
+        .join("");
       openSheet(
         '<div class="nm-shd"><b>听歌记录</b><div class="nm-hx" data-act="sheet-close">关闭</div></div>' +
-          '<div class="nm-note">' +
-          (topA ? "这周听最多的是 " + esc(topA) + (topS ? "；循环最多 " + esc(topS) : "") : "这周还没听歌") +
-          "。一共听过 " + (statGet().songs || 0) + " 首。</div>" +
-          (hist.length
-            ? hist
-                .slice(0, 40)
-                .map((x) => {
-                  const song = { id: x.id, name: x.name, ar: [{ name: x.ar }], al: { picUrl: x.cover }, dt: 0 };
-                  const k = reg({ song, list: [song], index: 0 });
-                  const t = new Date(x.at || Date.now());
-                  const p2 = (n) => (n < 10 ? "0" + n : "" + n);
-                  return (
-                    '<div class="nm-song" data-act="song" data-k="' + k + '">' +
-                    '<div class="cv" style="background-image:url(' + (x.cover || "") + '"></div>' +
-                    '<div class="info"><div class="n">' + esc(x.name) + '</div><div class="a">' + esc(x.ar || "") + " · " + p2(t.getMonth() + 1) + "/" + p2(t.getDate()) + " " + p2(t.getHours()) + ":" + p2(t.getMinutes()) + "</div></div></div>"
-                  );
-                })
-                .join("")
-            : '<div class="nm-empty">还没有播放记录</div>')
+          '<div class="nm-hdig">播放 ' + playN + " 次 · " + hist.length + " 首不同的歌 · 这周听过 " + recentN + " 首</div>" +
+          (bh ? '<div class="nm-htip">你最常在 ' + bh + " 听歌</div>" : "") +
+          '<div class="nm-h3">听得最多的歌手</div>' +
+          '<div class="nm-hrank">' + rowAr + "</div>" +
+          '<div class="nm-h3">循环最多的歌</div>' +
+          '<div class="nm-hrank">' + rowS + "</div>" +
+          '<div class="nm-h3">最近放的</div>' +
+          '<div style="margin:0 2px 6px">' + rowRecent + "</div>"
       );
     }
 
@@ -2832,6 +4105,7 @@ export default {
       ctx.system.storage.remove(K.profile);
       ctx.system.storage.remove(K.uid);
       S.cache = {};
+      snapDrop();
       toast("已退出登录");
       renderBody();
       renderMini();
@@ -2958,6 +4232,7 @@ export default {
     /* ----------------------------- 播放模式 ----------------------------- */
     function cycleMode() {
       S.mode = S.mode === "loop" ? "single" : S.mode === "single" ? "shuffle" : "loop";
+      saveMode();
       toast(S.mode === "loop" ? "顺序播放" : S.mode === "single" ? "单曲循环" : "随机播放");
       renderPlayer();
     }
@@ -3040,6 +4315,46 @@ export default {
       return clean;
     }
 
+    /* 手里还没用的券，写进提示词，让他知道也能用 */
+    function prizePromptText() {
+      const all = prizeGet();
+      const his = all.his || {};
+      const mine = all.mine || {};
+      const mineHave = [];
+      Object.keys(mine).forEach((id) => {
+        if (PRIZES[id] && mine[id] && !mine[id].used) mineHave.push(PRIZES[id].n);
+      });
+      const have = [];
+      Object.keys(his).forEach((id) => {
+        const pz = PRIZES[id];
+        const rec = his[id];
+        if (!pz || !rec || rec.used) return;
+        have.push(pz.n);
+      });
+      if (!have.length && !mineHave.length) return "";
+      const lines = [];
+      /* 她手里的：他也得知道，不然她用了会一脸茫然 */
+      if (mineHave.length) lines.push("她手里还有这些券（她自己会决定什么时候用，你不用替她用）：" + mineHave.join("、") + "。");
+      if (have.length) {
+        lines.push("【你手里的恋爱兑换券】还没用的，每张怎么用写在后头：");
+        Object.keys(his).forEach((id) => {
+          const pz = PRIZES[id];
+          const rec = his[id];
+          if (!pz || !rec || rec.used) return;
+          lines.push("- " + pz.n + "：" + pz.d);
+        });
+        lines.push("这些券是你自己的，怎么用你说了算；用掉就没了，得重新攒。想用的时候就在正文里自然说出来（比如「那我用一张额头亲亲券」），最后单独补一条命令。");
+        lines.push("什么时候用，挑一个最顺的：她情绪低、生气、沉默，你想哄；气氛正好你想靠近（亲、抱、撒娇）；你有话憋着、想认真说一次（告白、秘密、说清楚一件事）。");
+        lines.push(
+          "规矩：只能用上面列出来的、还没用的券，名单外的券不许编；一次聊天最多用一张，不许连着用；决定了就直接做，别先问「要不要」；券里答应的事要真照做，别嘴上说说。万能券能顶任何一张券用，就是不能顶另一张万能券。"
+        );
+        lines.push("命令长这样：[一起听:用券 券名]（券名照抄上面那几个字）");
+      }
+      const hisSpent = Object.keys(his).filter((id) => PRIZES[id] && his[id] && his[id].used).map((id) => PRIZES[id].n);
+      if (hisSpent.length) lines.push("你已经用掉的：" + hisSpent.join("、") + "，作废了，别再提。");
+      return lines.join("\n");
+    }
+
     function roomPromptText() {
       const cur = S.cur;
       const song = cur ? "《" + cur.name + "》— " + artistOf(cur) : "还没放歌";
@@ -3048,14 +4363,33 @@ export default {
         "聊到音乐时可以自然带出这首歌、歌手、歌词，别写成乐评，像戴着耳机随口说话。",
         isLiked(cur ? cur.id : 0) ? "这首 TA 已经点过红心了。" : "",
         cmtPromptText(),
+        prizePromptText(),
       ];
       if (setting("charControl", true) !== false) {
         lines.push(
-          "需要动播放时，在回复最后单独写一条命令，正文不要解释命令本身：" +
+          "只有用户这条消息明确让你动播放（比如让你换一首、点歌、暂停、点红心）时，才在回复最后单独写一条命令；其余时候不要自己决定放歌或切歌，正文也不要解释命令本身。命令长这样：" +
             "[一起听:下一首] [一起听:暂停] [一起听:播放] [一起听:搜 歌名] [一起听:红心] [一起听:取消红心] [一起听:念评论] [一起听:点歌 风格]"
+        );
+        lines.push(
+          "建歌单这件事得手里有「只写给你的歌单券」：有这张，她让你建你就建，用掉一张建一张，建完那张就作废，命令是 [一起听:建歌单 歌单名|歌1、歌2、歌3]；没这张券就别答应，也别自己偷偷建，直说券用完了。歌单会真的建进她的网易云，她打开 App 就能看到；最多五十首，她没说几首就按你的心意给，别硬凑。歌名写准一点（歌名+歌手更容易搜到），找不到的会跳过。"
         );
       }
       return lines.filter(Boolean).join("\n");
+    }
+
+    /* 不在房间里的时候，也把「手里有哪些券」喂给他，聊天里照样能用 */
+    let activeSid = "";
+    function refreshPrizePrompt() {
+      if (!activeSid) return;
+      if (S.room && activeSid === S.room.sessionId) syncRoomPrompt();
+      else syncPrizeOnly(activeSid);
+    }
+    function syncPrizeOnly(sid) {
+      if (!sid) return;
+      try {
+        const t = prizePromptText();
+        if (t) ctx.prompts.set(t, { sessionId: sid });
+      } catch (e) {}
     }
 
     function syncRoomPrompt() {
@@ -3081,15 +4415,7 @@ export default {
         since: same ? prev.since || now0 : now0,
         startAt: same ? prev.startAt || prev.since || now0 : now0,
       };
-      if (!same) {
-        const map = tjAll();
-        const rec = map[sid] || { total: 0, last: 0, visits: 0 };
-        rec.visits = (rec.visits || 0) + 1;
-        rec.last = now0;
-        rec.name = name;
-        map[sid] = rec;
-        tjSave(map);
-      }
+      tjTouchVisit();
       ctx.system.storage.set(K.room, S.room);
       syncRoomPrompt();
       S.tab = "together";
@@ -3196,7 +4522,7 @@ export default {
         S.tab = el.dataset.v;
         S.view = "tab";
         S.viewData = null;
-        renderBody();
+        renderBody(true);
         renderTabState();
       } else if (act === "playlist") {
         if (item && item.id) openPlaylist(item.id, item.name);
@@ -3212,14 +4538,33 @@ export default {
       else if (act === "back") {
         S.view = "tab";
         S.viewData = null;
-        renderBody();
+        renderBody(true);
       } else if (act === "login") openLogin();
       else if (act === "settings") openSettings();
       else if (act === "search") openSearch();
       else if (act === "sheet-close") closeSheet();
       else if (act === "qr-refresh") startQr();
       else if (act === "do-search") doSearch();
-      else if (act === "toggle-trans") {
+      else if (act === "toggle-taswitch" || act === "toggle-charc") {
+        const on = el.dataset.v === "1";
+        try {
+          ctx.system.settings.set(act === "toggle-taswitch" ? "taSwitch" : "charControl", on);
+        } catch (e) {}
+        const seg = el.parentNode;
+        if (seg && seg.querySelectorAll) seg.querySelectorAll("b").forEach((b) => b.classList.toggle("on", b === el));
+        if (act === "toggle-taswitch" && !on) {
+          if (askT) {
+            if (askT.timer) {
+              try {
+                ctx.system.timers.clearInterval(askT.timer);
+              } catch (e) {}
+            }
+            askT = null;
+          }
+          renderAsk();
+        }
+        toast(on ? "开着" : "关了");
+      } else if (act === "toggle-trans") {
         const on = el.dataset.v === "1";
         S.lyricTransOff = !on;
         try {
@@ -3251,15 +4596,18 @@ export default {
         openQueue();
       } else if (act === "open-cmt") {
         openComments(false);
+      } else if (act === "q-all") {
+        qExp = true;
+        renderBody();
+      } else if (act === "q-less") {
+        qExp = false;
+        renderBody();
       } else if (act === "cmt-more") {
         openComments(true);
       } else if (act === "ask-yes") {
         answerAsk(true, false);
       } else if (act === "ask-no") {
-        answerAsk(false, false);
-        if (S.room && S.room.sessionId) {
-          ctx.data.messages.push({ sessionId: S.room.sessionId, role: "assistant", content: "行，那这首再听会儿。" });
-        }
+        noThanks();
       } else if (act === "open-swap") {
         openSwap();
       } else if (act === "swap") {
@@ -3292,14 +4640,195 @@ export default {
         closeSheet();
         toast(n + " 分钟后停");
         if (root) renderBody();
+      } else if (act === "sleep-settle") {
+        sleepT = { at: 0, endOfSong: true };
+        sleepSave(sleepT);
+        closeSheet();
+        toast("这首放完就停");
+        if (root) renderBody();
       } else if (act === "sleep-off") {
         sleepT = null;
         sleepSave(null);
         closeSheet();
         toast("睡眠定时取消了");
         if (root) renderBody();
+      } else if (act === "pl-new") {
+        openPlNew();
+      } else if (act === "pl-create") {
+        const nb = root && root.querySelector("#nm-pl-name");
+        const nmv = String((nb && nb.value) || "").trim();
+        if (!nmv) {
+          toast("先给歌单起个名");
+          return;
+        }
+        toast("正在建…");
+        const first = plAddCur && S.cur ? S.cur : null;
+        plAddCur = false;
+        createPl(nmv)
+          .then(async (pl) => {
+            plCur = pl;
+            plCount = 0;
+            if (first && first.id) {
+              try {
+                await addTracks(pl.pid, [first.id]);
+                plCount = 1;
+              } catch (e) {}
+            }
+            openPlAdd();
+          })
+          .catch((e) => toast((e && e.message) || "建歌单失败"));
+      } else if (act === "pl-search") {
+        const qb = root && root.querySelector("#nm-pl-q");
+        const kw = String((qb && qb.value) || "").trim();
+        if (!kw) {
+          toast("先写个歌名");
+          return;
+        }
+        const box = root && root.querySelector("#nm-pl-res");
+        if (box) box.innerHTML = '<div class="nm-loading">正在搜…</div>';
+        req("/search", { keywords: kw, limit: 20, type: 1 })
+          .then((r) => paintPlRes((r && r.result && r.result.songs) || []))
+          .catch((e) => {
+            if (box) box.innerHTML = '<div class="nm-empty">' + esc((e && e.message) || "搜不到") + "</div>";
+          });
+      } else if (act === "pl-add") {
+        const list = REG.get("plres") || [];
+        const one = list[Number(el.dataset.v) || 0];
+        if (!one || !plCur) return;
+        if (plCount >= PL_MAX) {
+          toast("到 " + PL_MAX + " 首上限了");
+          return;
+        }
+        el.classList.add("on");
+        el.textContent = "…";
+        addTracks(plCur.pid, [one.id])
+          .then(() => {
+            plCount++;
+            const cnt = root && root.querySelector("#nm-pl-cnt");
+            if (cnt) cnt.textContent = "已经 " + plCount + " 首";
+            el.textContent = "✓";
+            toast("加进去了：" + one.name);
+          })
+          .catch((e) => {
+            el.classList.remove("on");
+            el.textContent = "＋";
+            toast((e && e.message) || "加不进去");
+          });
+      } else if (act === "pl-refresh") {
+        toast("正在刷新…");
+        fetchMinePl()
+          .then((list) => {
+            plMineCache = list;
+            paintMinePl();
+            toast("刷新好了");
+          })
+          .catch((e) => toast((e && e.message) || "刷不出来"));
+      } else if (act === "pl-manage") {
+        plEdit = !plEdit;
+        plDelArm = "";
+        paintMinePl();
+      } else if (act === "pl-del") {
+        const pid = String(el.dataset.v || "");
+        const nmv = el.dataset.n || "";
+        if (!pid) return;
+        if (plDelArm !== pid) {
+          plDelArm = pid;
+          paintMinePl();
+          toast("再点一次，删掉「" + nmv + "」");
+          return;
+        }
+        el.textContent = "删除中…";
+        req("/playlist/delete", { id: pid })
+          .then(() => {
+            plDelArm = "";
+            plMineCache = (plMineCache || []).filter((p) => String(p.id) !== pid);
+            paintMinePl();
+            toast("「" + nmv + "」删掉了，App 里也没了");
+          })
+          .catch((e) => {
+            plDelArm = "";
+            paintMinePl();
+            toast((e && e.message) || "删不掉，只能删自己的歌单");
+          });
+      } else if (act === "pl-src") {
+        loadPlSrc(el.dataset.v || "liked:0");
+      } else if (act === "pl-toggle") {
+        const i = Number(el.dataset.v) || 0;
+        const one = plList[i];
+        if (!one) return;
+        const pk = root && root.querySelector("#nm-pk-" + i);
+        if (plSel[i]) {
+          delete plSel[i];
+          if (pk) pk.classList.remove("on");
+        } else {
+          if (plCount + plSelN() >= PL_MAX) {
+            toast("到 " + PL_MAX + " 首上限了");
+            return;
+          }
+          plSel[i] = one.id;
+          if (pk) pk.classList.add("on");
+        }
+        paintSelBtn();
+      } else if (act === "pl-add-sel") {
+        const ids = Object.keys(plSel).map((k) => plSel[k]);
+        if (!ids.length) {
+          toast("先勾几首");
+          return;
+        }
+        if (!plCur) return;
+        el.textContent = "正在加…";
+        addTracks(plCur.pid, ids)
+          .then(() => {
+            plCount += ids.length;
+            const cnt = root && root.querySelector("#nm-pl-cnt");
+            if (cnt) cnt.textContent = "已经 " + plCount + " 首";
+            toast("加了 " + ids.length + " 首进去");
+            plSel = {};
+            if (root)
+              root.querySelectorAll("#nm-pl-res .nm-chk.on").forEach((x) => x.classList.remove("on"));
+            paintSelBtn();
+          })
+          .catch((e) => {
+            el.textContent = "加入所选";
+            toast((e && e.message) || "加不进去");
+          });
+      } else if (act === "open-addpl") {
+        openAddPl();
+      } else if (act === "addpl-to") {
+        if (!S.cur) return;
+        const pid = el.dataset.v;
+        const nmv = el.dataset.n || "";
+        addTracks(pid, [S.cur.id])
+          .then(() => {
+            closeSheet();
+            toast("《" + S.cur.name + "》加进「" + nmv + "」了");
+          })
+          .catch((e) => toast((e && e.message) || "加不进去"));
+      } else if (act === "addpl-new") {
+        closeSheet();
+        openPlNew(true);
+      } else if (act === "pl-done") {
+        closeSheet();
+        const nmv = plCur ? plCur.name : "";
+        toast(nmv ? "《" + nmv + "》弄好了，共 " + plCount + " 首" : "弄好了");
+        if (plCur && plCur.pid && S.tab === "mine") {
+          plMineCache = [
+            { id: plCur.pid, name: plCur.name, trackCount: plCount, playCount: 0, coverImgUrl: "" },
+          ].concat((plMineCache || []).filter((p) => String(p.id) !== String(plCur.pid)));
+          paintMinePl();
+        }
+        plCur = null;
+        plCount = 0;
+      } else if (act === "ach-one") {
+        openAchOne(el.dataset.v || "");
       } else if (act === "open-ach") {
         openAch();
+      } else if (act === "open-prize") {
+        openPrize();
+      } else if (act === "prize-use") {
+        usePrize(el.dataset.v || "", el.dataset.o || "mine");
+      } else if (act === "prize-tab") {
+        openPrize(el.dataset.v === "his" ? "his" : "mine");
       } else if (act === "open-hist") {
         openHist();
       } else if (act === "plan-mode") {
@@ -3358,7 +4887,7 @@ export default {
         toast("取消了约定");
         if (root) renderBody();
       } else if (act === "set-tab") {
-        setTab = el.dataset.v === "acct" ? "acct" : "ball";
+        setTab = el.dataset.v === "acct" ? "acct" : el.dataset.v === "charc" ? "charc" : "ball";
         openSettings();
       } else if (act === "ball-opt") {
         const key = el.dataset.k2;
@@ -3368,10 +4897,13 @@ export default {
         ballSet(key, val);
         applyBallStyle();
         updateBall();
+        if (key === "player" || key === "style" || key === "icon") renderPlayer();
         const seg = el.parentNode;
         if (seg && seg.querySelectorAll) {
           seg.querySelectorAll("b").forEach((b) => b.classList.toggle("on", b === el));
         }
+      } else if (act === "like-sweep") {
+        likeSweep();
       } else if (act === "liked") openLiked();
       else if (act === "pl-play-all") {
         const songs = REG.get(key);
@@ -3391,7 +4923,7 @@ export default {
     function openLiked() {
       S.view = "liked";
       S.viewData = null;
-      renderBody();
+      renderBody(true);
     }
 
     /* ------------------------------ 悬浮球 ------------------------------ */
@@ -3408,6 +4940,8 @@ export default {
       star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2l2.7 5.7 6.2.8-4.6 4.3 1.2 6.1-5.5-3-5.5 3 1.2-6.1L3.1 9.7l6.2-.8z"/></svg>',
       none: '',
       ring: '<em></em>',
+      starming: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 6.6l1.1 2.9 3.1.2-2.4 2 0.8 3-2.6-1.6-2.6 1.6.8-3-2.4-2 3.1-.2z"/><path d="M12 1.8a1 1 0 0 1 1 1v1.1a1 1 0 1 1-2 0V2.8a1 1 0 0 1 1-1zm0 18.4a1 1 0 0 1 1 1v1.1a1 1 0 1 1-2 0v-1.1a1 1 0 0 1 1-1zM1.8 12a1 1 0 0 1 1-1h1.1a1 1 0 1 1 0 2H2.8a1 1 0 0 1-1-1zm18.4 0a1 1 0 0 1 1-1h1.1a1 1 0 1 1 0 2h-1.1a1 1 0 0 1-1-1z"/></svg>',
+      pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8.2" cy="15.8" r="2.2"/><path d="M10.4 15V4.6l7.4 2.4"/><circle cx="18.6" cy="7.6" r="2"/></svg>',
     };
     const BALL_ICON_LIST = [
       { v: "note", t: "音符" },
@@ -3416,6 +4950,8 @@ export default {
       { v: "star", t: "星芒" },
       { v: "ring", t: "脉冲点" },
       { v: "none", t: "只留封面" },
+      { v: "starming", t: "星芒环" },
+      { v: "pin", t: "唱片针" },
     ];
 
     function ballIconKey() {
@@ -3494,7 +5030,10 @@ export default {
       ball.classList.toggle("paused", !S.playing);
       if (badge) badge.innerHTML = ICON.play;
       updateBallProgress();
-      const off = setting("ball", true) === false || !!(root && root.classList.contains("on"));
+      const off =
+        setting("ball", true) === false ||
+        !S.playing ||
+        !!(root && root.classList.contains("on"));
       ball.classList.toggle("hide", off);
     }
 
@@ -3598,14 +5137,149 @@ export default {
     }
 
     /* ------------------------------- 钩子 ------------------------------- */
-    const CMD_RE = /\[一起听[:：]\s*([^\]]{1,40})\]/g;
+    const CMD_RE = /\[一起听[:：]\s*([^\]]{1,600})\]/g;
+
+    /* 她在聊天里说「用一张某某券」：认出来就当场把那张作废 */
+    function couponAliases(nm) {
+      const full = String(nm);
+      const out = [full, full.replace(/券$/, "")];
+      if (full.length >= 5) out.push(full.slice(2));
+      return out.filter(Boolean);
+    }
+    function consumeByUser(txt) {
+      const t = String(txt || "");
+      if (!t || t.indexOf("券") < 0) return "";
+      const priAll = prizeGet();
+      const pri = priAll.mine || {};
+      let hit = "";
+      let hitAt = -1;
+      Object.keys(pri).forEach((id) => {
+        const pz = PRIZES[id];
+        const rec = pri[id];
+        if (!pz || !rec || rec.used) return;
+        let at = -1;
+        let len = 0;
+        couponAliases(pz.n).forEach((al) => {
+          const i = t.indexOf(al);
+          if (i >= 0 && (at < 0 || i < at)) {
+            at = i;
+            len = al.length;
+          }
+        });
+        if (at < 0) return;
+        if (at < hitAt || hitAt < 0) {
+          const before = t.slice(Math.max(0, at - 12), at);
+          const after = t.slice(at + len, at + len + 8);
+          if (/(不要|别用|别|不用|省着|留着|舍不得|还没|先不|不想)/.test(before)) return;
+          const verb = /(用|使用|兑现|花|拿|给|赏|启用|抵|动)/.test(before) || /(用了|用掉|用一下|用了吧|兑现|抵掉|作数|生效|开一张|花了)/.test(after);
+          if (!verb) return;
+          hit = id;
+          hitAt = at;
+        }
+      });
+      if (!hit) return "";
+      const pri2 = prizeGet();
+      const rec2 = (pri2.mine || {})[hit];
+      if (!rec2 || rec2.used) return "";
+      rec2.used = Date.now();
+      pri2.mine[hit] = rec2;
+      prizeSave(pri2);
+      const pz = PRIZES[hit];
+      refreshPrizePrompt();
+      toast("「" + pz.n + "」已用掉，作废了");
+      if (root) {
+        const sh = root.querySelector("#nm-sheet");
+        if (sh && sh.classList.contains("on")) openPrize();
+      }
+      return hit;
+    }
+
+    /* 记住用户最近一条消息：他没提音乐时，角色自己写的播放命令一律不执行 */
+    let lastUserSaid = "";
+    let talkAt = 0;
+    let lastAsstSaid = "";
+    let offReq = null;
+    try {
+      offReq = ctx.hooks.transform("llm.request", (p) => {
+        try {
+          const arr = (p && p.messages) || [];
+          const txt = (m) => {
+            const c = m && m.content;
+            if (typeof c === "string") return c;
+            if (Array.isArray(c)) return c.map((x) => (typeof x === "string" ? x : (x && x.text) || "")).join(" ");
+            return "";
+          };
+          let gotU = false;
+          let uMsg = null;
+          for (let i = arr.length - 1; i >= 0; i--) {
+            const m = arr[i];
+            if (!m) continue;
+            if (!gotU && m.role === "user") {
+              lastUserSaid = txt(m);
+              uMsg = m;
+              gotU = true;
+              continue;
+            }
+            if (gotU && m.role === "assistant") {
+              lastAsstSaid = txt(m);
+              break;
+            }
+          }
+          /* 一边听一边聊天，也算「耳机里聊两句」；30 秒内只算一次，免得刷屏 */
+          if (S.room && gotU && Date.now() - talkAt > 30000) {
+            talkAt = Date.now();
+            bumpStat("talks", 1);
+          }
+          /* 她这条消息里点了券，就把这张作废，并告诉他这张已经用掉了 */
+          if (uMsg) {
+            const usedId = consumeByUser(lastUserSaid);
+            if (usedId && PRIZES[usedId]) {
+              const pz = PRIZES[usedId];
+              const note =
+                "\n（系统提示：她刚刚用掉了一张「" +
+                pz.n +
+                "」，这张已经作废、不会再有了。你按券里写的照做：" +
+                pz.d +
+                "。别问要不要，直接接着演，别提到命令和系统。）";
+              if (typeof uMsg.content === "string") uMsg.content = uMsg.content + note;
+              else if (Array.isArray(uMsg.content)) uMsg.content = uMsg.content.concat([{ type: "text", text: note }]);
+            }
+          }
+        } catch (e) {}
+        return p;
+      }, { priority: 180, timeoutMs: 5000 });
+    } catch (e) {}
+
+    /* 这句里有没有真的在说音乐/播放 */
+    const ASK_MUSIC_RE = /(放|听|歌|音乐|来首|来一首|点歌|切歌|换一?首|下一首|上一首|暂停|停一下|继续|红心|喜欢|评论|腻|吵|难听|一起听|随机|单曲|循环|音质|歌词)/;
 
     const offResp = ctx.hooks.transform("llm.response", (p) => {
       if (!p || typeof p.text !== "string" || !p.text) return p;
       if (p.text.indexOf("一起听") < 0) return p;
       let touched = false;
+      let usedCoupon = false;
+      let madePl = false;
       p.text = p.text
         .replace(CMD_RE, (all, body) => {
+          const rawB = String(body || "").trim();
+          /* 用券不受切歌权限影响：这是聊天里的事 */
+          const useM = rawB.match(/^(?:用券|兑现|使用|用)\s*[:：]?\s*(.{0,14}券.{0,4})$/);
+          if (useM) {
+            const pid = findPrizeByName(useM[1], "his");
+            if (pid) {
+              usedCoupon = true;
+              usePrize(pid, "his", { silent: true });
+            }
+            return "";
+          }
+          /* 关掉「TA 自己切歌 / 暂停」后，正文里的命令只当成普通文字清掉，不执行 */
+          if (setting("charControl", true) === false) return "";
+          /* 你这条消息压根没提音乐，他却自己写命令要放歌/切歌——不执行，只把命令抹掉。
+             例外：他刚问过要不要换/听，你回个「行」「好」也算同意 */
+          const agree =
+            /(换|切歌|听一首|放一首|要不要|听吗|听听)/.test(lastAsstSaid) &&
+            /^(行|好|嗯|可以|要|换|听|放|来吧|都行|好呀)/.test(String(lastUserSaid || "").trim());
+          if (!ASK_MUSIC_RE.test(lastUserSaid) && !agree) return "";
           const b = String(body || "").trim();
           if (!b) return "";
           touched = true;
@@ -3619,6 +5293,8 @@ export default {
           }
           if (/^播放|继续|放吧|play/i.test(b)) {
             wantPlay = true;
+            pausedByUser = false;
+            userHold = 0;
             if (audio.src && audio.paused && S.cur && String(S.audioId) === String(S.cur.id)) audio.play().catch(() => {});
             else if (S.queue.length) playSong(S.queue[Math.max(0, S.idx)], null, -1);
             else if (S.cur && S.cur.id) playSong(S.cur, null, -1);
@@ -3636,6 +5312,38 @@ export default {
             const c = S.comments && S.comments.length ? S.comments[Math.floor(Math.random() * Math.min(3, S.comments.length))] : null;
             return c ? "有人说「" + String(c.content).replace(/\s+/g, " ").slice(0, 50) + "」，我也这么觉得。" : "";
           }
+          const mk = b.match(/^(?:建歌单|新建歌单|排歌单|做歌单|写歌单)\s*[:：]?\s*([\s\S]*)$/);
+          if (mk) {
+            const rest = String(mk[1] || "");
+            let nmv = "只写给你的歌单";
+            let songsTxt = rest;
+            const bar = rest.indexOf("|");
+            if (bar >= 0) {
+              nmv = rest.slice(0, bar).trim();
+              songsTxt = rest.slice(bar + 1);
+            }
+            const songs = songsTxt
+              .split(/[、,，\/\n]+/)
+              .map((x) => x.trim())
+              .filter(Boolean)
+              .slice(0, PL_MAX);
+            const owner = plCouponOwner();
+            if (!owner) {
+              toast("他手里没有「只写给你的歌单券」，建不了");
+              return "";
+            }
+            if (songs.length) {
+              madePl = true;
+              toast("他在给你建歌单…");
+              makePlaylist(nmv, songs)
+                .then((r) => {
+                  usePrize(PL_COUPON, owner, { silent: true });
+                  toast("建好了：「" + r.name + "」进了 " + r.added + " 首，这张券用掉了");
+                })
+                .catch((e) => toast((e && e.message) || "建歌单失败"));
+            }
+            return "";
+          }
           const pk = b.match(/^点歌\s*[:：]?\s*(.*)$/);
           if (pk) {
             taPickSong((pk[1] || "随便").trim());
@@ -3651,16 +5359,22 @@ export default {
         .replace(/[ \t]+\n/g, "\n")
         .replace(/\n{3,}/g, "\n\n")
         .trim();
-      if (touched && !p.text) p.text = "好，换给你。";
+      if ((touched || usedCoupon) && !p.text) p.text = usedCoupon ? "嗯，那我用了。" : madePl ? "歌单给你排好了。" : "好，换给你。";
       return p;
     });
 
     const offOpen = ctx.hooks.on("session.opened", (p) => {
+      activeSid = (p && p.sessionId) || "";
       if (S.room && p && p.sessionId === S.room.sessionId) syncRoomPrompt();
+      else syncPrizeOnly(activeSid);
     });
 
     const offReady = ctx.hooks.on("app.ready", () => {
+      try {
+        tjTouchVisit();
+      } catch (e) {}
       if (setting("ball", true) !== false) mountBall();
+      updateBall();
     });
 
     /* 每 30 秒：把这一段时长记进累计、刷新房间显示、看约定到点没 */
@@ -3668,6 +5382,7 @@ export default {
       try {
         if (S.room && S.room.sessionId) {
           tjSettle();
+          sessWatch();
           if (root && root.classList.contains("on")) {
             const el = root.querySelector("#nm-room-since");
             if (el) el.textContent = sinceText();
@@ -3676,29 +5391,147 @@ export default {
           }
         }
         checkPlan();
-        if (sleepT && Date.now() >= sleepT.at) sleepFire();
+        if (sleepT && !sleepT.endOfSong && Date.now() >= sleepT.at) sleepFire();
         checkDaily();
         achCheck();
       } catch (e) {}
     }, 30000);
 
-    /* 每分钟一次：TA 主动想切歌（有冷却、只在你正听且界面开着时） */
+    /* 每 2 秒：熄屏或后台放着放着没声了，就自己接上 */
+    const keepTimer = ctx.system.timers.setInterval(keepWatch, 2000);
+
+    /* 每 4 秒瞄一眼：同一首听满两遍后，第三遍响起到 20 秒就开口 */
     const askTimer = ctx.system.timers.setInterval(() => {
       try {
         if (askT) return;
         if (setting("taSwitch", true) === false) return;
         if (!S.room || !S.room.sessionId || !S.playing || !S.cur) return;
-        if (!root || !root.classList.contains("on")) return;
-        if (!root.querySelector("#nm-ask")) return;
-        if (!S.passReady) return;
+        if (S.queue.length < 2) return;
+        if (!S.passReady || !S.passReadyId) return;
+        const id = String(S.cur.id);
+        if (id !== String(S.passReadyId)) return; /* 还没轮到它第三遍 */
+        S.asked = S.asked || {};
+        if (S.asked[id]) return; /* 同一首只问一次 */
+        const played = (audio && audio.currentTime) || 0;
+        if (played < 20) return; /* 第三遍刚响，等满 20 秒 */
+        const lastAsk = (() => {
+          try {
+            return ctx.system.storage.get("nm.lastAsk") || 0;
+          } catch (e) {
+            return 0;
+          }
+        })();
+        if (Date.now() - lastAsk < 120000) return; /* 两次打扰至少隔 2 分钟 */
+        S.asked[id] = true;
         S.passReady = false;
+        S.passReadyId = null;
         try {
-          if (S.cur) S.passMap[String(S.cur.id)] = 0;
+          S.passMap[id] = 0;
         } catch (e) {}
         ctx.system.storage.set("nm.lastAsk", Date.now());
         askSwitch();
       } catch (e) {}
-    }, 60000);
+    }, 4000);
+
+    /* 监听录音：谁要麦克风、谁在录，都把歌先让开；录完自动接回 */
+    function watchRecording() {
+      try {
+        const md = navigator.mediaDevices;
+        if (md && typeof md.getUserMedia === "function" && !md.__nmRec) {
+          const orig = md.getUserMedia.bind(md);
+          md.getUserMedia = function (c) {
+            const wantsAudio = !c || c === true || !c.audio || c.audio === true;
+            if (!wantsAudio) return orig.apply(null, arguments);
+            recBegin();
+            let p;
+            try {
+              p = orig.apply(null, arguments);
+            } catch (e) {
+              recEnd();
+              throw e;
+            }
+            return Promise.resolve(p).then(
+              (stream) => {
+                try {
+                  const tr = stream.getAudioTracks ? stream.getAudioTracks() : [];
+                  if (!tr.length) {
+                    setTimeout(recEnd, 1500);
+                    return stream;
+                  }
+                  tr.forEach((t) => t.addEventListener("ended", () => setTimeout(recEnd, 500)));
+                  /* stop() 不一定会发 ended，这里盯着 readyState，全停了就接回 */
+                  const wt = setInterval(() => {
+                    try {
+                      const live = (stream.getAudioTracks ? stream.getAudioTracks() : []).some((t) => t.readyState === "live");
+                      if (!live) {
+                        clearInterval(wt);
+                        setTimeout(recEnd, 600);
+                      }
+                    } catch (e) {
+                      clearInterval(wt);
+                      setTimeout(recEnd, 600);
+                    }
+                  }, 1200);
+                  setTimeout(() => clearInterval(wt), 3600e3);
+                } catch (e) {}
+                return stream;
+              },
+              (err) => {
+                recEnd();
+                throw err;
+              }
+            );
+          };
+          try {
+            md.__nmRec = true;
+          } catch (e) {}
+        }
+      } catch (e) {}
+      try {
+        const MR = window.MediaRecorder;
+        if (MR && !MR.__nmRec) {
+          const P = new Proxy(MR, {
+            construct(t, args) {
+              const r = Reflect.construct(t, args);
+              try {
+                const st = args[0];
+                const hasAudio = !!(st && st.getAudioTracks && st.getAudioTracks().length);
+                r.addEventListener("start", () => {
+                  if (!hasAudio) return;
+                  recBusy++;
+                  recBegin();
+                });
+                const done = () => {
+                  recBusy = Math.max(0, recBusy - 1);
+                  setTimeout(recEnd, 500);
+                };
+                r.addEventListener("stop", done);
+                r.addEventListener("error", done);
+              } catch (e) {}
+              return r;
+            },
+          });
+          try {
+            Object.defineProperty(P, "__nmRec", { value: true });
+          } catch (e) {}
+          window.MediaRecorder = P;
+        }
+      } catch (e) {}
+      ["record.start", "record.stop", "recording.start", "recording.stop", "media.record.start", "media.record.stop", "camera.start", "camera.stop"].forEach((n) => {
+        try {
+          ctx.hooks.on(n, () => {
+            if (/\.start$/.test(n)) recBegin();
+            else setTimeout(recEnd, 500);
+          });
+        } catch (e) {}
+      });
+      /* 录完回到前台还没接上，就兜一手 */
+      try {
+        document.addEventListener("visibilitychange", () => {
+          if (!document.hidden && recHold && recBusy <= 0) setTimeout(recEnd, 800);
+        });
+      } catch (e) {}
+    }
 
     let offCfg = null;
     try {
@@ -3726,6 +5559,52 @@ export default {
       }
     }
     bootBall();
+    watchRecording();
+
+    /* 加号面板入口：聊天页点「+」里的「一起听」，沿用宿主菜单项样式 */
+    try {
+      ctx.ui.slot("chat.inputToolbar", function (el, props) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "chat-plus-menu-item nm-plus-entry";
+        button.setAttribute("aria-label", "一起听 · 网易云音乐");
+        button.innerHTML =
+          '<div class="chat-plus-icon-box">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<circle cx="7.2" cy="17" r="2.6"/><circle cx="17.4" cy="15.2" r="2.6"/>' +
+          '<path d="M9.8 17V6.4l10.2-2v10.8"/></svg></div>' +
+          '<span class="ts-11 text-[var(--c-text)]">一起听</span>';
+        button.onclick = function () {
+          openRoot();
+        };
+        const host = (el.closest(".chat-plugin-input-toolbar") || {}).parentElement || el.parentElement;
+        const mount = function () {
+          const grid = host && host.querySelector(".chat-plus-menu");
+          if (grid) {
+            if (button.parentElement !== grid) grid.append(button);
+            el.hidden = true;
+          } else {
+            if (button.parentElement !== el) el.append(button);
+            el.hidden = false;
+          }
+        };
+        mount();
+        let ob = null;
+        try {
+          ob = new MutationObserver(function () {
+            mount();
+          });
+          if (host) ob.observe(host, { childList: true, subtree: true });
+        } catch (e) {}
+        return function () {
+          try {
+            if (ob) ob.disconnect();
+          } catch (e) {}
+          button.remove();
+          el.hidden = false;
+        };
+      });
+    } catch (e) {}
 
     /* 设置页备用入口：万一浮球被宿主界面挡住，从这里也能打开 */
     try {
@@ -3734,7 +5613,7 @@ export default {
           '<div style="padding:10px 0;font:14px -apple-system,PingFang SC,sans-serif">' +
           '<div style="font-weight:600;margin-bottom:8px">网易云音乐</div>' +
           '<button id="nm-open-btn" style="width:100%;padding:12px;border:0;border-radius:12px;background:#fa233b;color:#fff;font-size:14px;font-weight:600">打开播放器</button>' +
-          '<div style="font-size:11px;opacity:.5;margin-top:8px;line-height:1.6">聊天页右下角也有一个悬浮球，点它同样能打开；关掉界面音乐不会停。</div></div>';
+          '<div style="font-size:11px;opacity:.5;margin-top:8px;line-height:1.6">平时从聊天页「+」里的「一起听」进；正在放歌时右下角还会浮一个球，点它也能打开。关掉界面音乐不会停。</div></div>';
         const b = el.querySelector("#nm-open-btn");
         if (b) b.addEventListener("click", () => openRoot());
       });
@@ -3762,6 +5641,9 @@ export default {
         try {
           ctx.system.storage.set(K.room, S.room);
         } catch (e) {}
+        try {
+          tjTouchVisit();
+        } catch (e) {}
         syncRoomPrompt();
       }
       try {
@@ -3773,7 +5655,7 @@ export default {
       } catch (e) {}
       try {
         sleepT = sleepLoad();
-        if (sleepT && sleepT.at < Date.now()) {
+        if (sleepT && (sleepT.endOfSong || sleepT.at < Date.now())) {
           sleepT = null;
           sleepSave(null);
         }
@@ -3812,9 +5694,11 @@ export default {
       try {
         ctx.system.timers.clearInterval(askTimer);
         ctx.system.timers.clearInterval(tickTimer);
+        ctx.system.timers.clearInterval(keepTimer);
       } catch (e) {}
       try {
         offResp && offResp();
+        offReq && offReq();
         offOpen && offOpen();
         offReady && offReady();
         offCfg && offCfg();
@@ -3823,9 +5707,13 @@ export default {
         tjSettle();
       } catch (e) {}
       try {
+        wantPlay = false;
+        keepGiveUp = true;
         audio.pause();
         audio.src = "";
       } catch (e) {}
+      if (askFloat && askFloat.parentNode) askFloat.parentNode.removeChild(askFloat);
+      askFloat = null;
       if (ball && ball.parentNode) ball.parentNode.removeChild(ball);
       if (root && root.parentNode) root.parentNode.removeChild(root);
       ball = null;
