@@ -476,7 +476,7 @@ export default {
     id: "netease-music-apple",
     name: "网易云音乐",
     apiVersion: 1,
-    version: "1.21.0",
+    version: "1.24.0",
     author: "可丽饼",
     description: "仿 Apple Music 版面的网易云播放器：填地址扫码登录、看自己歌单、邀请角色一起听",
     permissions: ["chat.read", "ai"],
@@ -1474,7 +1474,7 @@ export default {
   </div>
   <div class="nm-body" id="nm-body"></div>
   <div class="nm-bottom">
-    <div class="nm-mini" id="nm-mini">
+    <div class="nm-mini" id="nm-mini" data-act="open-player">
       <div class="nm-prog"><i id="nm-mini-bar"></i></div>
       <div class="cv" id="nm-mini-cv"></div>
       <div class="info" data-act="open-player">
@@ -1564,6 +1564,48 @@ export default {
         });
       }
       requestAnimationFrame(() => root && root.classList.add("on"));
+      /* 底部播放条：手指往左滑是上一首，往右滑是下一首（松手在条子外面也算） */
+      const mini = root.querySelector("#nm-mini");
+      if (mini) {
+        let sx = 0;
+        let sy = 0;
+        let tracking = false;
+        let swipedAt = 0;
+        const onUp = (ev) => {
+          window.removeEventListener("pointerup", onUp, true);
+          window.removeEventListener("pointercancel", onUp, true);
+          if (!tracking) return;
+          tracking = false;
+          const dx = (ev.clientX || 0) - sx;
+          const dy = (ev.clientY || 0) - sy;
+          if (Math.abs(dx) < 30 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+          swipedAt = Date.now();
+          if (dx < 0) prev();
+          else next();
+        };
+        mini.addEventListener(
+          "pointerdown",
+          (ev) => {
+            sx = ev.clientX;
+            sy = ev.clientY;
+            tracking = true;
+            window.addEventListener("pointerup", onUp, true);
+            window.addEventListener("pointercancel", onUp, true);
+          },
+          { passive: true }
+        );
+        /* 滑完那一下别再当成点击（防止顺带跳到播放页） */
+        mini.addEventListener(
+          "click",
+          (ev) => {
+            if (Date.now() - swipedAt < 450) {
+              ev.stopPropagation();
+              ev.preventDefault();
+            }
+          },
+          true
+        );
+      }
       /* 往下拉一点就强制重读当前页（正常切页走缓存） */
       const bodyEl = root.querySelector("#nm-body");
       if (bodyEl) {
@@ -1612,6 +1654,10 @@ export default {
       if (askT) renderAsk();
       /* 点开插件本身就算一次手势：被拦在后台的播放立刻接上，不用再点播放键 */
       audioResume();
+      /* 顺手同步一次提示词，别让他记的还是上一轮的券 */
+      try {
+        refreshPrizePrompt();
+      } catch (e) {}
     }
 
     function closeRoot() {
@@ -1787,6 +1833,8 @@ export default {
       if (!body) return;
       const key = bodyKey();
       const sn = SNAP[key];
+      /* 一起听页要一直显示实时状态（在放没放、本次多久），不走缓存 */
+      if (key === "tab:together") useCache = false;
       if (snapKey && snapKey === key) delete SNAP[key];
       else snapTake();
       if (useCache && sn && Date.now() - sn.at < SNAP_TTL) {
@@ -4322,7 +4370,7 @@ export default {
       const mine = all.mine || {};
       const mineHave = [];
       Object.keys(mine).forEach((id) => {
-        if (PRIZES[id] && mine[id] && !mine[id].used) mineHave.push(PRIZES[id].n);
+        if (PRIZES[id] && mine[id] && !mine[id].used) mineHave.push({ n: PRIZES[id].n, d: PRIZES[id].d });
       });
       const have = [];
       Object.keys(his).forEach((id) => {
@@ -4334,7 +4382,11 @@ export default {
       if (!have.length && !mineHave.length) return "";
       const lines = [];
       /* 她手里的：他也得知道，不然她用了会一脸茫然 */
-      if (mineHave.length) lines.push("她手里还有这些券（她自己会决定什么时候用，你不用替她用）：" + mineHave.join("、") + "。");
+      /* 她手里的券也把完整说明给他，她真用了才知道那张到底答应的是什么 */
+      if (mineHave.length) {
+        lines.push("【她手里的券】她什么时候用由她决定，你不用替她用；但她说用了哪张，你得清楚那张的含义，并照它写的做到：");
+        mineHave.forEach((x) => lines.push("- " + x.n + "：" + x.d));
+      }
       if (have.length) {
         lines.push("【你手里的恋爱兑换券】还没用的，每张怎么用写在后头：");
         Object.keys(his).forEach((id) => {
@@ -4344,7 +4396,15 @@ export default {
           lines.push("- " + pz.n + "：" + pz.d);
         });
         lines.push("这些券是你自己的，怎么用你说了算；用掉就没了，得重新攒。想用的时候就在正文里自然说出来（比如「那我用一张额头亲亲券」），最后单独补一条命令。");
-        lines.push("什么时候用，挑一个最顺的：她情绪低、生气、沉默，你想哄；气氛正好你想靠近（亲、抱、撒娇）；你有话憋着、想认真说一次（告白、秘密、说清楚一件事）。");
+        lines.push(
+          "什么时候用（判断标准，自己看气氛定，不用问她）：" +
+            "① 她情绪不对——语气低、生气、闹别扭、半天不说话，你哄不好，就用哄人类的那张当台阶；" +
+            "② 她主动要靠近、撒娇、说想你、说想听你说话，就用亲近类的那张顺着接住，别客气；" +
+            "③ 气氛到位、你确实想更进一步（亲、抱、告白、说秘密、想见她、想打电话），就挑对应的那张直接做；" +
+            "④ 她做了什么让你心里一动，或者你想给她一点奖励，就用夸夸、专属称呼这类；" +
+            "⑤ 有些事你一直憋着没说，趁聊天正顺的时候用一张把话说开。" +
+            "反例：不要为了用券而用券、不要她刚说完一句日常你就甩券、不要同一件事连着用两张、不要问「我要不要用某张券」——直接做完再说。"
+        );
         lines.push(
           "规矩：只能用上面列出来的、还没用的券，名单外的券不许编；一次聊天最多用一张，不许连着用；决定了就直接做，别先问「要不要」；券里答应的事要真照做，别嘴上说说。万能券能顶任何一张券用，就是不能顶另一张万能券。"
         );
